@@ -18,7 +18,7 @@
   <aside id="lado" aria-label="Lista do códex">
     <div class="l-topo"><a class="marca" href="#inicio">Códex</a><button class="mini" id="criar" title="Criar" aria-label="Criar página, quadro ou ficha"></button></div>
     <button id="abuscar"><span>Procurar ou criar</span><kbd>Ctrl K</kbd></button>
-    <nav aria-label="Telas"><a href="#inicio" data-ic="casa">Início</a><a href="#fichas" data-ic="tabela">Fichas</a><a href="#grafo" data-ic="teia">Grafo</a><a href="#tarefas" data-ic="tarefa">Tarefas</a></nav>
+    <nav aria-label="Telas"><a href="#inicio" data-ic="casa">Início</a><a href="#anotacoes" data-ic="lapis">Anotações</a><a href="#fichas" data-ic="tabela">Fichas</a><a href="#grafo" data-ic="teia">Grafo</a><a href="#tarefas" data-ic="tarefa">Tarefas</a></nav>
     <div id="lista"></div>
     <div class="l-pe"><a href="#lixeira" title="Lixeira" aria-label="Lixeira" data-ic="lixo"><small id="n-lixo"></small></a><a href="#copia" title="Cópia de segurança" aria-label="Cópia de segurança" data-ic="baixa"></a><a href="#ajustes" title="Ajustes e atalhos" aria-label="Ajustes e atalhos" data-ic="ajuste"></a><button id="mesa" title="Modo mesa: esconder os segredos" aria-pressed="false" data-ic="olho">Modo mesa</button></div>
   </aside>
@@ -36,11 +36,16 @@
   </aside>
   <div id="modal" role="dialog" aria-modal="true" hidden><div class="caixa" id="mbox"></div></div>
   <script src="js/dados.js"></script>
+  <script src="js/acoes.js"></script>
+  <script src="js/categorias.js"></script>
   <script src="js/texto.js"></script>
   <script src="js/editor.js"></script>
   <script src="js/grafo.js"></script>
   <script src="js/telas.js"></script>
+  <script src="js/kanban.js"></script>
+  <script src="js/anotacoes.js"></script>
   <script src="js/quadro.js"></script>
+  <script src="js/quadro-extras.js"></script>
   <script src="js/app.js"></script>
 </body>
 

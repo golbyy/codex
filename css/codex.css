@@ -64,7 +64,7 @@ code { font: .88em/1.5 Consolas, ui-monospace, monospace; background: var(--soft
 .no .mini { padding: 2px 4px; display: none }
 .no:hover .mini, .no:focus-within .mini { display: inline-flex }
 .no.raiz { height: 14px }
-.no.solta, .kc.solta { box-shadow: inset 0 0 0 2px var(--fio) }
+.no.solta, .solta:is(.kc, .sub, .caderno, .subcategorias a) { box-shadow: inset 0 0 0 2px var(--fio) }
 .no.solta-a { box-shadow: 0 -2px 0 var(--fio) }
 .no.solta-d { box-shadow: 0 2px 0 var(--fio) }
 #lista .vazio { padding: 0 24px; margin: 4px 0; font-size: 14px }
@@ -324,12 +324,58 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .gi img { width: 100%; height: 100%; object-fit: cover }
 .gc small { color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4 }
 .gp { padding-top: 6px }
-.kb { display: flex; gap: 14px; overflow-x: auto; align-items: flex-start; padding-bottom: 16px }
-.kc { width: 250px; flex: none; background: var(--lado); border-radius: 8px; padding: 10px }
+.kb { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; padding-bottom: 16px }
+.kc { background: var(--lado); border: 0; border-radius: 8px; padding: 10px }
+.kc-corpo { max-height: min(62vh, 620px); overflow-y: auto; margin-inline-end: -6px; padding-inline-end: 6px }
+.kc-nova { min-height: 60px; color: var(--mute); background: none; border: 1px dashed var(--line) }
+.kc h3 a, .kc h4 a { text-decoration: none; overflow-wrap: anywhere }
+.kc h3 a:hover, .kc h4 a:hover { text-decoration: underline }
+.kc h3 .mini { margin-inline-start: auto }
+.kc .sub { margin-top: 12px; border-radius: 6px }
+.kc h4 { font: 600 14px/1.4 "Source Sans 3", sans-serif; display: flex; gap: 8px; align-items: center; margin-bottom: 6px; padding-inline-start: calc((var(--n) - 1) * 12px) }
+.kc h4 small { color: var(--mute); font-weight: 400 }
+.subcategorias { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-bottom: 14px }
+.subcategorias a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; padding: 3px 4px; border-radius: 5px }
+.subcategorias a:hover span, .subcategorias a:hover { text-decoration: underline }
+.subcategorias small { color: var(--mute) }
 .kc h3 { font: 600 15px/1.4 "Source Sans 3", sans-serif; margin-bottom: 8px; display: flex; gap: 8px; align-items: center }
 .kc h3 small { color: var(--mute); font-weight: 400 }
 .kk { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 7px; cursor: grab }
 .kk p { margin: 3px 0 0; color: var(--mute); font-size: 14px; line-height: 1.4 }
+
+/* ---------- anotações ---------- */
+.tela-anotacoes { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 36px; padding: 28px 0 80px; align-items: start }
+.cadernos { position: sticky; top: 28px; max-height: calc(100vh - 130px); overflow-y: auto }
+.cadernos h2 { font: 600 13px/1.4 "Source Sans 3", sans-serif; color: var(--mute); display: flex; align-items: center; justify-content: space-between; margin: 18px 0 4px; padding-inline-start: 8px; min-height: 26px }
+.cadernos .vazio { padding: 0 8px; margin: 0; font-size: 14px }
+.caderno { display: flex; align-items: center; gap: 9px; text-decoration: none; min-height: 31px; padding: 3px 8px; padding-inline-start: calc(8px + var(--n) * 16px); border-radius: 6px; font-size: 15px; line-height: 1.3 }
+.caderno:hover, .caderno.on { background: var(--soft) }
+.caderno.on { font-weight: 600 }
+.caderno .ic { color: var(--mute) }
+.caderno .g { margin-inline: 2.5px }
+.lado-direito .gt a { text-decoration: none }
+.lado-direito .gt a:hover { text-decoration: underline }
+.ls-t a.mini { display: inline-flex; align-items: center }
+.caderno small { margin-inline-start: auto; color: var(--mute); font-weight: 400 }
+.de-cima { font-size: 14px; color: var(--mute) }
+.de-cima i { margin: 0 6px }
+#busca-anotacoes { flex: 1; min-width: 180px; max-width: 320px }
+.anotas { margin: 8px 0 30px }
+.anotas.cartoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px }
+.anota { border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px 10px; display: flex; flex-direction: column; position: relative; cursor: grab }
+.anota:hover { border-color: var(--mute) }
+.anota h3 { font: 600 16px/1.35 "Source Sans 3", sans-serif; display: flex; align-items: center; gap: 8px }
+.anota h3 a { text-decoration: none; overflow-wrap: anywhere; flex: 1 }
+.anota h3 a::after { content: ""; position: absolute; inset: 0 }
+.anota h3 .mini, .anota h3 input { position: relative; z-index: 1 }
+.anota h3 .ic { width: 13px; height: 13px; color: var(--mute) }
+.anota p { margin: 6px 0 10px; font-size: 15px; line-height: 1.45; color: var(--mute); flex: 1; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden }
+.anota footer { font-size: 13px; color: var(--mute) }
+.anota footer i { margin: 0 6px }
+.anotas.linhas .anota { border-width: 0 0 1px; border-radius: 0; padding: 7px 2px; display: grid; grid-template-columns: minmax(160px, 1.1fr) 2fr auto; gap: 16px; align-items: center }
+.anotas.linhas p { margin: 0; -webkit-line-clamp: 1 }
+.escolhidas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-block: 1px solid var(--line); margin-bottom: 12px }
+.escolhidas b { flex: 1 }
 #bin { width: 100%; min-height: 120px; margin-top: 8px }
 .gtop { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 14px; align-items: center }
 .chave { display: flex; flex-wrap: wrap; gap: 2px; flex: 1 }
@@ -400,7 +446,14 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 
 /* ---------- telas menores ---------- */
 @media (max-width: 1180px) { .com-painel #painel { width: 250px } .colunas { grid-template-columns: 1fr } }
+body.apresentando :is(#lado, #painel, .linha-abas, #topo, .q-barra, .q-zoom) { display: none !important }
+.q-apresenta { position: absolute; bottom: 18px; inset-inline: 0; margin: auto; width: max-content; max-width: 92%; display: flex; align-items: center; gap: 8px; padding: 5px 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; z-index: 6 }
+.q-apresenta button { border: 0 }
+.q-apresenta .vira { display: inline-flex; rotate: 180deg }
 @media (max-width: 899px) {
+  .tela-anotacoes { grid-template-columns: 1fr; gap: 18px; padding-top: 16px }
+  .cadernos { position: static; max-height: 34vh; border-bottom: 1px solid var(--line); padding-bottom: 10px }
+  .anotas.linhas .anota { grid-template-columns: 1fr; gap: 2px }
   #lado { position: fixed; inset: 0 auto 0 0; z-index: 65; width: min(310px, 86vw) }
   .com-lado #cortina { position: fixed; inset: 0; z-index: 64; background: rgb(0 0 0 / .32) }
   body { flex-direction: column }

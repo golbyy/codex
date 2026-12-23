@@ -42,7 +42,7 @@
   {
    "id": "sp-feitico-do-pesadelo",
    "titulo": "Feitiço do Pesadelo",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "A praga que escolhe jovens, joga cada um num Pesadelo e devolve os vivos com poder.",
    "tags": [
     "Shadow Slave",
@@ -55,7 +55,7 @@
   {
    "id": "sp-verdade-do-feitico",
    "titulo": "Verdade do Feitiço",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "Para que o Feitiço existe de verdade. Spoiler pesado.",
    "tags": [
     "Shadow Slave",
@@ -69,7 +69,7 @@
   {
    "id": "sp-pesadelos",
    "titulo": "Pesadelos",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "As provações do Feitiço: cada uma é um pedaço do passado com um conflito para resolver.",
    "tags": [
     "Shadow Slave",
@@ -108,7 +108,7 @@
   {
    "id": "sp-semente-de-pesadelo",
    "titulo": "Semente de Pesadelo",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "Cresce no Reino dos Sonhos com um Pesadelo dentro. Se ninguém a vence a tempo, vira Portão.",
    "tags": [
     "Shadow Slave",
@@ -121,7 +121,7 @@
   {
    "id": "sp-portao",
    "titulo": "Portão",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "O rasgo que se abre no mundo desperto quando uma Semente amadurece. Só tem mão de lá para cá.",
    "tags": [
     "Shadow Slave",
@@ -134,7 +134,7 @@
   {
    "id": "sp-portal",
    "titulo": "Portal",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "A passagem do Reino dos Sonhos para casa, e a âncora de quem volta para lá.",
    "tags": [
     "Shadow Slave",
@@ -147,7 +147,7 @@
   {
    "id": "sp-viagem-entre-os-mundos",
    "titulo": "Viagem entre os mundos",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "Como cada Patente vai e volta do Reino dos Sonhos, e o que dá para levar.",
    "tags": [
     "Shadow Slave",
@@ -160,7 +160,7 @@
   {
    "id": "sp-vazios-e-perdidos",
    "titulo": "Vazios e Perdidos",
-   "tipo": "nota",
+   "tipo": "cat-feitico",
    "resumo": "O que sobra quando a alma morre sem o corpo, ou o corpo morre sem a alma.",
    "tags": [
     "Shadow Slave",
@@ -173,7 +173,7 @@
   {
    "id": "sp-patentes",
    "titulo": "Patentes",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Os sete degraus, para gente e para criatura, e o que muda em cada um.",
    "tags": [
     "Shadow Slave",
@@ -186,7 +186,7 @@
   {
    "id": "sp-adormecido",
    "titulo": "Adormecido",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Quem sobreviveu ao Primeiro Pesadelo e ainda não voltou do Reino dos Sonhos. Também: Sleeper, Sonhador, Dormente.",
    "tags": [
     "Shadow Slave",
@@ -199,7 +199,7 @@
   {
    "id": "sp-desperto",
    "titulo": "Desperto",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O Adormecido que achou um Portal e voltou. É quem caça Sementes e segura o mundo de pé.",
    "tags": [
     "Shadow Slave",
@@ -212,7 +212,7 @@
   {
    "id": "sp-mestre",
    "titulo": "Mestre",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O nome da Patente é Ascendido. Venceu o Segundo Pesadelo e viaja entre os mundos com o próprio corpo.",
    "tags": [
     "Shadow Slave",
@@ -225,7 +225,7 @@
   {
    "id": "sp-santo",
    "titulo": "Santo",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O nome da Patente é Transcendente. É quase um semideus, e o nível mais alto que a humanidade conhece.",
    "tags": [
     "Shadow Slave",
@@ -238,7 +238,7 @@
   {
    "id": "sp-niveis-desconhecidos",
    "titulo": "Níveis desconhecidos",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Supremo, Espírito e Divino: nomes que aparecem nas runas e que ninguém sabe explicar até agora.",
    "tags": [
     "Shadow Slave",
@@ -251,7 +251,7 @@
   {
    "id": "sp-classes-das-criaturas",
    "titulo": "Classes das criaturas",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "De Fera a Titã: quantos núcleos a criatura tem e do que ela é capaz.",
    "tags": [
     "Shadow Slave",
@@ -264,7 +264,7 @@
   {
    "id": "sp-criaturas-do-pesadelo",
    "titulo": "Criaturas do Pesadelo",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Seres tomados pela Corrupção. Enlouquecidos, mas não sem lógica.",
    "tags": [
     "Shadow Slave",
@@ -277,7 +277,7 @@
   {
    "id": "sp-aspecto",
    "titulo": "Aspecto",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O poder de cada um: único, feito das afinidades e das escolhas da pessoa.",
    "tags": [
     "Shadow Slave",
@@ -290,7 +290,7 @@
   {
    "id": "sp-defeito",
    "titulo": "Defeito",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "A maldição que vem com o Aspecto. Nunca é por acaso, e não dá para passar sem ela.",
    "tags": [
     "Shadow Slave",
@@ -303,7 +303,7 @@
   {
    "id": "sp-nucleo-e-mar-da-alma",
    "titulo": "Núcleo e Mar da Alma",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Onde a Essência mora, e o lugar interior que cada Desperto pode visitar.",
    "tags": [
     "Shadow Slave",
@@ -316,7 +316,7 @@
   {
    "id": "sp-fragmentos-de-alma",
    "titulo": "Fragmentos de alma",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Os cristais que sobram do núcleo de uma criatura morta. Absorvidos, fortalecem.",
    "tags": [
     "Shadow Slave",
@@ -329,7 +329,7 @@
   {
    "id": "sp-memoria",
    "titulo": "Memória",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Item tecido na alma. Aparece quando chamado, se conserta guardado e some com o dono.",
    "tags": [
     "Shadow Slave",
@@ -342,7 +342,7 @@
   {
    "id": "sp-eco",
    "titulo": "Eco",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "A cópia de uma criatura morta, que obedece ao dono. Não tem alma.",
    "tags": [
     "Shadow Slave",
@@ -355,7 +355,7 @@
   {
    "id": "sp-nome-verdadeiro",
    "titulo": "Nome Verdadeiro",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Um título raríssimo que prende a pessoa a quem ela é. Nas mãos erradas, vira coleira.",
    "tags": [
     "Shadow Slave",
@@ -368,7 +368,7 @@
   {
    "id": "sp-feiticarias",
    "titulo": "Feitiçarias",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Os jeitos de fazer magia que não vêm do Aspecto.",
    "tags": [
     "Shadow Slave",
@@ -381,7 +381,7 @@
   {
    "id": "sp-linhagem-divina",
    "titulo": "Linhagem divina",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O sangue de um deus ou daemon, que passa de pais para filhos.",
    "tags": [
     "Shadow Slave",
@@ -394,7 +394,7 @@
   {
    "id": "sp-vontade",
    "titulo": "Vontade",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O que a alma de um Santo exige do mundo. É a base de tudo que vem depois.",
    "tags": [
     "Shadow Slave",
@@ -407,7 +407,7 @@
   {
    "id": "sp-dominio",
    "titulo": "Domínio",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "O pedaço do mundo que responde a um Soberano. Dentro dele, ele é quase invencível.",
    "tags": [
     "Shadow Slave",
@@ -421,7 +421,7 @@
   {
    "id": "sp-supremacia-natural",
    "titulo": "Supremacia natural",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Como virar Soberano sem o Quarto Pesadelo, segundo Eurys.",
    "tags": [
     "Shadow Slave",
@@ -435,7 +435,7 @@
   {
    "id": "sp-apoteose",
    "titulo": "Apoteose",
-   "tipo": "nota",
+   "tipo": "cat-poder",
    "resumo": "Virar Sagrado: a maior distância entre dois degraus, e o risco de deixar de ser você.",
    "tags": [
     "Shadow Slave",
@@ -827,7 +827,7 @@
   {
    "id": "sp-epocas-do-mundo",
    "titulo": "Épocas do mundo",
-   "tipo": "nota",
+   "tipo": "cat-historia",
    "resumo": "Da escuridão antes do tempo até o Feitiço, em seis idades.",
    "tags": [
     "Shadow Slave",
@@ -840,7 +840,7 @@
   {
    "id": "sp-deuses",
    "titulo": "Deuses",
-   "tipo": "nota",
+   "tipo": "cat-deuses",
    "resumo": "Sete, e não seis. Todos mortos ou perdidos.",
    "tags": [
     "Shadow Slave",
@@ -853,7 +853,7 @@
   {
    "id": "sp-deus-esquecido",
    "titulo": "Deus Esquecido",
-   "tipo": "nota",
+   "tipo": "cat-deuses",
    "resumo": "O sétimo deus, apagado da história. Spoiler pesado.",
    "tags": [
     "Shadow Slave",
@@ -867,7 +867,7 @@
   {
    "id": "sp-daemons",
    "titulo": "Daemons",
-   "tipo": "nota",
+   "tipo": "cat-deuses",
    "resumo": "Sete seres quase tão fortes quanto os deuses. Seis se revoltaram.",
    "tags": [
     "Shadow Slave",
@@ -953,7 +953,7 @@
   {
    "id": "sp-vazio",
    "titulo": "Vazio",
-   "tipo": "nota",
+   "tipo": "cat-historia",
    "resumo": "O que existia antes de tudo, e o que está preso do lado de fora do mundo.",
    "tags": [
     "Shadow Slave",
@@ -966,7 +966,7 @@
   {
    "id": "sp-corrupcao",
    "titulo": "Corrupção",
-   "tipo": "nota",
+   "tipo": "cat-historia",
    "resumo": "A influência do Vazio sobre o que é deste mundo. Entra pelo contato e também pelo conhecimento.",
    "tags": [
     "Shadow Slave",
@@ -1925,6 +1925,37 @@
    "detalhe": "a influência dele",
    "quando": "",
    "criado": 1796817673000
+  }
+ ],
+ "ajustes": [
+  {
+   "id": "categorias",
+   "lista": [
+    {
+     "id": "cat-feitico",
+     "nome": "Feitiço",
+     "forma": "losango",
+     "pai": "nota"
+    },
+    {
+     "id": "cat-poder",
+     "nome": "Poder e patentes",
+     "forma": "triangulo",
+     "pai": "nota"
+    },
+    {
+     "id": "cat-historia",
+     "nome": "História",
+     "forma": "ampulheta",
+     "pai": "nota"
+    },
+    {
+     "id": "cat-deuses",
+     "nome": "Deuses",
+     "forma": "estrela",
+     "pai": ""
+    }
+   ]
   }
  ]
 }
