@@ -468,7 +468,10 @@
    ],
    "corpo": "Abriga perto de um décimo da humanidade: centenas de milhões de pessoas. As torres de liga branca sobem e descem muito, ligadas por pontes e túneis. As árvores são de mentira, e os telões mostram paisagens que não existem mais.\n\n- **Centro:** casas baixas em terraços, com jardim de verdade. É o luxo.\n- **[[Periferia]]:** onde fica quem não coube.\n- **[[Academia dos Despertos]]:** uma cidade dentro da cidade.\n- **Portos fortificados:** navios de um quilômetro, cheios de cicatriz. O mar é dos monstros.\n- **Transporte:** trens magnéticos para o povo; carro particular é raro e pede licença; trem blindado entre continentes.\n\n*Fonte: wiki dos fãs, \"Northern Quadrant Siege Capital\".*",
    "criado": 1796817635000,
-   "editado": 1796817635000
+   "editado": 1796817635000,
+   "props": {
+    "mundo": "Mundo desperto"
+   }
   },
   {
    "id": "sp-periferia",
@@ -480,7 +483,10 @@
    ],
    "corpo": "A cidade não consegue sustentar todo mundo, então cerca de um quinto da população fica do lado de fora da vista: algo como sessenta a setenta milhões de pessoas.\n\n- O ar queima. As fábricas ficam embaixo da terra. A comida é um pacote de ração sintética.\n- As pessoas são mais baixas e adoecem cedo. Túmulo é coisa rara.\n- O muro protege do vento da terra morta; o preconceito vem de dentro.\n\n**Na mesa:** é a origem de quem chega ao Pesadelo sem treino nenhum e com muita vontade de não voltar para lá.\n\n*Fonte: wiki dos fãs, \"Outskirts\".*",
    "criado": 1796817636000,
-   "editado": 1796817636000
+   "editado": 1796817636000,
+   "props": {
+    "mundo": "Mundo desperto"
+   }
   },
   {
    "id": "sp-academia-dos-despertos",
@@ -492,7 +498,10 @@
    ],
    "corpo": "Uma fortaleza com muro alto, fosso e torres antiaéreas, dentro da [[Capital do Quadrante Norte]]. Recebe todo Sleeper que quiser, de qualquer quadrante, com comida, cama e aulas.\n\n- **O problema:** cada um é infectado numa data. Uns têm um ano para se preparar, outros têm dias. No começo do ano há uma turma nova por mês; perto do solstício, uma por semana.\n- **Entrevista:** na chegada, contam o Pesadelo e o Aspecto, e são classificados. Dá para mentir. Muita gente mente.\n- **Centro médico:** é ali que eles entram nas cápsulas no [[Solstício de inverno]]. É ali também que ficam os [[Vazios e Perdidos|Vazios]].\n- **Biblioteca:** papel não deixa rastro digital. Quem tem segredo pesquisa ali.\n\n*Fonte: wiki dos fãs, \"Awakened Academy\".*",
    "criado": 1796817637000,
-   "editado": 1796817637000
+   "editado": 1796817637000,
+   "props": {
+    "mundo": "Mundo desperto"
+   }
   },
   {
    "id": "sp-antartida",
@@ -504,7 +513,10 @@
    ],
    "corpo": "Virou terra habitável depois do derretimento, com centenas de milhões de pessoas. Três partes: a Ocidental, quase toda embaixo d'água; o Centro, estreito e montanhoso, com as cidades-fortaleza; a Oriental, a maior e a mais povoada.\n\nFoi evacuada às pressas quando os Portões começaram a abrir um atrás do outro, na [[Corrente de Pesadelos]].\n\n*Fonte: wiki dos fãs, \"Southern Quadrant\" e \"Chain of Nightmares\".*",
    "criado": 1796817638000,
-   "editado": 1796817638000
+   "editado": 1796817638000,
+   "props": {
+    "mundo": "Mundo desperto"
+   }
   },
   {
    "id": "sp-governo",
@@ -614,7 +626,10 @@
    ],
    "corpo": "Quem fecha os mapas da humanidade são elas:\n\n- [[Hollow Mountains]], com o [[Underworld]] por baixo;\n- [[Godgrave]];\n- [[Burned Forest]];\n- a [[Bastion|Bastion verdadeira]], escondida no reflexo.\n\n*Fonte: wiki dos fãs, \"Dream Realm\" e as páginas de cada região.*",
    "criado": 1796817647000,
-   "editado": 1796817647000
+   "editado": 1796817647000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-bastion",
@@ -627,7 +642,10 @@
    ],
    "corpo": "Um castelo de pedra cinza que sai de um lago calmo, com cerca de um milhão de moradores, metade Despertos. Era a sede de [[Valor]].\n\n**Spoiler:** o castelo bonito é uma ilusão que substituiu a realidade, obra da Demônia da Imaginação. O verdadeiro está em ruínas, no reflexo do lago, sob uma lua quebrada. Entra-se pelo reflexo da lua cheia, e lá é Zona da Morte: há coisas que saem dos espelhos.\n\n*Fonte: wiki dos fãs, \"Bastion\" e \"True Bastion\".*",
    "criado": 1796817648000,
-   "editado": 1796817648000
+   "editado": 1796817648000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-ravenheart",
@@ -640,7 +658,10 @@
    ],
    "corpo": "Fica a noroeste de [[Bastion]], depois de uma cadeia de [[Zonas da Morte]]. Chega-se por uma grande ponte de pedra, entre um pico nevado e um vulcão. Bonita, severa e pouco conhecida, com população parecida com a de Bastion.\n\nO [[Portal]] é uma escultura atrás de uma queda d'água. O palácio foi feito por [[Ariel]].\n\n*Fonte: wiki dos fãs, \"Ravenheart (Citadel)\", \"Gateway\" e \"Ariel\".*",
    "criado": 1796817649000,
-   "editado": 1796817649000
+   "editado": 1796817649000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-night-garden",
@@ -653,7 +674,10 @@
    ],
    "corpo": "Um quilômetro de largura e muito mais de comprimento, de madeira sem emenda, como um galho oco de uma árvore impossível. Tem bosques, rios, lagos, palácios e gente. Bebe os raios e absorve no casco as criaturas que o atacam.\n\nFoi do Demônio do Repouso e depois da [[Casa da Noite]].\n\n**Spoiler:** depois da [[Guerra do Trono]] virou sede do [[Governo]] (cap. 2262) e voltou para a Casa da Noite no cap. 3157.\n\n*Fonte: wiki dos fãs, \"Night Garden\" e \"House of Night\".*",
    "criado": 1796817650000,
-   "editado": 1796817650000
+   "editado": 1796817650000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-forgotten-shore",
@@ -666,7 +690,10 @@
    ],
    "corpo": "Do tamanho de um continente, ao norte das [[Hollow Mountains]]. Não tinha Cidadela nenhuma, e nada lá era menor que Desperto. É onde [[Sunny]], [[Nephis]] e [[Cassie]] caem no primeiro solstício.\n\n- **Labirinto:** corredores de coral sem lógica, com ossos de gigantes no meio.\n- **Mar escuro:** sobe toda noite. Quem não achou um lugar alto não amanhece.\n- **Cidade Escura:** ruínas na beira de uma cratera, com um castelo tomado por Sleepers presos havia anos.\n- **Torre Carmesim:** no centro. Guardava o [[Portal]], vigiado por um Terror Caído.\n\nO Portal foi destruído depois que eles escaparam.\n\n**Na mesa:** é o modelo de uma boa primeira região. Uma ameaça com hora marcada, abrigos altos, e gente que desistiu de voltar.\n\n*Fonte: wiki dos fãs, \"Forgotten Shore\", \"Gateway\" e \"Dream Realm\".*",
    "criado": 1796817651000,
-   "editado": 1796817651000
+   "editado": 1796817651000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-chained-isles",
@@ -679,7 +706,10 @@
    ],
    "corpo": "No extremo norte das terras de [[Valor]], encostadas nas [[Hollow Mountains]].\n\n- **O Esmagamento:** cada ilha sobe e desce. Lá em cima o peso aumenta até ninguém respirar. Todo mundo aprende a escutar o barulho das correntes.\n- **Lado de baixo:** escuro, e com os piores moradores.\n- **Céu de Baixo:** um abismo com fogo divino queimando ao fundo, que parece estrela.\n- **Cidadelas:** o Santuário de Noctis, seguro, e o Templo da Noite, secreto e depois destruído. A Torre de Marfim flutua por cima de tudo.\n\nEra o Reino da Esperança, onde [[Hope]] vivia entre os mortais, até o Deus do Sol castigá-la.\n\n*Fonte: wiki dos fãs, \"Chained Isles\" e \"Gateway\".*",
    "criado": 1796817652000,
-   "editado": 1796817652000
+   "editado": 1796817652000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-hollow-mountains",
@@ -692,7 +722,10 @@
    ],
    "corpo": "Marca a fronteira norte das terras humanas. Na névoa não há cor, som nem cheiro, e há coisas Grandes e até Amaldiçoadas andando dentro. Ficar muito tempo ali apaga quem você é.\n\nA escuridão que enche o interior veio do sangue de uma criatura do [[Vazio]] que os deuses mataram ali. Embaixo fica o [[Underworld]].\n\n*Fonte: wiki dos fãs, \"Hollow Mountains\" e \"Void Beings\".*",
    "criado": 1796817653000,
-   "editado": 1796817653000
+   "editado": 1796817653000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-underworld",
@@ -706,7 +739,10 @@
    ],
    "corpo": "Não é um salão só: são inúmeras cavernas ligadas, algumas do tamanho de um continente. A entrada parece a de um templo, com pilares de pedra negra. Foi para cá que [[Nether]] se retirou, e era o lar dos Santos de Pedra que ele criou.\n\nFaz fronteira com o reino da morte.\n\n*Fonte: wiki dos fãs, \"Underworld\".*",
    "criado": 1796817654000,
-   "editado": 1796817654000
+   "editado": 1796817654000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-godgrave",
@@ -719,7 +755,10 @@
    ],
    "corpo": "Uma planície de osso branco, coberta de mato vermelho. Uma camada de nuvens esconde o céu. **Se ela se abre, tudo o que se mexer debaixo do céu branco vira cinza.** Ninguém sabe quando vai abrir nem por quanto tempo.\n\nPor dentro, os ossos são ocos e têm outra selva, criaturas piores e Cidadelas esquecidas. Uma mão fica no lado de [[Song]] e a outra no de [[Valor]]: foi o campo da [[Guerra do Trono]].\n\nApesar do nome, não se sabe se aquilo foi mesmo um deus.\n\n*Fonte: wiki dos fãs, \"Godgrave\" e \"Void\".*",
    "criado": 1796817655000,
-   "editado": 1796817655000
+   "editado": 1796817655000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-nightmare-desert",
@@ -732,7 +771,10 @@
    ],
    "corpo": "Um dos últimos campos de batalha entre deuses e daemons. O Deus das Sombras amaldiçoou os dois exércitos a lutar para sempre. Quando o sol se põe, eles se levantam, e ninguém vivo aguenta a noite no aberto.\n\nNo horizonte aparece uma pirâmide negra, o **Túmulo de Ariel**, que não se alcança de dia.\n\n*Fonte: wiki dos fãs, \"Nightmare Desert\".*",
    "criado": 1796817656000,
-   "editado": 1796817656000
+   "editado": 1796817656000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-stormsea",
@@ -745,7 +787,10 @@
    ],
    "corpo": "Quase sempre em penumbra. O dia pode durar um piscar de olhos, e a noite demora a ir embora. As rotas dão voltas e os lugares mudam: sem um navegante da [[Casa da Noite]], quem entra se perde.\n\nTem muitas Cidadelas pequenas espalhadas, além do [[Night Garden]]. No coração dele fica escondida a **Cidade Eterna**.\n\n*Fonte: wiki dos fãs, \"Stormsea\".*",
    "criado": 1796817657000,
-   "editado": 1796817657000
+   "editado": 1796817657000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-burned-forest",
@@ -758,7 +803,10 @@
    ],
    "corpo": "Além do norte da [[Forgotten Shore]]. O chão não aparece: é um emaranhado de troncos caídos, cada um da largura de uma torre. Ninguém sabe o que vive embaixo.\n\nEra a Floresta Sagrada do Deus do Coração, em volta da Árvore do Mundo.\n\n*Fonte: wiki dos fãs, \"Burned Forest\".*",
    "criado": 1796817658000,
-   "editado": 1796817658000
+   "editado": 1796817658000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-glass-hell",
@@ -771,7 +819,10 @@
    ],
    "corpo": "O vidro guarda o calor e em alguns pontos funciona como lente. Por baixo há túneis com insetos transparentes, quase invisíveis, que quebram o chão em qualquer lugar.\n\nNo meio fica **Red Hill**, uma cidadezinha que vivia de minerar e vender esse vidro às caravanas.\n\n**Spoiler:** Red Hill caiu e passou para as mãos de [[Mordret]].\n\n*Fonte: wiki dos fãs, \"Glass Hell\", \"Red Hill\" e \"Mirror Domain\".*",
    "criado": 1796817659000,
-   "editado": 1796817659000
+   "editado": 1796817659000,
+   "props": {
+    "mundo": "Reino dos Sonhos"
+   }
   },
   {
    "id": "sp-epocas-do-mundo",
@@ -893,7 +944,11 @@
    ],
    "corpo": "Seis daemons se levantaram contra os céus, depois que [[Hope]] se libertou. Só [[Weaver]] recusou. Juntaram-se a eles mortais cansados do Império da Guerra, criaturas banidas e os nefilins.\n\nAs batalhas passaram de mundo em mundo: florestas viraram deserto, cidades sumiam com o vento de um golpe. No fim, deuses e daemons estavam mortos, e a [[Corrupção]] tomou o que restou.\n\n*Fonte: wiki dos fãs, \"Doom War\".*",
    "criado": 1796817668000,
-   "editado": 1796817668000
+   "editado": 1796817668000,
+   "props": {
+    "quando": "era dos deuses e daemons",
+    "ordem": 1
+   }
   },
   {
    "id": "sp-vazio",
@@ -932,7 +987,11 @@
    ],
    "corpo": "1. As pessoas começaram a reclamar de cansaço. Depois dormiam e não acordavam.\n2. Quem morria dormindo virava monstro. Milhões de criaturas, quase todas Dormentes, contra exércitos que já estavam no limite. Países inteiros sumiram.\n3. Os que voltaram vivos, os primeiros Despertos, pararam o massacre.\n4. Depois brigaram entre si pelo mundo. Um dos derrotados pregava que quem não foi escolhido era gado.\n5. Dessa briga saíram o [[Governo]] e os [[Clãs Legado]].\n6. Mais tarde vieram os [[Portão|Portões]], a segunda desgraça.\n\n*Fonte: wiki dos fãs, \"Nightmare Spell\" e \"Waking World\".*",
    "criado": 1796817671000,
-   "editado": 1796817671000
+   "editado": 1796817671000,
+   "props": {
+    "quando": "há umas cinco décadas",
+    "ordem": 2
+   }
   },
   {
    "id": "sp-corrente-de-pesadelos",
@@ -946,7 +1005,11 @@
    ],
    "corpo": "Quanto mais gente sobe de Patente, mais [[Portão|Portões]] aparecem. Quando passou do limite, a [[Antártida]] foi a primeira, e o resto do mundo veio depois.\n\nOs velhos [[Soberanos]] sabiam disso e seguravam o surgimento de novos Santos. O plano deles era aceitar a perda da Terra e preparar um lugar do outro lado. [[Nephis]] achava isso traição.\n\nCom a catástrofe, o número de Mestres cresceu dez vezes, e boa parte da humanidade se mudou para o [[Reino dos Sonhos]].\n\n*Fonte: wiki dos fãs, \"Chain of Nightmares\" e \"Waking World\".*",
    "criado": 1796817672000,
-   "editado": 1796817672000
+   "editado": 1796817672000,
+   "props": {
+    "quando": "antes da Guerra do Trono",
+    "ordem": 3
+   }
   },
   {
    "id": "sp-guerra-do-trono",
@@ -960,7 +1023,11 @@
    ],
    "corpo": "**Spoiler.** [[Anvil]] declarou guerra a [[Ki Song]]. Cada lado levou dezenas de Santos para [[Godgrave]], pouco mais de quarenta com a Espada e perto de cinquenta com Song.\n\nUm terceiro grupo jogava contra os dois: [[Nephis]], [[Cassie]], [[Effie]], [[Kai]], [[Jet]] e [[Sunny]]. No fim, Sunny matou Anvil (cap.\n2257) e Nephis matou Ki Song (cap. 2258).\n\nNasceu o **Domínio Humano** (cap. 2261), com Nephis à frente.\n\n*Fonte: wiki dos fãs, \"Domain War\", \"Anvil\", \"Ki Song\" e \"Human Domain\".*",
    "criado": 1796817673000,
-   "editado": 1796817673000
+   "editado": 1796817673000,
+   "props": {
+    "quando": "até o cap. 2258",
+    "ordem": 4
+   }
   },
   {
    "id": "sp-soberanos",
@@ -987,7 +1054,11 @@
    ],
    "corpo": "Veio do nada, sem família nem treino, e passou todo mundo na espada. O [[Aspecto]] dele era de percepção: via do que as coisas são feitas e como se ligam. Casou com Smile of Heaven, da [[Chama Imortal]], e liderou o primeiro grupo a vencer um Terceiro Pesadelo.\n\n**Spoiler:** a versão oficial é que morreu numa Zona da Morte. Na verdade, [[Anvil]], [[Ki Song]] e [[Asterion]] o atacaram pelas costas, logo depois de todos virarem Supremos.\n\n*Fonte: wiki dos fãs, \"Broken Sword\".*",
    "criado": 1796817675000,
-   "editado": 1796817675000
+   "editado": 1796817675000,
+   "props": {
+    "situacao": "Morto",
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-anvil",
@@ -1001,7 +1072,11 @@
    ],
    "corpo": "Alto, barba escura, olhos de aço temperado, manto vermelho. Ferreiro genial, criado à força pelo pai para ser perfeito. Pai de [[Mordret]] e [[Morgan]].\n\nO conduto dele eram as espadas: um castelo guardado por lâminas que enxergavam por ele. Morto por [[Sunny]] (cap. 2257).\n\n*Fonte: wiki dos fãs, \"Anvil\" e \"Bastion\".*",
    "criado": 1796817676000,
-   "editado": 1796817676000
+   "editado": 1796817676000,
+   "props": {
+    "situacao": "Morto",
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-ki-song",
@@ -1015,7 +1090,11 @@
    ],
    "corpo": "Linda, pálida como um cadáver, e com motivo: o corpo original é só mais uma marionete. Ela está em todos os mortos que comanda, e para matá-la seria preciso acabar com todos.\n\nMuito solitária, generosa com os seus, e convencida de que fazia o certo. Adotou as órfãs que viraram as princesas do clã. Morta por [[Nephis]] (cap. 2258).\n\n*Fonte: wiki dos fãs, \"Ki Song\".*",
    "criado": 1796817677000,
-   "editado": 1796817677000
+   "editado": 1796817677000,
+   "props": {
+    "situacao": "Morto",
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-asterion",
@@ -1029,7 +1108,10 @@
    ],
    "corpo": "O primeiro humano nascido no [[Reino dos Sonhos]]. Encantador, inteligente, e com alguma coisa errada no fundo dos olhos. Já nem é bem um corpo: é uma **ideia**. O [[Domínio]] dele cresce com cada pessoa que sabe que ele existe, e por isso os outros Soberanos escondiam até o nome.\n\nOs próprios aliados o prenderam na Lua, onde passou décadas. Voltou quando a [[Corrente de Pesadelos]] encheu o mundo de gente forte: comida.\n\n**Na mesa:** um vilão que fica mais perigoso quando os jogadores contam a alguém sobre ele.\n\n*Fonte: wiki dos fãs, \"Asterion\" e \"Hunger Domain\".*",
    "criado": 1796817678000,
-   "editado": 1796817678000
+   "editado": 1796817678000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-sunny",
@@ -1042,7 +1124,11 @@
    ],
    "corpo": "Sunless, Nome Verdadeiro *Lost from Light*. Cínico, esperto, sobrevivente. Aspecto Divino, *Shadow Slave*: a sombra dele anda sozinha, vê, ouve e fortalece o que toca. [[Defeito]]: não pode mentir.\n\nTem vários núcleos, coisa que gente não tem, e cresce com fragmentos de sombra, que são só dele.\n\n**Spoiler:** torna-se Soberano. Na guerra é conhecido como Senhor das Sombras.\n\n*Fonte: wiki dos fãs, \"Sunny\" e \"Sunny/Runes\".*",
    "criado": 1796817679000,
-   "editado": 1796817679000
+   "editado": 1796817679000,
+   "props": {
+    "patente": "Supremo",
+    "aspecto": "Shadow Slave"
+   }
   },
   {
    "id": "sp-nephis",
@@ -1055,7 +1141,11 @@
    ],
    "corpo": "Cabelo de prata, olhos cinzentos, pouca conversa. Aspecto Divino, *Light Bringer*: uma chama que cura, fortalece e destrói. [[Defeito]]: usá-la dói como queimar viva.\n\nFoi a primeira pessoa da história a vencer o Segundo Pesadelo ainda como Sleeper.\n\n**Spoiler:** torna-se Soberana, e o Domínio Humano é dela.\n\n*Fonte: wiki dos fãs, \"Nephis\", \"Nephis/Runes\" e \"Nightmares\".*",
    "criado": 1796817680000,
-   "editado": 1796817680000
+   "editado": 1796817680000,
+   "props": {
+    "patente": "Supremo",
+    "aspecto": "Light Bringer"
+   }
   },
   {
    "id": "sp-cassie",
@@ -1068,7 +1158,10 @@
    ],
    "corpo": "Perdeu a visão com o [[Defeito]] e ganhou outra: enxerga o que vai acontecer. Guarda segredos porque já viu avisos virarem a causa da desgraça. Aprendeu feitiçaria de runas e lembra de tudo com perfeição. É a espiã-mestra de [[Nephis]].\n\n*Fonte: wiki dos fãs, \"Cassie\" e \"Domain War\".*",
    "criado": 1796817681000,
-   "editado": 1796817681000
+   "editado": 1796817681000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-effie",
@@ -1081,7 +1174,10 @@
    ],
    "corpo": "Athena. Sobreviveu sozinha três anos na Cidade Escura da [[Forgotten Shore]]. Força de sobra, e um [[Defeito]] que multiplica as necessidades do corpo. Como Santa, vira uma gigante. Governou [[Bastion]] e o leste depois da guerra, até o cap. 3157.\n\n*Fonte: wiki dos fãs, \"Effie\", \"Effie/Runes\" e \"Bastion\".*",
    "criado": 1796817682000,
-   "editado": 1796817682000
+   "editado": 1796817682000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-kai",
@@ -1094,7 +1190,10 @@
    ],
    "corpo": "Era vocalista antes do Feitiço. Voa, e percebe toda mentira. Vive com medo e vai assim mesmo. O Aspecto dele subiu de Patente quando matou um dragão, e a Transformação é de dragão.\n\n*Fonte: wiki dos fãs, \"Kai\" e \"Kai/Runes\".*",
    "criado": 1796817683000,
-   "editado": 1796817683000
+   "editado": 1796817683000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-jet",
@@ -1107,7 +1206,10 @@
    ],
    "corpo": "A primeira Mestra que [[Sunny]] conhece: estava de guarda no Primeiro Pesadelo dele. Veio de baixo e não tem paciência com nobre. Os golpes dela ignoram armadura. O [[Defeito]] diz *você está morta*: o núcleo é rachado, vaza, e ela precisa da Essência de quem mata.\n\n*Fonte: wiki dos fãs, \"Jet\", \"Jet/Runes\" e \"Soul Core\".*",
    "criado": 1796817684000,
-   "editado": 1796817684000
+   "editado": 1796817684000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-mordret",
@@ -1121,7 +1223,10 @@
    ],
    "corpo": "Educado, sorridente e sem remorso. O poder dele é de espelhos, reflexos e almas. Passou anos preso por [[Valor]] e só queria vingança contra o pai.\n\n**Spoiler:** vira Soberano ao vencer um Grande Terror que roubava gente, e o [[Domínio]] dele é ele mesmo, em milhões de corpos.\n\n*Fonte: wiki dos fãs, \"Mordret\" e \"Mirror Domain\".*",
    "criado": 1796817685000,
-   "editado": 1796817685000
+   "editado": 1796817685000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-morgan",
@@ -1134,7 +1239,10 @@
    ],
    "corpo": "Olhos vermelhos, técnica perfeita, vontade de achar alguém à altura. O que ela toca fica frágil, e ela quase sempre aparece de luvas. A Transformação é um rio de metal vivo. Lidera [[Valor]] depois da queda de [[Anvil]].\n\n*Fonte: wiki dos fãs, \"Morgan\" e \"Valor Clan\".*",
    "criado": 1796817686000,
-   "editado": 1796817686000
+   "editado": 1796817686000,
+   "props": {
+    "patente": "Supremo"
+   }
   },
   {
    "id": "sp-rain",
