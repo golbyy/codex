@@ -181,7 +181,7 @@ function telaAnotacoes() {
       </div>
       <div class="vb">
         <input id="busca-anotacoes" type="search" placeholder="Procurar nas anotações" aria-label="Procurar nas anotações" value="${esc(buscaDeAnotacoes)}">
-        <select id="tag-anotacoes" aria-label="Só com a tag">${opcoes([['', 'Todas as tags'], ...todasTagsDasPaginas().map(tag => [tag, tag])], tagDeAnotacoes)}</select>
+        ${escolhaDeTag(opcoes)}
         <select id="ordem-anotacoes" aria-label="Ordem">${opcoes(Object.entries(JEITOS_DE_ORDENAR), ordem)}</select>
         <span class="seg" role="group" aria-label="Jeito de ver">
           <button data-acao="verAnotacoes" data-ver-como="cartoes" aria-pressed="${ver === 'cartoes'}">${icone('galeria')}<span>Cartões</span></button>
@@ -193,6 +193,13 @@ function telaAnotacoes() {
       <div id="lista-anotacoes">${conteudoDasAnotacoes() || `<p class="vazio">${vazio}</p>`}</div>
     </section>
   </div>`;
+}
+// Sem nenhuma tag criada, a escolha nem aparece.
+function escolhaDeTag(opcoes) {
+  const tags = todasTagsDasPaginas();
+  if (!tags.length && !tagDeAnotacoes) return '';
+  const lista = [['', 'Todas as tags'], ...tags.map(tag => [tag, tag])];
+  return `<select id="tag-anotacoes" aria-label="Só com a tag">${opcoes(lista, tagDeAnotacoes)}</select>`;
 }
 const todasTagsDasPaginas = () => [...new Set(paginas().flatMap(pagina => pagina.tags))].sort((a, b) => a.localeCompare(b, 'pt'));
 

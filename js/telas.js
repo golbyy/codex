@@ -1,4 +1,4 @@
-// As telas: lista lateral, início, fichas em tabela/kanban/galeria, tarefas, lixeira, cópia, ajustes e o painel da direita.
+// As telas: lista lateral, início, fichas em tabela/kanban, tarefas, lixeira, cópia, ajustes e o painel da direita.
 'use strict';
 
 // ---------- lista lateral ----------
@@ -94,7 +94,6 @@ const MODELOS = [
     t: 'Sessão',
     f: () => ({
       titulo: 'Sessão ' + proxima('Sessão'),
-      tags: ['sessão'],
       corpo: `*${dataHoje()}*\n\n> [!voz] Abertura\n> \n\n## Cenas prováveis\n\n- [ ] \n\n> [!segredo] Segredos e pistas\n> \n\n## Quem aparece\n\n- \n\n## O que aconteceu\n\n- \n\n## Recompensas\n\n- \n\n## Para a próxima\n\n- [ ] `
     })
   },
@@ -102,7 +101,6 @@ const MODELOS = [
     t: 'Ideia de história',
     f: () => ({
       titulo: 'Ideia nova',
-      tags: ['ideia'],
       corpo: '## A ideia em uma frase\n\n\n\n## O que está em jogo\n\n\n\n## Quem quer o quê\n\n| Quem | O que quer | O que esconde |\n|---|---|---|\n|  |  |  |\n\n## Perguntas em aberto\n\n- [ ] '
     })
   },
@@ -110,7 +108,6 @@ const MODELOS = [
     t: 'Missão',
     f: () => ({
       titulo: 'Missão nova',
-      tags: ['missão'],
       corpo: '**Objetivo:** \n\n**Prazo:** Relógio de 6 partes\n\n## Obstáculos\n\n1. \n\n> [!segredo] Complicação\n> \n\n## Recompensa\n\n- '
     })
   },
@@ -180,8 +177,8 @@ async function anotarRapido(v) {
   aviso(`Guardado em “${nome}”.`);
 }
 
-// ---------- fichas: tabela, lista, galeria e kanban ----------
-const JEITOS_DE_VER = { tabela: 'Tabela', lista: 'Lista', galeria: 'Galeria', kanban: 'Kanban' };
+// ---------- fichas: tabela e kanban ----------
+const JEITOS_DE_VER = { tabela: 'Tabela', kanban: 'Kanban' };
 let visaoAtual = {
   tipo: '',
   ver: 'tabela',
@@ -302,23 +299,18 @@ function desenharVisao(v, max = 1e9) {
     return `<p class="vazio">${v.filtros?.length || v.busca ? 'Nada com esses filtros. Tire um deles para ver mais.' : 'Nada por aqui ainda.'}</p>`;
   }
   const cab = n => `${figuraOuCaixinha(n)}<a href="#${esc(n.id)}">${esc(n.titulo)}</a>`;
-  const props = n => C.map(c => etiqueta(n.props[c.k], c)).filter(Boolean).slice(0, 3).join(' ');
+  const temTags = l.some(n => n.tags.length);
   const tab = L => {
     const o = ordemDe(v);
     const th = (k, t) =>
       `<th><button data-ord="${esc(k)}" aria-label="Ordenar por ${esc(t)}">${esc(t)}${o.k === k ? `<i class="${o.d < 0 ? 'vira' : ''}">${icone('seta-b')}</i>` : ''}</button></th>`;
-    return `<div class="scroll"><table class="tv"><thead><tr>${th('titulo', 'Nome')}${v.tipo ? '' : th('tipo', 'Tipo')}${C.map(c => th(c.k, c.nome)).join('')}${v.tipo === 'pagina' ? '' : th('resumo', 'Resumo')}${th('tags', 'Tags')}${v.tipo ? th('editado', 'Editada') : th('lacos', 'Laços')}</tr></thead><tbody>${L.slice(0, max).map(n => `<tr data-id="${esc(n.id)}" draggable="true"><td class="tn">${cab(n)}<button class="mini" data-espia="${esc(n.id)}" title="Abrir ao lado" aria-label="Abrir ${esc(n.titulo)} ao lado">${icone('lado')}</button></td>${v.tipo ? '' : `<td>${esc(nomeTipo(n))}</td>`}${C.map(c => `<td><button class="cel" data-prop="${esc(c.k)}" data-de="${esc(n.id)}" aria-label="${esc(c.nome)} de ${esc(n.titulo)}">${etiqueta(n.props[c.k], c)}</button></td>`).join('')}${v.tipo === 'pagina' ? '' : `<td class="tr">${esc(n.resumo)}</td>`}<td class="tr">${esc(n.tags.join(', '))}</td><td>${v.tipo ? esc(quandoFoi(n.editado)) : lacosDe(n.id).length || ''}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="scroll"><table class="tv"><thead><tr>${th('titulo', 'Nome')}${v.tipo ? '' : th('tipo', 'Tipo')}${C.map(c => th(c.k, c.nome)).join('')}${v.tipo === 'pagina' ? '' : th('resumo', 'Resumo')}${temTags ? th('tags', 'Tags') : ''}${v.tipo ? th('editado', 'Editada') : th('lacos', 'Laços')}</tr></thead><tbody>${L.slice(0, max).map(n => `<tr data-id="${esc(n.id)}" draggable="true"><td class="tn">${cab(n)}<button class="mini" data-espia="${esc(n.id)}" title="Abrir ao lado" aria-label="Abrir ${esc(n.titulo)} ao lado">${icone('lado')}</button></td>${v.tipo ? '' : `<td>${esc(nomeTipo(n))}</td>`}${C.map(c => `<td><button class="cel" data-prop="${esc(c.k)}" data-de="${esc(n.id)}" aria-label="${esc(c.nome)} de ${esc(n.titulo)}">${etiqueta(n.props[c.k], c)}</button></td>`).join('')}${v.tipo === 'pagina' ? '' : `<td class="tr">${esc(n.resumo)}</td>`}${temTags ? `<td class="tr">${esc(n.tags.join(', '))}</td>` : ''}<td>${v.tipo ? esc(quandoFoi(n.editado)) : lacosDe(n.id).length || ''}</td></tr>`).join('')}</tbody></table></div>`;
   };
-  const lis = L =>
-    `<ul class="lv">${L.slice(0, max).map(n => `<li data-id="${esc(n.id)}" draggable="true">${cab(n)}<span>${esc(n.resumo || trecho(n.corpo, 100))}</span>${props(n)}</li>`).join('')}</ul>`;
-  const gal = L =>
-    `<div class="gv">${L.slice(0, max).map(n => `<div class="gc" data-id="${esc(n.id)}" draggable="true">${n.imagem ? `<span class="gi">${imgTag(n.imagem)}</span>` : ''}<b>${cab(n)}</b><small>${esc(n.resumo || trecho(n.corpo, 80))}</small>${props(n) ? `<span class="gp">${props(n)}</span>` : ''}</div>`).join('')}</div>`;
   if (v.ver === 'kanban') {
     return desenharKanban({ ...v, maximo: max }, l, g, cg);
   }
-  const um = { tabela: tab, lista: lis, galeria: gal }[v.ver] || tab;
   if (!g) {
-    return um(l) + (l.length > max ? `<p class="det">E mais ${l.length - max}.</p>` : '');
+    return tab(l) + (l.length > max ? `<p class="det">E mais ${l.length - max}.</p>` : '');
   }
   const m = new Map();
   for (const n of l) {
@@ -327,7 +319,7 @@ function desenharVisao(v, max = 1e9) {
   }
   const ord = cg?.ops ? k => (cg.ops.indexOf(k) + 1) || 99 : () => 0;
   return [...m].sort((a, b) => ord(a[0]) - ord(b[0]) || a[0].localeCompare(b[0], 'pt'))
-    .map(([k, L]) => `<h3 class="gt">${esc(k)} <small>${L.length}</small></h3>${um(L)}`)
+    .map(([k, L]) => `<h3 class="gt">${esc(k)} <small>${L.length}</small></h3>${tab(L)}`)
     .join('');
 }
 // Lista vazia dentro de uma página: um botão cria a ficha já com o que a lista pede (por exemplo, Papel: Jogador).
@@ -383,7 +375,7 @@ function telaFichas() {
   const op = (l, a) =>
     l.map(([k, t]) => `<option value="${esc(k)}"${k === a ? ' selected' : ''}>${esc(t)}</option>`).join('');
   const campos = [
-    ['tags', 'Tags'],
+    ...(todasTags().length || v.filtros?.some(f => f.k === 'tags') ? [['tags', 'Tags']] : []),
     ...(v.tipo ? [] : [['tipo', 'Tipo']]),
     ...C.map(c => [c.k, c.nome]),
     ['resumo', 'Resumo'],

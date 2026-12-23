@@ -405,6 +405,18 @@ function normalQuadro(d) {
 }
 // Uma categoria que ainda não conhecemos fica guardada como veio: pode ser só a lista de categorias que não chegou.
 const tipoGuardado = t => /^[a-z0-9-]{1,60}$/.test(t || '') ? t : 'nota';
+// As fichas prontas já vieram com tags. Quem ainda tem essas fichas guardadas perde só as tags prontas:
+// as que a pessoa criou ficam.
+const TAGS_PRONTAS = new Set([
+  'Shadow Slave', 'personagem da novel', 'spoiler', 'poder', 'lugares', 'Feitiço', 'história', 'daemon',
+  'Os Sinos do Planalto', 'Bestiário', 'Memória', 'planalto', 'facção', 'Porto Vigia', 'Clã Ardósia',
+  'personagem pronto', 'Calados', 'Ato 4', 'Ato 5', 'regra', 'Coro do Badalo', 'Sineiros',
+  'Primeiro Pesadelo', 'Companhia Ferro-Velho', 'Clã credor'
+]);
+function semTagsProntas(id, tags) {
+  const veioPronta = /^sp-/.test(id) && (tags.includes('Shadow Slave') || tags.includes('Os Sinos do Planalto'));
+  return veioPronta ? tags.filter(tag => !TAGS_PRONTAS.has(tag)) : tags;
+}
 function normal(col, d, id) {
   const base = {
     id,
@@ -418,7 +430,7 @@ function normal(col, d, id) {
   };
   const escrita = {
     corpo: texto(d.corpo),
-    tags: listaDe(d.tags).map(String),
+    tags: semTagsProntas(id, listaDe(d.tags).map(String)),
     props: propsDe(d.props),
     larga: !!d.larga,
     modelo: !!d.modelo,

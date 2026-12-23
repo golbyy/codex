@@ -235,6 +235,10 @@ function rota() {
         busca: '',
         ...copiaDe(v)
       };
+      if (!JEITOS_DE_VER[visaoAtual.ver]) visaoAtual.ver = 'tabela'; // já existiram lista e galeria
+      // uma visão guardada com uma tag pronta, que não existe mais, ficaria sempre vazia
+      visaoAtual.filtros = (visaoAtual.filtros || [])
+        .filter(f => f.k !== 'tags' || !TAGS_PRONTAS.has(f.v) || todasTags().includes(f.v));
       // visões antigas guardavam "por nome" sem ninguém ter escolhido
       const { k, d } = visaoAtual.ordem || {};
       if (visaoAtual.ver === 'kanban' && k === 'titulo' && d === 1) visaoAtual.ordem = null;
@@ -1053,7 +1057,7 @@ document.addEventListener('click', async e => {
     return;
   }
   if (D('[data-mf]')) {
-    visaoAtual.filtros.push({ k: camposDaVisao(visaoAtual)[0]?.k || 'tags', op: 'e', v: '' });
+    visaoAtual.filtros.push({ k: camposDaVisao(visaoAtual)[0]?.k || 'resumo', op: 'e', v: '' });
     render(true);
     return;
   }
@@ -1180,7 +1184,7 @@ document.addEventListener('auxclick', e => {
   }
 });
 // Botão direito: as opções do que está embaixo do mouse.
-const TEM_MENU = '#lista .no, .kk, .anota, .caderno, .gc, .lv li, .tv tbody tr, .favs a';
+const TEM_MENU = '#lista .no, .kk, .anota, .caderno, .tv tbody tr, .favs a';
 document.addEventListener('contextmenu', e => {
   const onde = { x: e.clientX, y: e.clientY };
   const aba = e.target.closest('.aba');

@@ -75,8 +75,8 @@ function escolhaDeOrdem(visao) {
   return `<select id="vordem" aria-label="Ordem">${linhas.join('')}</select>`;
 }
 
-// Arrastar na tabela, na lista e na galeria. No kanban quem cuida é a coluna.
-registrarLista('#vres :is(.tv tbody tr, .lv li, .gc)', {
+// Arrastar na tabela. No kanban quem cuida é a coluna.
+registrarLista('#vres .tv tbody tr', {
   aceita: (id, alvo) => [...alvo.parentElement.children].some(irmao => idDoElemento(irmao) === id),
   irmaos: alvo => [...alvo.parentElement.children],
   guardar(ids) {

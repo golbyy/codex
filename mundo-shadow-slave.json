@@ -8,9 +8,7 @@
    "titulo": "Guia do mundo",
    "tipo": "nota",
    "resumo": "A porta de entrada: o que é cada coisa em Shadow Slave e em que ficha procurar.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "O mundo da novel, resumido para consultar na mesa. Serve para qualquer campanha.\n\n| Quero saber | Abra |\n|---|---|\n| o que aconteceu com o mundo | [[Descida do Feitiço]], [[Mundo desperto]] |\n| o que é Adormecido, Desperto, Mestre, Santo | [[Adormecido]], [[Desperto]], [[Mestre]], [[Santo]] |\n| como alguém ganha poder | [[Feitiço do Pesadelo]], [[Primeiro Pesadelo]], [[Aspecto]], [[Defeito]] |\n| para onde os Sleepers vão | [[Solstício de inverno]], [[Reino dos Sonhos]], [[Portal]] |\n| quem é mais forte que quem | [[Patentes]], [[Classes das criaturas]] |\n| o que se ganha matando | [[Memória]], [[Eco]], [[Fragmentos de alma]] |\n| quem manda | [[Clãs Legado]], [[Governo]], [[Soberanos]] |\n| de onde tudo veio | [[Épocas do mundo]], [[Deuses]], [[Daemons]] |\n| o que o nosso jogo muda | [[Novel e mesa]] |\n| o nome em inglês | [[Glossário]] |\n\nAs fichas com a etiqueta *spoiler* contam coisa que a novel só revela bem tarde. A wiki é escrita por fãs e também erra: na dúvida, vale o capítulo.",
    "criado": 1796817696000,
    "editado": 1796817696000
@@ -20,9 +18,7 @@
    "titulo": "Glossário",
    "tipo": "nota",
    "resumo": "Os termos do livro e como cada um aparece na novel em inglês.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "| No nosso livro | Na novel | O que é |\n|---|---|---|\n| Feitiço do Pesadelo | Nightmare Spell | [[Feitiço do Pesadelo]] |\n| Aspirante | Aspirant | infectado que ainda não venceu o Primeiro Pesadelo |\n| Adormecido, Sleeper, Dormente | Sleeper; o Feitiço diz Dreamer | venceu o Primeiro Pesadelo |\n| Desperto | Awakened | voltou por um Portal; também é o nome geral de quem tem poder |\n| Mestre, Ascendido | Master, Ascended | venceu o Segundo |\n| Santo, Transcendente | Saint, Transcendent | venceu o Terceiro |\n| Soberano, Supremo | Sovereign, Supreme | venceu o Quarto, ou subiu sozinho |\n| Sagrado, Espírito | Sacred, Spirit | uma divindade menor |\n| Portal | Gateway | a saída do Reino dos Sonhos |\n| Portão | Gate | o rasgo por onde as criaturas invadem |\n| Semente de Pesadelo | Seed of Nightmare | o que vira Portão se ninguém fechar |\n| Defeito | Flaw | [[Defeito]] |\n| Nível da Memória | Tier | quantos encantamentos cabem |\n| Fragmento, cristal de alma | soul shard | [[Fragmentos de alma]] |\n| Nome Verdadeiro | True Name | [[Nome Verdadeiro]] |\n| Portão dos Sonhos | Dream Gate | a passagem de um Soberano |\n\nPortal e Portão são o contrário um do outro: pelo Portal a gente volta para casa, pelo Portão os monstros chegam.",
    "criado": 1796817689000,
    "editado": 1796817689000
@@ -32,9 +28,7 @@
    "titulo": "Novel e mesa",
    "tipo": "nota",
    "resumo": "Onde o nosso jogo segue a novel e onde muda de propósito.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "| Assunto | Na novel | Na mesa |\n|---|---|---|\n| onde o Sleeper cai | em lugar que ninguém prevê, longe dos outros | o grupo cai junto |\n| dinheiro | créditos e pontos de contribuição; fragmentos também se vendem | fragmentos são a moeda |\n| treino antes do solstício | de poucos dias a um ano, conforme a data da infecção | o mestre escolhe |\n| [[Semente de Pesadelo]] | a menor já é de Segunda Categoria: vencer faz um Mestre | pode existir Semente menor, sem subir de Patente |\n| [[Defeito]] | todo Desperto do Feitiço tem um | igual |\n| morrer no [[Reino dos Sonhos]] | o corpo morre junto e não vira monstro | igual |\n| subir a Soberano sem Pesadelo | quatro requisitos, sem medida | três Sinais em Relógio e o Ato de Desafio |\n| perder a humanidade ao virar Sagrado | acontece, sem regra | três Laços |\n\nLugares, clãs e pessoas da novel ficam nestas fichas para consulta. Na nossa história, os nomes são nossos.",
    "criado": 1796817690000,
    "editado": 1796817690000
@@ -44,10 +38,7 @@
    "titulo": "Feitiço do Pesadelo",
    "tipo": "cat-feitico",
    "resumo": "A praga que escolhe jovens, joga cada um num Pesadelo e devolve os vivos com poder.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "Apareceu há umas cinco décadas. Hoje infecta quase só gente de **dezesseis a dezoito anos**; na primeira leva, pegou qualquer um. Quem é escolhido sente um sono impossível de vencer e, quando dorme, acorda no [[Primeiro Pesadelo]].\n\n- **Nem vivo, nem morto:** parece mais uma função do que uma criatura. Mesmo assim, vê tudo, ouve tudo e gosta de brincar com o destino.\n- **Fala por runas,** que só a própria pessoa vê e entende. Até quem é cego percebe as suas.\n- **Faz o trabalho difícil:** dá o instinto de usar Essência, guarda as [[Memória|Memórias]] na alma e leva a pessoa de um mundo ao outro.\n- **Avalia todo mundo.** A nota não mede a grandeza do feito: mede o quanto você se afastou do que estava destinado. Fora do Primeiro Pesadelo, ela quase não muda nada.\n\nDá para subir sem ele, como antigamente. É muito mais lento.\n\n*Fonte: wiki dos fãs, \"Nightmare Spell\".*",
    "criado": 1796817695000,
    "editado": 1796817695000
@@ -57,11 +48,7 @@
    "titulo": "Verdade do Feitiço",
    "tipo": "cat-feitico",
    "resumo": "Para que o Feitiço existe de verdade. Spoiler pesado.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "**Spoiler dos capítulos finais.**\n\nO Feitiço foi tecido por [[Weaver]] e tem dois trabalhos ao mesmo tempo:\n\n1. manter dormindo o [[Deus Esquecido]], que escapou do [[Vazio]] e ficou preso num pesadelo sem fim;\n2. criar gente forte o bastante para, um dia, matar esse deus.\n\nAs Sementes, os Portões, as criaturas e a [[Corrupção]] são o que vaza do sonho dele. Sunny conclui, no capítulo 2412, que deve haver um **Sétimo Pesadelo** depois do Sexto: aquele onde o deus dorme.\n\n*Fonte: wiki dos fãs, \"Nightmare Spell\" e \"Nightmares\".*",
    "criado": 1796817604000,
    "editado": 1796817604000
@@ -71,10 +58,7 @@
    "titulo": "Pesadelos",
    "tipo": "cat-feitico",
    "resumo": "As provações do Feitiço: cada uma é um pedaço do passado com um conflito para resolver.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "Cada Pesadelo refaz um acontecimento da história do [[Reino dos Sonhos]]. Quem entra ocupa o corpo de alguém daquele tempo e só sai quando o **conflito central** se resolve. Não existe jeito certo de resolver, e os desafiantes nem precisam estar do mesmo lado.\n\n| Pesadelo | Quem vence vira | Diferença |\n|---|---|---|\n| [[Primeiro Pesadelo]] | Sleeper | sozinho, feito sob medida |\n| Segundo | Mestre | em grupo; criaturas Despertas e Caídas, e às vezes uma Corrompida |\n| Terceiro | Santo | entra-se com o corpo de verdade |\n| Quarto | Soberano | rende também um [[Domínio]] |\n| Quinto | Sagrado | duas provas: uma pessoal e uma do grupo |\n| Sexto | Divino | ninguém deste tempo venceu |\n\nO que vem depois do Terceiro é segredo: para o mundo, a escada acaba no [[Santo]].\n\n- Do Segundo em diante, qualquer número de pessoas pode entrar. Quem já tem a Patente que aquele Pesadelo dá não entra mais.\n- Pular degrau é possível: um Desperto que vence o Terceiro vira Santo direto, mas costuma ficar mais fraco que os outros.\n- O que se aprende lá dentro vale tanto quanto o poder. Os grandes clãs escolhem a dedo as Sementes dos herdeiros.\n\n*Fonte: wiki dos fãs, \"Nightmares\".*",
    "criado": 1796817605000,
    "editado": 1796817605000
@@ -84,10 +68,7 @@
    "titulo": "Primeiro Pesadelo",
    "tipo": "evento",
    "resumo": "A primeira prova, sozinho e sob medida. Quem morre nela vira monstro no mundo desperto.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "O infectado entra como **Aspirante**: tem Atributos e um [[Aspecto]] ainda sem habilidade e sem [[Defeito]]. O papel que recebe é o de alguém parecido com ele.\n\n- **O que tem lá:** quase sempre Feras e Monstros; de vez em quando um Demônio; quase nunca algo acima de Diabo.\n- **Se vence:** a alma acorda e forma um [[Núcleo e Mar da Alma|núcleo]]. A pessoa volta com a primeira habilidade e o Defeito. A Avaliação pode melhorar o Aspecto e, muito raramente, render um [[Nome Verdadeiro]].\n- **Se morre:** o corpo vira um Portão em miniatura e deixa passar **uma** criatura. Por isso existe vigia do lado de fora.\n\nEssa Semente não cresce no Reino dos Sonhos, e sim dentro da alma da pessoa. Formar o núcleo a destrói.\n\n*Fonte: wiki dos fãs, \"Nightmares\" e \"Awakened\".*",
    "criado": 1796817606000,
    "editado": 1796817606000
@@ -97,10 +78,7 @@
    "titulo": "Solstício de inverno",
    "tipo": "evento",
    "resumo": "A noite em que todo Sleeper é levado ao Reino dos Sonhos. O corpo fica dormindo; quem vai é a alma.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "No solstício seguinte ao [[Primeiro Pesadelo]], todo Sleeper é levado ao [[Reino dos Sonhos]], para um lugar que ninguém consegue prever.\n\n- **O corpo fica.** Ele dorme no mundo desperto por dias, semanas ou meses. Na [[Academia dos Despertos]], fica numa cápsula, com curandeiros por perto.\n- **A alma vai,** num corpo de espírito que sente e sangra como o de verdade, e leva as [[Memória|Memórias]].\n- **Morrer lá é morrer aqui.** Não nasce monstro nenhum, ao contrário do Primeiro Pesadelo. Em casos raros, a alma acaba e o corpo continua respirando: é um [[Vazios e Perdidos|Vazio]].\n- **Para voltar,** é preciso achar um [[Portal]]. Quem consegue acorda Desperto, com a segunda habilidade.\n\n*Fonte: wiki dos fãs, \"Sleepers\", \"Dream Realm\" e \"Hollow\".*",
    "criado": 1796817607000,
    "editado": 1796817607000
@@ -110,10 +88,7 @@
    "titulo": "Semente de Pesadelo",
    "tipo": "cat-feitico",
    "resumo": "Cresce no Reino dos Sonhos com um Pesadelo dentro. Se ninguém a vence a tempo, vira Portão.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "Procurar e vencer Sementes é o dever de todo Desperto. A maioria não é achada a tempo, porque o [[Reino dos Sonhos]] é grande demais.\n\n- **Categoria:** a Semente de Segunda Categoria guarda um Segundo Pesadelo e abre um Portão de Segunda; a de Terceira, um Terceiro. E assim por diante.\n- **Antes ou depois:** dá para desafiá-la ainda fechada, que é melhor, ou depois de abrir, lutando até ela.\n- **O Chamado:** toda Semente chama quem tem poder, e quanto mais forte a pessoa, mais enlouquecedor o chamado. As criaturas também ouvem.\n- **Depois da vitória,** nasce um [[Portal]] no lugar dela, e o grupo passa a voltar por ali.\n\n**Na mesa:** três usos prontos. Uma Semente longe demais, um chamado que um personagem não consegue ignorar, e um lugar vencido que agora pode virar [[Cidadela]].\n\n*Fonte: wiki dos fãs, \"Seed of Nightmare\" e \"Call of Nightmare\".*",
    "criado": 1796817608000,
    "editado": 1796817608000
@@ -123,10 +98,7 @@
    "titulo": "Portão",
    "tipo": "cat-feitico",
    "resumo": "O rasgo que se abre no mundo desperto quando uma Semente amadurece. Só tem mão de lá para cá.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "Primeiro o ar afunda e a luz entorta. Depois abre um rasgo escuro, do tamanho da rua, e as criaturas saem em ondas.\n\n- **Mão única:** atravessar andando mata. Um Desperto só responde ao Chamado dormindo perto; a alma dele cai do outro lado, perto da Semente.\n- **Como se fecha:** alguém vai até a Semente e vence o Pesadelo.\n- **Aviso:** o [[Governo]] costuma detectar um Portão de dez minutos a alguns dias antes.\n\n| Categoria | O que é |\n|---|---|\n| Primeira | um Aspirante que falhou: uma criatura só |\n| Segunda | a mais comum. Dormentes, depois Despertas, depois Caídas, e um Guardião Caído |\n| Terceira | centenas de Caídas, com Corrompidas no meio |\n| Quarta e Quinta | catástrofe para um continente |\n\nQuanto mais Despertos fortes no mundo, mais Portões e mais fortes. A maior parte abre no fundo do mar, e por isso quase toda a água da Terra é território de monstro.\n\n*Fonte: wiki dos fãs, \"Nightmare Gate\".*",
    "criado": 1796817609000,
    "editado": 1796817609000
@@ -136,10 +108,7 @@
    "titulo": "Portal",
    "tipo": "cat-feitico",
    "resumo": "A passagem do Reino dos Sonhos para casa, e a âncora de quem volta para lá.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "Fica quase sempre dentro ou perto do ponto mais chamativo da região. Cada um funciona de um jeito: um altar que se toca, um anel de ferro no chão, uma escultura atrás de uma queda d'água.\n\n- **Para o Sleeper:** atravessar é despertar. O núcleo evolui e vem a segunda habilidade.\n- **Para o Desperto:** ele fica ancorado ali. Toda vez que dorme, acorda perto daquele Portal, e precisa esperar umas dez horas para usá-lo de novo.\n- **Trocar de âncora:** basta usar outro Portal. O difícil é chegar até ele.\n- **Portal destruído:** quem estava ancorado cai em outro qualquer, por sorteio.\n\nQuem controla o Portal controla quem volta para casa. É por isso que as pessoas constroem [[Cidadela|Cidadelas]] em volta deles.\n\n*Fonte: wiki dos fãs, \"Gateway\" e \"Awakened\".*",
    "criado": 1796817610000,
    "editado": 1796817610000
@@ -149,10 +118,7 @@
    "titulo": "Viagem entre os mundos",
    "tipo": "cat-feitico",
    "resumo": "Como cada Patente vai e volta do Reino dos Sonhos, e o que dá para levar.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "| Patente | Como viaja | O que leva |\n|---|---|---|\n| Sleeper | em espírito, no [[Solstício de inverno]]; volta por um Portal | as Memórias |\n| Desperto | em espírito, sempre que dorme | as Memórias |\n| Mestre | com o corpo, quando quer; volta por um Portal até a marca que deixou no mundo desperto | carga, até certo peso |\n| Santo | com o corpo, sem precisar de Portal; tem uma marca em cada mundo | uma ou duas pessoas |\n| Soberano | abre um Portão dos Sonhos, uma ponte que fica de pé | multidões e caravanas |\n\n- Viajar pede tempo e concentração: não dá para fugir assim no meio da luta.\n- A melhor hora de emboscar um Mestre é quando ele está chegando.\n- Uma pessoa comum só pisa no Reino dos Sonhos levada por um Santo ou por um Portão dos Sonhos.\n- Soberanos sentem a Terra empurrá-los para fora.\n\n*Fonte: wiki dos fãs, \"Awakened\", \"Master\", \"Tether\", \"Saint\" e \"Waking World\".*",
    "criado": 1796817611000,
    "editado": 1796817611000
@@ -162,10 +128,7 @@
    "titulo": "Vazios e Perdidos",
    "tipo": "cat-feitico",
    "resumo": "O que sobra quando a alma morre sem o corpo, ou o corpo morre sem a alma.",
-   "tags": [
-    "Shadow Slave",
-    "Feitiço"
-   ],
+   "tags": [],
    "corpo": "- **Vazio:** a alma foi destruída e o corpo continua vivo, sem ninguém dentro. Muitos ficam na [[Academia dos Despertos]], cuidados pela família.\n- **Perdido:** o corpo morreu no mundo desperto, e a alma ficou presa no [[Reino dos Sonhos]]. Só volta para casa quem virar Mestre: a subida junta corpo e espírito num só.\n\nSó acontece abaixo de Mestre.\n\n**Na mesa:** um Perdido é um ótimo personagem do mestre. Ele sabe tudo de uma Cidadela, porque nunca mais saiu dela.\n\n*Fonte: wiki dos fãs, \"Hollow\", \"Lost\" e \"Master\".*",
    "criado": 1796817612000,
    "editado": 1796817612000
@@ -175,10 +138,7 @@
    "titulo": "Patentes",
    "tipo": "cat-poder",
    "resumo": "Os sete degraus, para gente e para criatura, e o que muda em cada um.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "| Gente | Criatura | O que o degrau significa |\n|---|---|---|\n| [[Adormecido]] (Dormente) | Dormente | começo |\n| [[Desperto]] | Desperta | acordar |\n| [[Mestre]] (Ascendido) | Caída | passar do humano; cair no abismo |\n| [[Santo]] (Transcendente) | Corrompida | virar outra coisa |\n| Supremo | Grande | desconhecido até agora |\n| Espírito (Sagrado) | Amaldiçoada | desconhecido até agora |\n| Divino | Profana | desconhecido até agora |\n\nPara o mundo, a escada acaba no Santo. O resto está em [[Níveis desconhecidos]].\n\n- A cada degrau vem uma habilidade nova. A do Santo é uma **Transformação**.\n- A distância entre degraus cresce: de Caída para Corrompida é bem mais longe do que de Desperta para Caída.\n- Nem todo Santo é igual. Contam o Pesadelo vencido, as lutas e o controle da Essência.\n\n*Fonte: wiki dos fãs, \"Hierarchy of Nightmare Creatures and Awakened Humans\".*",
    "criado": 1796817692000,
    "editado": 1796817692000
@@ -188,10 +148,7 @@
    "titulo": "Adormecido",
    "tipo": "cat-poder",
    "resumo": "Quem sobreviveu ao Primeiro Pesadelo e ainda não voltou do Reino dos Sonhos. Também: Sleeper, Sonhador, Dormente.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "É o primeiro degrau de verdade, e é onde os personagens começam. Já não é uma pessoa comum, mas ainda não provou nada.\n\n- **Tem:** um núcleo, um [[Aspecto]] com a primeira habilidade, um [[Defeito]] e, com sorte, uma [[Memória]] ou outra.\n- **Vive com prazo:** no [[Solstício de inverno]] seguinte, a alma vai para o [[Reino dos Sonhos]] e o corpo fica dormindo.\n- **Como sobe:** acha um [[Portal]] e volta para casa. Acorda como [[Desperto]].\n- **Se não achar,** não acorda mais.\n\n**Na mesa:** um Adormecido armado luta parelho com uma Fera Dormente. Dois ou três contra uma coisa maior ainda é fuga.\n\n*Fonte: wiki dos fãs, \"Sleepers\" e \"Awakened\".*",
    "criado": 1796817614000,
    "editado": 1796817614000
@@ -201,10 +158,7 @@
    "titulo": "Desperto",
    "tipo": "cat-poder",
    "resumo": "O Adormecido que achou um Portal e voltou. É quem caça Sementes e segura o mundo de pé.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "A palavra tem dois usos: o nome desta Patente e o nome geral de qualquer pessoa com poder.\n\n- **Ganha:** a segunda habilidade e um corpo bem acima do humano.\n- **Dorme e vai:** toda vez que pega no sono, a alma volta ao [[Reino dos Sonhos]], perto do [[Portal]] em que está ancorada.\n- **O dever dele:** achar [[Semente de Pesadelo|Sementes]], vencer e fechar [[Portão|Portões]].\n- **Como sobe:** enche o núcleo e vence o Segundo Pesadelo. Vira [[Mestre]].\n\n**Na mesa:** é a Patente do profissional. O mundo o conhece pelo trabalho, paga bem e cobra caro.\n\n*Fonte: wiki dos fãs, \"Awakened\".*",
    "criado": 1796817615000,
    "editado": 1796817615000
@@ -214,10 +168,7 @@
    "titulo": "Mestre",
    "tipo": "cat-poder",
    "resumo": "O nome da Patente é Ascendido. Venceu o Segundo Pesadelo e viaja entre os mundos com o próprio corpo.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "O corpo e o espírito viram uma coisa só. Um Mestre decide uma batalha sozinho, e quase todo clã importante tem os seus.\n\n- **Ganha:** a terceira habilidade e um controle muito mais fino da Essência.\n- **Viaja quando quer,** com o corpo de verdade, e leva carga. Para voltar, ainda precisa de um [[Portal]].\n- **Não vira mais** um Vazio nem um Perdido ([[Vazios e Perdidos]]).\n- **Como sobe:** enche o núcleo e vence o Terceiro Pesadelo. Vira [[Santo]].\n\nNem todo Mestre é igual: conta muito qual Pesadelo ele venceu.\n\n*Fonte: wiki dos fãs, \"Master\" e \"Awakened\".*",
    "criado": 1796817616000,
    "editado": 1796817616000
@@ -227,10 +178,7 @@
    "titulo": "Santo",
    "tipo": "cat-poder",
    "resumo": "O nome da Patente é Transcendente. É quase um semideus, e o nível mais alto que a humanidade conhece.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "A alma fica maior que o corpo e se mistura com um pedaço do mundo. Quando um Santo chega, o ar em volta responde.\n\n- **Ganha:** a **Transformação**, uma forma própria de lutar, e começa a impor a [[Vontade]].\n- **Atravessa os mundos** sem Portal e leva uma ou duas pessoas junto.\n- **Pode ligar a alma a uma [[Cidadela]]** e comandar os poderes do lugar.\n- **São pouquíssimos,** e todo mundo sabe o nome deles.\n\nAcima daqui, ninguém sabe o que existe: veja [[Níveis desconhecidos]].\n\n*Fonte: wiki dos fãs, \"Saint\".*",
    "criado": 1796817617000,
    "editado": 1796817617000
@@ -240,10 +188,7 @@
    "titulo": "Níveis desconhecidos",
    "tipo": "cat-poder",
    "resumo": "Supremo, Espírito e Divino: nomes que aparecem nas runas e que ninguém sabe explicar até agora.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "O [[Feitiço do Pesadelo]] dá nome a três degraus acima do [[Santo]]. As ruínas falam de seres desse tamanho. Fora isso, é tudo boato: ninguém sabe dizer como se chega lá, o que eles fazem ou se já existiu alguém assim entre os humanos.\n\n- **Supremo**\n- **Espírito**, que as runas também chamam de Sagrado\n- **Divino**\n\n**Para o mestre:** o que está por trás disso fica nas fichas com a etiqueta *spoiler*, como [[Soberanos]], [[Domínio]] e [[Apoteose]]. Nenhum personagem começa sabendo.\n\n*Fonte: wiki dos fãs, \"Hierarchy of Nightmare Creatures and Awakened Humans\" e \"Sovereign\".*",
    "criado": 1796817618000,
    "editado": 1796817618000
@@ -253,10 +198,7 @@
    "titulo": "Classes das criaturas",
    "tipo": "cat-poder",
    "resumo": "De Fera a Titã: quantos núcleos a criatura tem e do que ela é capaz.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "| Classe | Núcleos | O que esperar |\n|---|---|---|\n| Fera | 1 | forte e sem cabeça |\n| Monstro | 2 | um resto torto de inteligência |\n| Demônio | 3 | pensa um pouco e pode ter habilidade |\n| Diabo | 4 | esperto, com poderes que parecem Aspecto |\n| Tirano | 5 | manda em criaturas menores e tem território |\n| Terror | 6 | muda o lugar em volta; é mais um fenômeno do que um bicho |\n| Titã | 7 | uma calamidade ambulante, solitária |\n\nA Classe mede quantidade; a Patente mede qualidade. Gente tem um núcleo só, com raríssimas exceções.\n\n**Como evoluem:** o Demônio desenvolve um poder e vira Diabo. O Diabo toma território e servos e vira Tirano. O Tirano devora os próprios servos e vira Terror. O Terror se espalha até o limite, se junta de novo e vira Titã. Um ninho sem servos pode ser má notícia.\n\n*Fonte: wiki dos fãs, \"Nightmare Creatures\".*",
    "criado": 1796817619000,
    "editado": 1796817619000
@@ -266,10 +208,7 @@
    "titulo": "Criaturas do Pesadelo",
    "tipo": "cat-poder",
    "resumo": "Seres tomados pela Corrupção. Enlouquecidos, mas não sem lógica.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "São almas tomadas pela [[Corrupção]]: no lugar da luz do núcleo, uma massa escura com veias. A cabeça delas não funciona como a nossa, e chamar de burrice é o erro que mata.\n\n- No [[Reino dos Sonhos]] brigam entre si. Quando atravessam um [[Portão]], não.\n- Algumas imitam gente. Fora os que vieram do mundo desperto, não existem humanos no Reino dos Sonhos.\n- Sempre têm Patente ([[Patentes]]) e Classe ([[Classes das criaturas]]).\n- Mortas, deixam [[Fragmentos de alma]] limpos. A morte acaba com a Corrupção.\n\n*Fonte: wiki dos fãs, \"Nightmare Creatures\" e \"Dream Realm\".*",
    "criado": 1796817620000,
    "editado": 1796817620000
@@ -279,10 +218,7 @@
    "titulo": "Aspecto",
    "tipo": "cat-poder",
    "resumo": "O poder de cada um: único, feito das afinidades e das escolhas da pessoa.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "O Aspecto é da pessoa. O [[Feitiço do Pesadelo]] só ajuda a destrancar.\n\n- **Habilidades:** uma como Sleeper, outra ao despertar, outra como Mestre. Como Santo, a Transformação.\n- **Tipo:** de combate ou de utilidade. O de utilidade pode ser inútil numa luta e valer uma fortuna para uma cidade.\n- **Patente do Aspecto:** mede o potencial, não quem ganha a briga. Pode subir com um grande feito.\n- **Legado do Aspecto:** quase todo Aspecto tem um, e quase ninguém o alcança. Cada um pede coisas diferentes, e só o Feitiço sabe quais. Quem o domina recebe uma **Relíquia de Legado**, às vezes o começo de um clã inteiro.\n- **Família:** parentes costumam despertar Aspectos parecidos.\n\nSempre vem com um [[Defeito]]. Costuma-se dizer que, quanto pior o Defeito, mais extraordinário o Aspecto.\n\n*Fonte: wiki dos fãs, \"Aspect\" e \"Legacy Relics\".*",
    "criado": 1796817691000,
    "editado": 1796817691000
@@ -292,10 +228,7 @@
    "titulo": "Defeito",
    "tipo": "cat-poder",
    "resumo": "A maldição que vem com o Aspecto. Nunca é por acaso, e não dá para passar sem ela.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "Todo Desperto do Feitiço tem um. O Defeito mexe com algo fundo da pessoa: contraria quem ela é, entorta o que ela ama ou nasce do próprio poder. Quem conhece bem alguém consegue adivinhar o Defeito dele.\n\n- **Não dá para vencer,** mas dá para contornar, como quem dá a volta numa montanha.\n- **Virar o Defeito do avesso** só o troca por outro, geralmente pior.\n- **É segredo.** Nem o exército exige que o soldado conte o seu.\n- Sem Aspecto e Defeito, ninguém chega a Santo.\n\nExemplos da novel, bons de modelo para criar um:\n\n| De quem | O Defeito |\n|---|---|\n| [[Sunny]] | não pode mentir, e tem que responder o que perguntam |\n| [[Nephis]] | usar o poder dói como ser queimada viva |\n| [[Cassie]] | perdeu a visão |\n| [[Effie]] | todas as necessidades do corpo são exageradas, a fome primeiro |\n| [[Kai]] | percebe quando alguém mente para ele |\n| [[Jet]] | já está morta: precisa de Essência dos outros para seguir de pé |\n| [[Rain]] | não consegue matar |\n| [[Morgan]] | o que ela toca fica frágil e quebra |\n\nA explicação mais funda é bonita: a imperfeição é uma lei do mundo, e o que é perfeito não cresce.\n\n*Fonte: wiki dos fãs, \"Flaw\" e as páginas de cada personagem.*",
    "criado": 1796817622000,
    "editado": 1796817622000
@@ -305,10 +238,7 @@
    "titulo": "Núcleo e Mar da Alma",
    "tipo": "cat-poder",
    "resumo": "Onde a Essência mora, e o lugar interior que cada Desperto pode visitar.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "- **Núcleo:** guarda a Essência e fica na altura do coração. Um núcleo cheio é o normal antes de desafiar o próximo Pesadelo.\n- **Mar da Alma:** o lugar interior de cada um. O núcleo aparece como uma estrela no céu, e ali ficam as [[Memória|Memórias]] e os [[Eco|Ecos]]. Dá para visitá-lo sem perder de vista o que acontece em volta.\n- **Essência:** volta sozinha, devagar. O Desperto inunda o corpo inteiro com ela; o Mestre reforça só o músculo que precisa; o Santo faz isso como quem respira.\n- **Santo com Cidadela:** uma cópia do lugar aparece no Mar da Alma dele.\n\n**Na mesa:** peça a cada jogador para descrever o Mar da Alma do personagem. Uma frase basta, e diz muito.\n\n*Fonte: wiki dos fãs, \"Soul Core\", \"Soul Sea\" e \"Essence\".*",
    "criado": 1796817623000,
    "editado": 1796817623000
@@ -318,10 +248,7 @@
    "titulo": "Fragmentos de alma",
    "tipo": "cat-poder",
    "resumo": "Os cristais que sobram do núcleo de uma criatura morta. Absorvidos, fortalecem.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "São pedaços de um núcleo quebrado, ainda com Essência. Absorver aumenta o quanto cabe no núcleo de quem absorve. A Patente do fragmento importa.\n\n- Podem ser guardados, vendidos e trocados. Por isso viram dinheiro.\n- Os encantamentos fortes também se apoiam neles: quanto mais fragmentos numa [[Memória]], maior o Nível dela.\n- Matar outra pessoa rende uma parte do que ela acumulou. É por isso que há quem cace gente.\n\n**Fragmento de sombra** é outra coisa e só existe para [[Sunny]]: não se guarda nem se vende.\n\n*Fonte: wiki dos fãs, \"Spell Status Page\", \"Memory\" e \"Essence\".*",
    "criado": 1796817624000,
    "editado": 1796817624000
@@ -331,10 +258,7 @@
    "titulo": "Memória",
    "tipo": "cat-poder",
    "resumo": "Item tecido na alma. Aparece quando chamado, se conserta guardado e some com o dono.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "- Vem do [[Feitiço do Pesadelo]], depois de uma morte, ou de raros Despertos que sabem criar.\n- **Chamar e guardar:** guardada, vira Essência e se conserta aos poucos. Destruída de vez, acabou.\n- **Passar para outro** pede toque.\n- **Quando o dono morre,** some junto. A exceção é a Memória de Fragmento, que fica.\n- Ajusta-se ao corpo e não perde o fio.\n\n| O que | De onde vem |\n|---|---|\n| Patente | da criatura (uma Caída deixa Memória Ascendida) |\n| Nível, de I a VII | da Classe: um Tirano deixa Nível V |\n\n**Tipos:** arma, armadura, ferramenta, amuleto (raro) e traje (raro, vai por cima da armadura). As mais cobiçadas são as de voo e as que protegem a mente e a alma.\n\nQuanto mais forte a criatura, mais rara a recompensa.\n\n*Fonte: wiki dos fãs, \"Memory\".*",
    "criado": 1796817625000,
    "editado": 1796817625000
@@ -344,10 +268,7 @@
    "titulo": "Eco",
    "tipo": "cat-poder",
    "resumo": "A cópia de uma criatura morta, que obedece ao dono. Não tem alma.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "Um Eco se vira sozinho em coisas simples, mas não está vivo. Fica igual ao que a criatura era quando morreu: **não cresce**. Machucado, se recupera guardado, devagar. Destruído de vez, acabou.\n\nExiste Eco de gente: igual à pessoa, de olhar vazio.\n\nCriar um Eco à mão é quase impossível. O clã [[Valor]] conseguiu alguns, que ficam com os membros mais importantes.\n\n*Fonte: wiki dos fãs, \"Echo\" e \"Valor Clan\".*",
    "criado": 1796817626000,
    "editado": 1796817626000
@@ -357,10 +278,7 @@
    "titulo": "Nome Verdadeiro",
    "tipo": "cat-poder",
    "resumo": "Um título raríssimo que prende a pessoa a quem ela é. Nas mãos erradas, vira coleira.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "O Feitiço o dá aos mais excepcionais, no Primeiro Pesadelo ou depois. Sozinho, não faz nada. Mas ancora a pessoa: ela pode esquecer tudo e ainda achar o caminho de volta.\n\n- Quem tem um fica mais ligado ao lado mágico do mundo, para influenciar e ser influenciado.\n- Contar o seu é um presente e um risco. Os antigos [[Soberanos]] escondiam os deles.\n- A língua dos deuses era feita só de Nomes Verdadeiros. Falar nela era mudar o mundo.\n\n**Na mesa:** guarde para um momento único da campanha e escolha junto com o jogador, a partir do que o personagem fez.\n\n*Fonte: wiki dos fãs, \"True Name\".*",
    "criado": 1796817627000,
    "editado": 1796817627000
@@ -370,10 +288,7 @@
    "titulo": "Feitiçarias",
    "tipo": "cat-poder",
    "resumo": "Os jeitos de fazer magia que não vêm do Aspecto.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "| Feitiçaria | Como funciona | De quem veio |\n|---|---|---|\n| Tecelagem | fios de Essência em padrões que quase ninguém enxerga; é do que o Feitiço e as [[Memória]] são feitos | [[Weaver]] |\n| Trama de diamante | uma versão antiga e bruta, com fios de verdade | [[Nether]] |\n| Runas | Nomes Verdadeiros escritos | [[Hope]] |\n| Nomes | Nomes Verdadeiros falados, direto; chamam de *Shaping* | a língua dos deuses |\n| Milagres | a vontade de um deus acontecendo | os [[Deuses]] |\n\nOs ferreiros do clã [[Valor]] não tecem: criam Memórias porque os Aspectos da família são assim.\n\n*Fonte: wiki dos fãs, \"Sorcery\" e \"Weaving\".*",
    "criado": 1796817628000,
    "editado": 1796817628000
@@ -383,10 +298,7 @@
    "titulo": "Linhagem divina",
    "tipo": "cat-poder",
    "resumo": "O sangue de um deus ou daemon, que passa de pais para filhos.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "Fortalece por inteiro e em especial num ponto, conforme o deus. O que ela guarda aparece aos poucos, quanto mais alto a pessoa sobe.\n\n- **De onde vem:** quase sempre de uma Memória de Linhagem, ganha pelos primeiros Despertos e consumida.\n- **É perigosa.** Quem não combina com ela pode morrer ao receber.\n- **Não escolhe o Aspecto.** Dá para ter o sangue de um deus e um poder de outro.\n\n| Clã | Sangue |\n|---|---|\n| [[Valor]] | Deusa da Guerra |\n| [[Song]] | Deus das Feras |\n| [[Casa da Noite]] | Deus da Tempestade |\n| [[Chama Imortal]] | Deus do Sol |\n\n*Fonte: wiki dos fãs, \"Divine Lineage\", \"Aspect\" e as páginas dos clãs.*",
    "criado": 1796817629000,
    "editado": 1796817629000
@@ -396,10 +308,7 @@
    "titulo": "Vontade",
    "tipo": "cat-poder",
    "resumo": "O que a alma de um Santo exige do mundo. É a base de tudo que vem depois.",
-   "tags": [
-    "Shadow Slave",
-    "poder"
-   ],
+   "tags": [],
    "corpo": "Um Santo começa a impor a Vontade; um Soberano vive dela. Ela perde força quando passa por intermediários, e o contrário dela é a dúvida.\n\nDominar a própria Vontade é considerado a parte mais difícil do caminho para [[Soberanos|Soberano]].\n\n**Na mesa:** Golpe, Armadura, Impor e Cortar, no capítulo *Santos, Soberanos e Sagrados*.\n\n*Fonte: wiki dos fãs, \"Will\" e \"Sovereign\".*",
    "criado": 1796817630000,
    "editado": 1796817630000
@@ -409,11 +318,7 @@
    "titulo": "Domínio",
    "tipo": "cat-poder",
    "resumo": "O pedaço do mundo que responde a um Soberano. Dentro dele, ele é quase invencível.",
-   "tags": [
-    "Shadow Slave",
-    "poder",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "É a extensão do [[Aspecto]] de um Soberano. Cresce com autoridade: gente, território, [[Cidadela|Cidadelas]]. Quando um Santo serve a um Soberano e toma uma Cidadela, o Domínio cresce junto.\n\nExistem dois jeitos de ter um: o natural, de dentro para fora, e o do Feitiço, em cima de Cidadelas.\n\n| De quem | O que é |\n|---|---|\n| [[Anvil]] | espadas |\n| [[Ki Song]] | sangue e os corpos que ela move |\n| [[Asterion]] | uma ideia: cresce quando sabem que ele existe |\n| [[Nephis]] | o desejo no coração das pessoas; não tem fronteira |\n| [[Mordret]] | só ele mesmo, em milhões de corpos |\n\nA proteção contra a [[Corrupção]] que as pessoas sentem num Domínio não vem do Soberano: vem das Cidadelas.\n\n*Fonte: wiki dos fãs, \"Domain\", \"Hunger Domain\", \"Longing Domain\" e \"Mirror Domain\".*",
    "criado": 1796817631000,
    "editado": 1796817631000
@@ -423,11 +328,7 @@
    "titulo": "Supremacia natural",
    "tipo": "cat-poder",
    "resumo": "Como virar Soberano sem o Quarto Pesadelo, segundo Eurys.",
-   "tags": [
-    "Shadow Slave",
-    "poder",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "**Spoiler.** Quem explica é Eurys, um morto muito antigo que Sunny encontra. A essência da Supremacia é o **desafio**: o mundo já tem dono, e é preciso muita ousadia para reivindicar um pedaço.\n\n1. Uma [[Vontade]] própria, e saber usá-la.\n2. Um [[Domínio]] nascente.\n3. Uma ligação funda com o elemento-fonte.\n4. Um **ato de desafio supremo** contra algo maior: um governante, uma lei do mundo, um deus.\n\n**Na mesa:** são os três Sinais e o Ato de Desafio.\n\n*Fonte: wiki dos fãs, \"Eurys\" e \"Sovereign\".*",
    "criado": 1796817632000,
    "editado": 1796817632000
@@ -437,11 +338,7 @@
    "titulo": "Apoteose",
    "tipo": "cat-poder",
    "resumo": "Virar Sagrado: a maior distância entre dois degraus, e o risco de deixar de ser você.",
-   "tags": [
-    "Shadow Slave",
-    "poder",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "**Spoiler.** O Quinto Pesadelo tem duas provas, uma pessoal e uma do grupo; falhar em qualquer uma é morrer. Na primeira, o desafiante enfrenta o próprio [[Domínio]]: vidas, medos e lembranças demais, uma eternidade num instante.\n\nO Feitiço não se importa se quem sai ainda é a mesma pessoa. O que segura é uma âncora forte: gente, um nome, um motivo.\n\nNa Terra é impossível subir assim pelo caminho natural. No [[Reino dos Sonhos]] é perigoso, porque as leis de lá estão podres.\n\n*Fonte: wiki dos fãs, \"Nightmares\", \"Waking World\" e \"Apotheosis\".*",
    "criado": 1796817633000,
    "editado": 1796817633000
@@ -451,9 +348,7 @@
    "titulo": "Mundo desperto",
    "tipo": "reino",
    "resumo": "A Terra: mar alto, ar ruim, poucas cidades enormes e muradas, e Portões que se abrem sem pedir licença.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "Antes do Feitiço, a Terra já estava mal. O gelo da Antártida derreteu, o mar engoliu cidades, bilhões fugiram, e as guerras por recurso usaram de tudo. Quando a poeira baixava, veio a [[Descida do Feitiço]].\n\n- **As cidades** são poucas, gigantes e muradas, uma por quadrante. A maior é a [[Capital do Quadrante Norte]].\n- **Fora delas,** lama, neve e carcaça de monstro.\n- **Quem manda:** o [[Governo]] e os [[Clãs Legado]].\n- **Cidadania** tem sete graus. Sem o chip não há comida decente nem direitos: sobra a [[Periferia]].\n- **Despertos** têm dinheiro, privilégio e um comunicador. Se um [[Portão]] abre perto, eles vão.\n\nA Terra é o mundo da Deusa da Guerra, feito para a razão e a técnica. Magia nunca pegou bem aqui, e ela foi o último mundo a ser infectado.\n\n*Fonte: wiki dos fãs, \"Waking World\" e \"Government\".*",
    "criado": 1796817693000,
    "editado": 1796817693000
@@ -463,9 +358,7 @@
    "titulo": "Capital do Quadrante Norte",
    "tipo": "lugar",
    "resumo": "A maior cidade que sobrou na Terra, na Ásia. Limpa por dentro, venenosa em volta.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "Abriga perto de um décimo da humanidade: centenas de milhões de pessoas. As torres de liga branca sobem e descem muito, ligadas por pontes e túneis. As árvores são de mentira, e os telões mostram paisagens que não existem mais.\n\n- **Centro:** casas baixas em terraços, com jardim de verdade. É o luxo.\n- **[[Periferia]]:** onde fica quem não coube.\n- **[[Academia dos Despertos]]:** uma cidade dentro da cidade.\n- **Portos fortificados:** navios de um quilômetro, cheios de cicatriz. O mar é dos monstros.\n- **Transporte:** trens magnéticos para o povo; carro particular é raro e pede licença; trem blindado entre continentes.\n\n*Fonte: wiki dos fãs, \"Northern Quadrant Siege Capital\".*",
    "criado": 1796817635000,
    "editado": 1796817635000,
@@ -478,9 +371,7 @@
    "titulo": "Periferia",
    "tipo": "lugar",
    "resumo": "Os prédios-colmeia em volta da cidade, com ar venenoso. Pouca gente de lá sobrevive ao Primeiro Pesadelo.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "A cidade não consegue sustentar todo mundo, então cerca de um quinto da população fica do lado de fora da vista: algo como sessenta a setenta milhões de pessoas.\n\n- O ar queima. As fábricas ficam embaixo da terra. A comida é um pacote de ração sintética.\n- As pessoas são mais baixas e adoecem cedo. Túmulo é coisa rara.\n- O muro protege do vento da terra morta; o preconceito vem de dentro.\n\n**Na mesa:** é a origem de quem chega ao Pesadelo sem treino nenhum e com muita vontade de não voltar para lá.\n\n*Fonte: wiki dos fãs, \"Outskirts\".*",
    "criado": 1796817636000,
    "editado": 1796817636000,
@@ -493,9 +384,7 @@
    "titulo": "Academia dos Despertos",
    "tipo": "lugar",
    "resumo": "O complexo do governo que prepara os Sleepers do mundo inteiro. Uns mil por ano.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "Uma fortaleza com muro alto, fosso e torres antiaéreas, dentro da [[Capital do Quadrante Norte]]. Recebe todo Sleeper que quiser, de qualquer quadrante, com comida, cama e aulas.\n\n- **O problema:** cada um é infectado numa data. Uns têm um ano para se preparar, outros têm dias. No começo do ano há uma turma nova por mês; perto do solstício, uma por semana.\n- **Entrevista:** na chegada, contam o Pesadelo e o Aspecto, e são classificados. Dá para mentir. Muita gente mente.\n- **Centro médico:** é ali que eles entram nas cápsulas no [[Solstício de inverno]]. É ali também que ficam os [[Vazios e Perdidos|Vazios]].\n- **Biblioteca:** papel não deixa rastro digital. Quem tem segredo pesquisa ali.\n\n*Fonte: wiki dos fãs, \"Awakened Academy\".*",
    "criado": 1796817637000,
    "editado": 1796817637000,
@@ -508,9 +397,7 @@
    "titulo": "Antártida",
    "tipo": "lugar",
    "resumo": "O quadrante sul, já sem gelo. Foi onde a Corrente de Pesadelos começou.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "Virou terra habitável depois do derretimento, com centenas de milhões de pessoas. Três partes: a Ocidental, quase toda embaixo d'água; o Centro, estreito e montanhoso, com as cidades-fortaleza; a Oriental, a maior e a mais povoada.\n\nFoi evacuada às pressas quando os Portões começaram a abrir um atrás do outro, na [[Corrente de Pesadelos]].\n\n*Fonte: wiki dos fãs, \"Southern Quadrant\" e \"Chain of Nightmares\".*",
    "criado": 1796817638000,
    "editado": 1796817638000,
@@ -523,9 +410,7 @@
    "titulo": "Governo",
    "tipo": "grupo",
    "resumo": "Dá os chips de cidadania, vigia os Portões e registra todo Desperto do mundo.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "- **No [[Mundo desperto]]** é forte: exército, Academia, detecção de Portões.\n- **No [[Reino dos Sonhos]]** pesa menos que os clãs, mas tem gente em toda Cidadela importante e serve de ponte entre eles.\n- **Paga bem por informação** sobre o Feitiço, as criaturas e os lugares. Ponto de contribuição vale mais que crédito.\n- **Classifica gente:** *S* para quem pode fazer diferença no mundo, *SS* para quem deve virar Santo.\n- **Soldado Desperto** vale um posto acima do que teria. Um batalhão comum dá conta de criaturas Dormentes.\n\nTambém cuida do que ninguém conta: Desperto que perde o controle é executado. Não existe prisão que segure um Aspecto.\n\n*Fonte: wiki dos fãs, \"Government\" e \"Awakened\".*",
    "criado": 1796817639000,
    "editado": 1796817639000
@@ -535,9 +420,7 @@
    "titulo": "Clãs Legado",
    "tipo": "grupo",
    "resumo": "Famílias de Despertos, com terras, soldados e herança. Quase todas nasceram com a primeira geração.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "O nome vem das Relíquias de Legado (veja [[Aspecto]]). Um clã é um pequeno país: parentes, administradores, artesãos, soldados comuns, Despertos a serviço e as famílias de todos.\n\n- **Grandes clãs:** [[Valor]], [[Song]] e a [[Casa da Noite]]. Antes, também a [[Chama Imortal]].\n- **Clãs menores:** vassalos de um dos grandes. Muitos cuidam de uma [[Cidadela]] pequena.\n- **Brigas** entre clãs se resolvem por duelo. Se fosse por guerra, não sobrava ninguém.\n- **Filho de clã** é treinado desde cedo e pode ser levado ao Reino dos Sonhos por um Santo, para garantir a infecção no futuro.\n\nOs grandes já tinham desistido da Terra há tempos: o plano deles era uma casa nova do outro lado. Depois da [[Guerra do Trono]], perderam muito do brilho.\n\n*Fonte: wiki dos fãs, \"Legacy Clans\" e \"Carrier\".*",
    "criado": 1796817640000,
    "editado": 1796817640000
@@ -547,9 +430,7 @@
    "titulo": "Valor",
    "tipo": "grupo",
    "resumo": "O clã das espadas e dos ferreiros, senhor de Bastion.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "O brasão é uma espada reta atravessando uma bigorna. Fundado por Warden, chegou ao auge com [[Anvil]]. Os guerreiros sobem de escudeiro a cavaleiro e a paladino.\n\nA família tende a despertar Aspectos de forja, invenção e espelhos. Alguns criam [[Memória|Memórias]], e uns poucos conseguiram fazer [[Eco|Ecos]].\n\n**Spoiler:** perdeu [[Bastion]] e o Soberano na [[Guerra do Trono]]. [[Morgan]], que lidera agora, retomou a Cidadela no cap. 3148.\n\n*Fonte: wiki dos fãs, \"Valor Clan\".*",
    "criado": 1796817641000,
    "editado": 1796817641000
@@ -559,9 +440,7 @@
    "titulo": "Song",
    "tipo": "grupo",
    "resumo": "O clã da Rainha dos Vermes e das filhas adotivas, no alto das montanhas de Ravenheart.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "Era um clã menor até [[Ki Song]]. As princesas são adotadas, órfãs do Pesadelo, e todas carregam a linhagem do Deus das Feras: Beastmaster, Seishan, Silent Stalker, Lonesome Howl, Revel, Moonveil e Hel.\n\nReservado, pouco conhecido, com as terras mais duras de conquistar. Entra-se com um contrato e uma gota de sangue.\n\n**Spoiler:** depois da [[Guerra do Trono]], quem lidera é Seishan. Ela retomou [[Ravenheart]] no cap. 3148.\n\n*Fonte: wiki dos fãs, \"Song Clan\".*",
    "criado": 1796817642000,
    "editado": 1796817642000
@@ -571,9 +450,7 @@
    "titulo": "Casa da Noite",
    "tipo": "grupo",
    "resumo": "Os navegantes do Stormsea. O único grande clã que nunca teve um Soberano.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "Nasceu da união de vários clãs, fundada por Nightwalker. Os **Nightwalkers** leem as estrelas do [[Stormsea]] e são os únicos que guiam navios por lá com alguma segurança. A casa deles era o [[Night Garden]].\n\n**Spoiler:** [[Mordret]] trocou os anciãos do clã por ele mesmo, por dentro. O clã acabou, foi absorvido pelo [[Governo]] e recebeu o navio de volta no cap. 3157.\n\n*Fonte: wiki dos fãs, \"House of Night\" e \"Legacy Clans\".*",
    "criado": 1796817643000,
    "editado": 1796817643000
@@ -583,9 +460,7 @@
    "titulo": "Chama Imortal",
    "tipo": "grupo",
    "resumo": "O clã do primeiro Mestre da história. Caiu, e voltou com Nephis.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "O fundador, chamado Immortal Flame, liderou o primeiro grupo a vencer um Segundo Pesadelo. Morreu segurando um Portão de Quinta Categoria para que as cidades fossem esvaziadas.\n\nA filha dele, Smile of Heaven, casou com [[Broken Sword]]. Com a queda dos dois, o clã acabou, e sobrou uma menina: [[Nephis]]. Ela o refez depois da [[Guerra do Trono]], com os Guardiões do Fogo.\n\n*Fonte: wiki dos fãs, \"Immortal Flame\", \"Broken Sword\" e \"Legacy Clans\".*",
    "criado": 1796817644000,
    "editado": 1796817644000
@@ -595,9 +470,7 @@
    "titulo": "Reino dos Sonhos",
    "tipo": "reino",
    "resumo": "Um mundo morto e enorme, costurado de pedaços de outros, onde só há ruínas, criaturas e quem veio da Terra.",
-   "tags": [
-    "Shadow Slave"
-   ],
+   "tags": [],
    "corpo": "É bem maior que a Terra e quase todo desconhecido. Já teve povos, cidades e deuses. Hoje só vivem lá as [[Criaturas do Pesadelo]] e os humanos que vieram de fora.\n\n- **Colcha de retalhos:** cada região tem o seu céu, as suas estrelas, as suas luas e até as suas leis. O sol faz o que quer.\n- **Sem justiça:** num Pesadelo o Feitiço equilibra as coisas. Aqui, um Sleeper pode dar de cara com um Titã.\n- **Humanos** vivem em [[Cidadela|Cidadelas]], divididos em três grandes áreas separadas por terras mortais.\n- **[[Zonas da Morte]]:** de lá, nem Santo volta.\n\nTodo mundo chega pela primeira vez no [[Solstício de inverno]], e só volta por um [[Portal]].\n\n**Spoiler:** são os restos dos mundos mortais destruídos na [[Guerra da Perdição]]. E ele continua engolindo os outros.\n\n*Fonte: wiki dos fãs, \"Dream Realm\" e \"Realms\".*",
    "criado": 1796817694000,
    "editado": 1796817694000
@@ -607,10 +480,7 @@
    "titulo": "Cidadela",
    "tipo": "nota",
    "resumo": "Uma fortaleza humana em volta de um Portal. Quem a tem decide quem dorme seguro.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Pode ter duzentas pessoas ou centenas de milhares. As menores são de clãs vassalos ou independentes; as **Grandes Cidadelas** são [[Bastion]], [[Ravenheart]] e o [[Night Garden]].\n\n- **Componentes:** cada Cidadela tem poderes próprios, tirados do que o lugar já era. Só um Santo ligado a ela pode comandá-los.\n- **Proteção:** dentro dela a [[Corrupção]] avança menos.\n- **Um Santo, uma Cidadela.** As grandes foram feitas para Soberanos.\n\n**Na mesa:** toda Cidadela nova deve ter um ponto chamativo, um dono, um preço e uma coisa estranha que só acontece ali.\n\n*Fonte: wiki dos fãs, \"Citadel\" e \"Components\".*",
    "criado": 1796817646000,
    "editado": 1796817646000
@@ -620,10 +490,7 @@
    "titulo": "Zonas da Morte",
    "tipo": "lugar",
    "resumo": "As regiões de onde nem Santo volta. Também servem de fronteira.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Quem fecha os mapas da humanidade são elas:\n\n- [[Hollow Mountains]], com o [[Underworld]] por baixo;\n- [[Godgrave]];\n- [[Burned Forest]];\n- a [[Bastion|Bastion verdadeira]], escondida no reflexo.\n\n*Fonte: wiki dos fãs, \"Dream Realm\" e as páginas de cada região.*",
    "criado": 1796817647000,
    "editado": 1796817647000,
@@ -636,10 +503,7 @@
    "titulo": "Bastion",
    "tipo": "lugar",
    "resumo": "A mais rica das Grandes Cidadelas: um castelo do tamanho de uma cidade, no meio de um lago.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Um castelo de pedra cinza que sai de um lago calmo, com cerca de um milhão de moradores, metade Despertos. Era a sede de [[Valor]].\n\n**Spoiler:** o castelo bonito é uma ilusão que substituiu a realidade, obra da Demônia da Imaginação. O verdadeiro está em ruínas, no reflexo do lago, sob uma lua quebrada. Entra-se pelo reflexo da lua cheia, e lá é Zona da Morte: há coisas que saem dos espelhos.\n\n*Fonte: wiki dos fãs, \"Bastion\" e \"True Bastion\".*",
    "criado": 1796817648000,
    "editado": 1796817648000,
@@ -652,10 +516,7 @@
    "titulo": "Ravenheart",
    "tipo": "lugar",
    "resumo": "O palácio de jade entre neve e vulcões, sede do clã Song.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Fica a noroeste de [[Bastion]], depois de uma cadeia de [[Zonas da Morte]]. Chega-se por uma grande ponte de pedra, entre um pico nevado e um vulcão. Bonita, severa e pouco conhecida, com população parecida com a de Bastion.\n\nO [[Portal]] é uma escultura atrás de uma queda d'água. O palácio foi feito por [[Ariel]].\n\n*Fonte: wiki dos fãs, \"Ravenheart (Citadel)\", \"Gateway\" e \"Ariel\".*",
    "criado": 1796817649000,
    "editado": 1796817649000,
@@ -668,10 +529,7 @@
    "titulo": "Night Garden",
    "tipo": "lugar",
    "resumo": "Um navio do tamanho de uma cidade, vivo, que navega no Stormsea.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Um quilômetro de largura e muito mais de comprimento, de madeira sem emenda, como um galho oco de uma árvore impossível. Tem bosques, rios, lagos, palácios e gente. Bebe os raios e absorve no casco as criaturas que o atacam.\n\nFoi do Demônio do Repouso e depois da [[Casa da Noite]].\n\n**Spoiler:** depois da [[Guerra do Trono]] virou sede do [[Governo]] (cap. 2262) e voltou para a Casa da Noite no cap. 3157.\n\n*Fonte: wiki dos fãs, \"Night Garden\" e \"House of Night\".*",
    "criado": 1796817650000,
    "editado": 1796817650000,
@@ -684,10 +542,7 @@
    "titulo": "Forgotten Shore",
    "tipo": "lugar",
    "resumo": "Terra negra, céu cinza e um labirinto de coral vermelho que o mar cobre toda noite.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Do tamanho de um continente, ao norte das [[Hollow Mountains]]. Não tinha Cidadela nenhuma, e nada lá era menor que Desperto. É onde [[Sunny]], [[Nephis]] e [[Cassie]] caem no primeiro solstício.\n\n- **Labirinto:** corredores de coral sem lógica, com ossos de gigantes no meio.\n- **Mar escuro:** sobe toda noite. Quem não achou um lugar alto não amanhece.\n- **Cidade Escura:** ruínas na beira de uma cratera, com um castelo tomado por Sleepers presos havia anos.\n- **Torre Carmesim:** no centro. Guardava o [[Portal]], vigiado por um Terror Caído.\n\nO Portal foi destruído depois que eles escaparam.\n\n**Na mesa:** é o modelo de uma boa primeira região. Uma ameaça com hora marcada, abrigos altos, e gente que desistiu de voltar.\n\n*Fonte: wiki dos fãs, \"Forgotten Shore\", \"Gateway\" e \"Dream Realm\".*",
    "criado": 1796817651000,
    "editado": 1796817651000,
@@ -700,10 +555,7 @@
    "titulo": "Chained Isles",
    "tipo": "lugar",
    "resumo": "Ilhas que flutuam presas por correntes, entre dois céus. Quando uma sobe, o ar esmaga.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "No extremo norte das terras de [[Valor]], encostadas nas [[Hollow Mountains]].\n\n- **O Esmagamento:** cada ilha sobe e desce. Lá em cima o peso aumenta até ninguém respirar. Todo mundo aprende a escutar o barulho das correntes.\n- **Lado de baixo:** escuro, e com os piores moradores.\n- **Céu de Baixo:** um abismo com fogo divino queimando ao fundo, que parece estrela.\n- **Cidadelas:** o Santuário de Noctis, seguro, e o Templo da Noite, secreto e depois destruído. A Torre de Marfim flutua por cima de tudo.\n\nEra o Reino da Esperança, onde [[Hope]] vivia entre os mortais, até o Deus do Sol castigá-la.\n\n*Fonte: wiki dos fãs, \"Chained Isles\" e \"Gateway\".*",
    "criado": 1796817652000,
    "editado": 1796817652000,
@@ -716,10 +568,7 @@
    "titulo": "Hollow Mountains",
    "tipo": "lugar",
    "resumo": "Uma cordilheira de milhares de quilômetros coberta por uma névoa feita de nada.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Marca a fronteira norte das terras humanas. Na névoa não há cor, som nem cheiro, e há coisas Grandes e até Amaldiçoadas andando dentro. Ficar muito tempo ali apaga quem você é.\n\nA escuridão que enche o interior veio do sangue de uma criatura do [[Vazio]] que os deuses mataram ali. Embaixo fica o [[Underworld]].\n\n*Fonte: wiki dos fãs, \"Hollow Mountains\" e \"Void Beings\".*",
    "criado": 1796817653000,
    "editado": 1796817653000,
@@ -732,11 +581,7 @@
    "titulo": "Underworld",
    "tipo": "lugar",
    "resumo": "O reino de cavernas de Nether, debaixo das Hollow Mountains, cheio de escuridão verdadeira.",
-   "tags": [
-    "Shadow Slave",
-    "lugares",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Não é um salão só: são inúmeras cavernas ligadas, algumas do tamanho de um continente. A entrada parece a de um templo, com pilares de pedra negra. Foi para cá que [[Nether]] se retirou, e era o lar dos Santos de Pedra que ele criou.\n\nFaz fronteira com o reino da morte.\n\n*Fonte: wiki dos fãs, \"Underworld\".*",
    "criado": 1796817654000,
    "editado": 1796817654000,
@@ -749,10 +594,7 @@
    "titulo": "Godgrave",
    "tipo": "lugar",
    "resumo": "O esqueleto de algo gigantesco, com mais de cinco mil quilômetros. Não tem noite, e o céu mata.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Uma planície de osso branco, coberta de mato vermelho. Uma camada de nuvens esconde o céu. **Se ela se abre, tudo o que se mexer debaixo do céu branco vira cinza.** Ninguém sabe quando vai abrir nem por quanto tempo.\n\nPor dentro, os ossos são ocos e têm outra selva, criaturas piores e Cidadelas esquecidas. Uma mão fica no lado de [[Song]] e a outra no de [[Valor]]: foi o campo da [[Guerra do Trono]].\n\nApesar do nome, não se sabe se aquilo foi mesmo um deus.\n\n*Fonte: wiki dos fãs, \"Godgrave\" e \"Void\".*",
    "criado": 1796817655000,
    "editado": 1796817655000,
@@ -765,10 +607,7 @@
    "titulo": "Nightmare Desert",
    "tipo": "lugar",
    "resumo": "Areia branca. De dia, o sol mata; de noite, dois exércitos mortos voltam a lutar.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Um dos últimos campos de batalha entre deuses e daemons. O Deus das Sombras amaldiçoou os dois exércitos a lutar para sempre. Quando o sol se põe, eles se levantam, e ninguém vivo aguenta a noite no aberto.\n\nNo horizonte aparece uma pirâmide negra, o **Túmulo de Ariel**, que não se alcança de dia.\n\n*Fonte: wiki dos fãs, \"Nightmare Desert\".*",
    "criado": 1796817656000,
    "editado": 1796817656000,
@@ -781,10 +620,7 @@
    "titulo": "Stormsea",
    "tipo": "lugar",
    "resumo": "Um mar sem fim onde o espaço se dobra. Só as estrelas dizem o caminho.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Quase sempre em penumbra. O dia pode durar um piscar de olhos, e a noite demora a ir embora. As rotas dão voltas e os lugares mudam: sem um navegante da [[Casa da Noite]], quem entra se perde.\n\nTem muitas Cidadelas pequenas espalhadas, além do [[Night Garden]]. No coração dele fica escondida a **Cidade Eterna**.\n\n*Fonte: wiki dos fãs, \"Stormsea\".*",
    "criado": 1796817657000,
    "editado": 1796817657000,
@@ -797,10 +633,7 @@
    "titulo": "Burned Forest",
    "tipo": "lugar",
    "resumo": "Os troncos queimados de uma floresta de gigantes, empilhados em centenas de metros.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "Além do norte da [[Forgotten Shore]]. O chão não aparece: é um emaranhado de troncos caídos, cada um da largura de uma torre. Ninguém sabe o que vive embaixo.\n\nEra a Floresta Sagrada do Deus do Coração, em volta da Árvore do Mundo.\n\n*Fonte: wiki dos fãs, \"Burned Forest\".*",
    "criado": 1796817658000,
    "editado": 1796817658000,
@@ -813,10 +646,7 @@
    "titulo": "Glass Hell",
    "tipo": "lugar",
    "resumo": "Uma planície de vidro que assa de dia, com um formigueiro transparente por baixo.",
-   "tags": [
-    "Shadow Slave",
-    "lugares"
-   ],
+   "tags": [],
    "corpo": "O vidro guarda o calor e em alguns pontos funciona como lente. Por baixo há túneis com insetos transparentes, quase invisíveis, que quebram o chão em qualquer lugar.\n\nNo meio fica **Red Hill**, uma cidadezinha que vivia de minerar e vender esse vidro às caravanas.\n\n**Spoiler:** Red Hill caiu e passou para as mãos de [[Mordret]].\n\n*Fonte: wiki dos fãs, \"Glass Hell\", \"Red Hill\" e \"Mirror Domain\".*",
    "criado": 1796817659000,
    "editado": 1796817659000,
@@ -829,10 +659,7 @@
    "titulo": "Épocas do mundo",
    "tipo": "cat-historia",
    "resumo": "Da escuridão antes do tempo até o Feitiço, em seis idades.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "| Época | O que aconteceu |\n|---|---|\n| Era do Caos | só havia o [[Vazio]]; dele nascem os [[Deuses]], que o prendem e fazem o mundo |\n| Era dos Deuses | deuses e [[Daemons]], do mesmo lado, caçam o que sobrou do Vazio |\n| Era dos Heróis | a humanidade se espalha e toma as terras das criaturas; termina com a queda do reino de [[Hope]] |\n| Era Dourada | paz e fartura, com os deuses cada vez mais longe e o povo brigando |\n| Era dos Daemons | a [[Guerra da Perdição]] acaba com tudo |\n| Era do Feitiço | a nossa |\n\nQuase toda ruína é de uma dessas épocas. Um [[Pesadelos|Pesadelo]] pode cair em qualquer uma: escolher a época já dá metade da aventura.\n\n*Fonte: wiki dos fãs, \"Epochs\".*",
    "criado": 1796817660000,
    "editado": 1796817660000
@@ -842,10 +669,7 @@
    "titulo": "Deuses",
    "tipo": "cat-deuses",
    "resumo": "Sete, e não seis. Todos mortos ou perdidos.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "| Deus | Do que cuida |\n|---|---|\n| Guerra | luta, vida, progresso, técnica; padroeira da humanidade |\n| Feras | lua, caça, sangue, desejo, nascimento e morte |\n| Sol | luz, fogo, paixão, criação e destruição |\n| Tempestade | mares, profundezas, estrelas, viagens, desastres |\n| Sombra | morte, paz, consolo, mistérios |\n| Coração | almas, emoção, memória, fome, crescimento |\n| Sonho | sonhos e pesadelos, esquecimento; é o [[Deus Esquecido]] |\n\n- Cada região usava nomes diferentes. Os textos tratam o mesmo deus ora como *ele*, ora como *ela*.\n- Corpo, alma e mundo de um deus são uma coisa só. O reino divino que ficou é o cadáver.\n- Não criam vida do nada: dão pedaços da própria chama, e por isso foram diminuindo.\n- Podiam andar entre os mortais por meio de avatares.\n\n*Fonte: wiki dos fãs, \"Gods\".*",
    "criado": 1796817661000,
    "editado": 1796817661000
@@ -855,11 +679,7 @@
    "titulo": "Deus Esquecido",
    "tipo": "cat-deuses",
    "resumo": "O sétimo deus, apagado da história. Spoiler pesado.",
-   "tags": [
-    "Shadow Slave",
-    "história",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "**Spoiler.** Na guerra contra o [[Vazio]], um dos sete ficou do lado de dentro quando os outros fecharam a jaula. Antes disso, arrancou sete pedaços de si, que viraram os [[Daemons]].\n\nOs outros deuses proibiram que alguém lembrasse dele. As runas que falam dele são as que o Feitiço se recusa a traduzir. Hoje ele é o deus da [[Corrupção]], e dorme.\n\n*Fonte: wiki dos fãs, \"Gods\", \"Daemons\" e \"Nightmare Spell\".*",
    "criado": 1796817662000,
    "editado": 1796817662000
@@ -869,10 +689,7 @@
    "titulo": "Daemons",
    "tipo": "cat-deuses",
    "resumo": "Sete seres quase tão fortes quanto os deuses. Seis se revoltaram.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "| Daemon | De quê | Deixou para trás |\n|---|---|---|\n| [[Weaver]] | destino | o Feitiço e a tecelagem |\n| [[Hope]] | desejo | as runas, a Torre de Marfim |\n| Oblivion | esquecimento | um túmulo; o nome se perdeu |\n| [[Ariel]] | medo e verdade | a pirâmide negra, o palácio de [[Ravenheart]] |\n| Mirage | imaginação, reflexos | [[Bastion]] |\n| Rime | repouso | o [[Night Garden]] |\n| [[Nether]] | escolha | o [[Underworld]], os Santos de Pedra |\n\nCada um vivia sozinho e longe. As fortalezas deles viraram as melhores Cidadelas da humanidade, e um mapa delas vale uma guerra.\n\n**Spoiler:** nasceram de sete pedaços do [[Deus Esquecido]].\n\n*Fonte: wiki dos fãs, \"Daemons\" e \"Citadel\".*",
    "criado": 1796817663000,
    "editado": 1796817663000
@@ -882,11 +699,7 @@
    "titulo": "Weaver",
    "tipo": "personagem",
    "resumo": "Daemon do Destino, o mais velho dos sete e o senhor das mentiras. Teceu o Feitiço.",
-   "tags": [
-    "Shadow Slave",
-    "daemon",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Ninguém sabe a cara que tinha: aparece de máscara de demônio com três chifres, ou como aranha. Os seguidores não machucavam aranhas.\n\nFoi o único a entrar no [[Vazio]] e voltar. Quando os irmãos se revoltaram contra os deuses, recusou, e acabou caçado pelos dois lados. Teceu o [[Feitiço do Pesadelo]] e o deu aos mortais. [[Sunny]] herdou partes da linhagem dele.\n\n*Fonte: wiki dos fãs, \"Weaver\", \"Doom War\" e \"Void\".*",
    "criado": 1796817664000,
    "editado": 1796817664000
@@ -896,11 +709,7 @@
    "titulo": "Hope",
    "tipo": "personagem",
    "resumo": "Daemon do Desejo, a única que escolheu viver entre as pessoas.",
-   "tags": [
-    "Shadow Slave",
-    "daemon",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Cuidava dos humanos e era amada por eles. Os deuses destruíram o reino dela, que hoje são as [[Chained Isles]], e a prenderam na Torre de Marfim. Foi depois da fuga dela que começou a [[Guerra da Perdição]].\n\n**Spoiler:** o medo dos deuses era que o amor por ela acabasse alimentando o [[Deus Esquecido]].\n\n*Fonte: wiki dos fãs, \"Hope\", \"Daemons\" e \"Chained Isles\".*",
    "criado": 1796817665000,
    "editado": 1796817665000
@@ -910,11 +719,7 @@
    "titulo": "Ariel",
    "tipo": "personagem",
    "resumo": "Daemon do Pavor, guardião das verdades. Construiu o próprio enigma.",
-   "tags": [
-    "Shadow Slave",
-    "daemon",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Conhecia o medo de todos, até o dos deuses, e por isso toda verdade. Gostava de construir: são dele o palácio de [[Ravenheart]] e a pirâmide do [[Nightmare Desert]]. O Túmulo de Ariel não guarda o corpo dele: é um túmulo que ele fez, com um rio mágico dentro.\n\n*Fonte: wiki dos fãs, \"Ariel\".*",
    "criado": 1796817666000,
    "editado": 1796817666000
@@ -924,11 +729,7 @@
    "titulo": "Nether",
    "tipo": "personagem",
    "resumo": "Daemon da Escolha, o caçula, príncipe do Underworld. Foi quem chamou os irmãos para a guerra.",
-   "tags": [
-    "Shadow Slave",
-    "daemon",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Artesão e senhor do [[Underworld]], criou os Santos de Pedra e uma tecelagem própria, com fios de diamante. Aparece como uma figura pálida na escuridão, com asas de penas negras. A convocação dele deu início à [[Guerra da Perdição]].\n\n*Fonte: wiki dos fãs, \"Nether\", \"Sorcery\" e \"Doom War\".*",
    "criado": 1796817667000,
    "editado": 1796817667000
@@ -938,10 +739,7 @@
    "titulo": "Guerra da Perdição",
    "tipo": "evento",
    "resumo": "Daemons contra deuses. Ninguém ganhou, e o que sobrou foi o Reino dos Sonhos.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "Seis daemons se levantaram contra os céus, depois que [[Hope]] se libertou. Só [[Weaver]] recusou. Juntaram-se a eles mortais cansados do Império da Guerra, criaturas banidas e os nefilins.\n\nAs batalhas passaram de mundo em mundo: florestas viraram deserto, cidades sumiam com o vento de um golpe. No fim, deuses e daemons estavam mortos, e a [[Corrupção]] tomou o que restou.\n\n*Fonte: wiki dos fãs, \"Doom War\".*",
    "criado": 1796817668000,
    "editado": 1796817668000,
@@ -955,10 +753,7 @@
    "titulo": "Vazio",
    "tipo": "cat-historia",
    "resumo": "O que existia antes de tudo, e o que está preso do lado de fora do mundo.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "Uma escuridão sem fim, sempre mudando. Dela nasceram coisas sem nome e também os [[Deuses]], que a trancaram com as leis que fizeram: tempo, espaço, morte.\n\nSaber demais sobre o Vazio já corrompe. O sinal de quem foi tocado por ele costuma ser um **terceiro olho**.\n\n*Fonte: wiki dos fãs, \"Void\" e \"Void Beings\".*",
    "criado": 1796817669000,
    "editado": 1796817669000
@@ -968,10 +763,7 @@
    "titulo": "Corrupção",
    "tipo": "cat-historia",
    "resumo": "A influência do Vazio sobre o que é deste mundo. Entra pelo contato e também pelo conhecimento.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "Ela muda a mente, a alma e o corpo, e quem é tocado vira campo de batalha: não é mais daqui nem é de lá. É essa dor que faz a criatura querer destruir quem ainda está inteiro.\n\n- **Como se pega:** contato com o que já está podre, ou saber o que não devia.\n- **O que protege:** subir de Patente, e viver dentro de uma [[Cidadela]].\n- **O que limpa:** formar o núcleo, no caso da pequena Semente do infectado. Ou a morte.\n\n**Na mesa:** um livro proibido é tão perigoso quanto uma mordida.\n\n*Fonte: wiki dos fãs, \"Corruption\".*",
    "criado": 1796817670000,
    "editado": 1796817670000
@@ -981,10 +773,7 @@
    "titulo": "Descida do Feitiço",
    "tipo": "evento",
    "resumo": "Há umas cinco décadas: uma doença do sono, milhões de mortos que se levantam como monstros.",
-   "tags": [
-    "Shadow Slave",
-    "história"
-   ],
+   "tags": [],
    "corpo": "1. As pessoas começaram a reclamar de cansaço. Depois dormiam e não acordavam.\n2. Quem morria dormindo virava monstro. Milhões de criaturas, quase todas Dormentes, contra exércitos que já estavam no limite. Países inteiros sumiram.\n3. Os que voltaram vivos, os primeiros Despertos, pararam o massacre.\n4. Depois brigaram entre si pelo mundo. Um dos derrotados pregava que quem não foi escolhido era gado.\n5. Dessa briga saíram o [[Governo]] e os [[Clãs Legado]].\n6. Mais tarde vieram os [[Portão|Portões]], a segunda desgraça.\n\n*Fonte: wiki dos fãs, \"Nightmare Spell\" e \"Waking World\".*",
    "criado": 1796817671000,
    "editado": 1796817671000,
@@ -998,11 +787,7 @@
    "titulo": "Corrente de Pesadelos",
    "tipo": "evento",
    "resumo": "Portões abrindo um atrás do outro, a partir da Antártida. O começo do fim da Terra.",
-   "tags": [
-    "Shadow Slave",
-    "história",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Quanto mais gente sobe de Patente, mais [[Portão|Portões]] aparecem. Quando passou do limite, a [[Antártida]] foi a primeira, e o resto do mundo veio depois.\n\nOs velhos [[Soberanos]] sabiam disso e seguravam o surgimento de novos Santos. O plano deles era aceitar a perda da Terra e preparar um lugar do outro lado. [[Nephis]] achava isso traição.\n\nCom a catástrofe, o número de Mestres cresceu dez vezes, e boa parte da humanidade se mudou para o [[Reino dos Sonhos]].\n\n*Fonte: wiki dos fãs, \"Chain of Nightmares\" e \"Waking World\".*",
    "criado": 1796817672000,
    "editado": 1796817672000,
@@ -1016,11 +801,7 @@
    "titulo": "Guerra do Trono",
    "tipo": "evento",
    "resumo": "O Domínio da Espada contra o Domínio de Song, em Godgrave. Terminou sem nenhum dos dois reis.",
-   "tags": [
-    "Shadow Slave",
-    "história",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "**Spoiler.** [[Anvil]] declarou guerra a [[Ki Song]]. Cada lado levou dezenas de Santos para [[Godgrave]], pouco mais de quarenta com a Espada e perto de cinquenta com Song.\n\nUm terceiro grupo jogava contra os dois: [[Nephis]], [[Cassie]], [[Effie]], [[Kai]], [[Jet]] e [[Sunny]]. No fim, Sunny matou Anvil (cap.\n2257) e Nephis matou Ki Song (cap. 2258).\n\nNasceu o **Domínio Humano** (cap. 2261), com Nephis à frente.\n\n*Fonte: wiki dos fãs, \"Domain War\", \"Anvil\", \"Ki Song\" e \"Human Domain\".*",
    "criado": 1796817673000,
    "editado": 1796817673000,
@@ -1034,10 +815,7 @@
    "titulo": "Soberanos",
    "tipo": "grupo",
    "resumo": "Os Supremos. Por décadas foram três, e quase ninguém sabia que existiam.",
-   "tags": [
-    "Shadow Slave",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "**Spoiler.** Os três primeiros eram do grupo de [[Broken Sword]]: [[Anvil]], [[Ki Song]] e [[Asterion]]. Para o público, passavam por Santos. Dividiram a humanidade, seguraram novos rivais e esconderam a verdade.\n\nDepois vieram outros: [[Sunny]], [[Nephis]] e [[Mordret]]. Mais tarde, com o Quarto Pesadelo, [[Cassie]], [[Effie]], [[Kai]], [[Jet]] e [[Morgan]] também aparecem como Supremos na wiki.\n\nCada um tem um **conduto**, a coisa por onde o [[Domínio]] passa: espadas para Anvil, uma gota de sangue para Ki Song.\n\n*Fonte: wiki dos fãs, \"Sovereign\", \"Anvil\", \"Ki Song\" e \"Asterion\".*",
    "criado": 1796817674000,
    "editado": 1796817674000
@@ -1047,11 +825,7 @@
    "titulo": "Broken Sword",
    "tipo": "personagem",
    "resumo": "O primeiro Santo da humanidade, pai de Nephis. Traído pelos próprios companheiros.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Veio do nada, sem família nem treino, e passou todo mundo na espada. O [[Aspecto]] dele era de percepção: via do que as coisas são feitas e como se ligam. Casou com Smile of Heaven, da [[Chama Imortal]], e liderou o primeiro grupo a vencer um Terceiro Pesadelo.\n\n**Spoiler:** a versão oficial é que morreu numa Zona da Morte. Na verdade, [[Anvil]], [[Ki Song]] e [[Asterion]] o atacaram pelas costas, logo depois de todos virarem Supremos.\n\n*Fonte: wiki dos fãs, \"Broken Sword\".*",
    "criado": 1796817675000,
    "editado": 1796817675000,
@@ -1065,11 +839,7 @@
    "titulo": "Anvil",
    "tipo": "personagem",
    "resumo": "O Rei das Espadas, Soberano de Valor. Frio como aço. Morto na Guerra do Trono.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Alto, barba escura, olhos de aço temperado, manto vermelho. Ferreiro genial, criado à força pelo pai para ser perfeito. Pai de [[Mordret]] e [[Morgan]].\n\nO conduto dele eram as espadas: um castelo guardado por lâminas que enxergavam por ele. Morto por [[Sunny]] (cap. 2257).\n\n*Fonte: wiki dos fãs, \"Anvil\" e \"Bastion\".*",
    "criado": 1796817676000,
    "editado": 1796817676000,
@@ -1083,11 +853,7 @@
    "titulo": "Ki Song",
    "tipo": "personagem",
    "resumo": "A Rainha dos Vermes, Soberana de Song. Vive nos corpos que move. Morta na Guerra do Trono.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Linda, pálida como um cadáver, e com motivo: o corpo original é só mais uma marionete. Ela está em todos os mortos que comanda, e para matá-la seria preciso acabar com todos.\n\nMuito solitária, generosa com os seus, e convencida de que fazia o certo. Adotou as órfãs que viraram as princesas do clã. Morta por [[Nephis]] (cap. 2258).\n\n*Fonte: wiki dos fãs, \"Ki Song\".*",
    "criado": 1796817677000,
    "editado": 1796817677000,
@@ -1101,11 +867,7 @@
    "titulo": "Asterion",
    "tipo": "personagem",
    "resumo": "O Dreamspawn, terceiro Soberano. Uma ideia faminta com um sorriso simpático.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "O primeiro humano nascido no [[Reino dos Sonhos]]. Encantador, inteligente, e com alguma coisa errada no fundo dos olhos. Já nem é bem um corpo: é uma **ideia**. O [[Domínio]] dele cresce com cada pessoa que sabe que ele existe, e por isso os outros Soberanos escondiam até o nome.\n\nOs próprios aliados o prenderam na Lua, onde passou décadas. Voltou quando a [[Corrente de Pesadelos]] encheu o mundo de gente forte: comida.\n\n**Na mesa:** um vilão que fica mais perigoso quando os jogadores contam a alguém sobre ele.\n\n*Fonte: wiki dos fãs, \"Asterion\" e \"Hunger Domain\".*",
    "criado": 1796817678000,
    "editado": 1796817678000,
@@ -1118,10 +880,7 @@
    "titulo": "Sunny",
    "tipo": "personagem",
    "resumo": "O protagonista: garoto da Periferia, escravo no Primeiro Pesadelo, senhor das sombras.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Sunless, Nome Verdadeiro *Lost from Light*. Cínico, esperto, sobrevivente. Aspecto Divino, *Shadow Slave*: a sombra dele anda sozinha, vê, ouve e fortalece o que toca. [[Defeito]]: não pode mentir.\n\nTem vários núcleos, coisa que gente não tem, e cresce com fragmentos de sombra, que são só dele.\n\n**Spoiler:** torna-se Soberano. Na guerra é conhecido como Senhor das Sombras.\n\n*Fonte: wiki dos fãs, \"Sunny\" e \"Sunny/Runes\".*",
    "criado": 1796817679000,
    "editado": 1796817679000,
@@ -1135,10 +894,7 @@
    "titulo": "Nephis",
    "tipo": "personagem",
    "resumo": "Changing Star, última filha da Chama Imortal. Quer acabar com o Feitiço.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Cabelo de prata, olhos cinzentos, pouca conversa. Aspecto Divino, *Light Bringer*: uma chama que cura, fortalece e destrói. [[Defeito]]: usá-la dói como queimar viva.\n\nFoi a primeira pessoa da história a vencer o Segundo Pesadelo ainda como Sleeper.\n\n**Spoiler:** torna-se Soberana, e o Domínio Humano é dela.\n\n*Fonte: wiki dos fãs, \"Nephis\", \"Nephis/Runes\" e \"Nightmares\".*",
    "criado": 1796817680000,
    "editado": 1796817680000,
@@ -1152,10 +908,7 @@
    "titulo": "Cassie",
    "tipo": "personagem",
    "resumo": "Song of the Fallen: cega, delicada, e quase sempre a mais perigosa da sala.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Perdeu a visão com o [[Defeito]] e ganhou outra: enxerga o que vai acontecer. Guarda segredos porque já viu avisos virarem a causa da desgraça. Aprendeu feitiçaria de runas e lembra de tudo com perfeição. É a espiã-mestra de [[Nephis]].\n\n*Fonte: wiki dos fãs, \"Cassie\" e \"Domain War\".*",
    "criado": 1796817681000,
    "editado": 1796817681000,
@@ -1168,10 +921,7 @@
    "titulo": "Effie",
    "tipo": "personagem",
    "resumo": "Raised by Wolves: caçadora enorme, faminta e bem-humorada.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Athena. Sobreviveu sozinha três anos na Cidade Escura da [[Forgotten Shore]]. Força de sobra, e um [[Defeito]] que multiplica as necessidades do corpo. Como Santa, vira uma gigante. Governou [[Bastion]] e o leste depois da guerra, até o cap. 3157.\n\n*Fonte: wiki dos fãs, \"Effie\", \"Effie/Runes\" e \"Bastion\".*",
    "criado": 1796817682000,
    "editado": 1796817682000,
@@ -1184,10 +934,7 @@
    "titulo": "Kai",
    "tipo": "personagem",
    "resumo": "Nightingale: cantor famoso, arqueiro, honesto demais para o mundo em que vive.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Era vocalista antes do Feitiço. Voa, e percebe toda mentira. Vive com medo e vai assim mesmo. O Aspecto dele subiu de Patente quando matou um dragão, e a Transformação é de dragão.\n\n*Fonte: wiki dos fãs, \"Kai\" e \"Kai/Runes\".*",
    "criado": 1796817683000,
    "editado": 1796817683000,
@@ -1200,10 +947,7 @@
    "titulo": "Jet",
    "tipo": "personagem",
    "resumo": "Soul Reaper: agente do governo que golpeia direto a alma.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "A primeira Mestra que [[Sunny]] conhece: estava de guarda no Primeiro Pesadelo dele. Veio de baixo e não tem paciência com nobre. Os golpes dela ignoram armadura. O [[Defeito]] diz *você está morta*: o núcleo é rachado, vaza, e ela precisa da Essência de quem mata.\n\n*Fonte: wiki dos fãs, \"Jet\", \"Jet/Runes\" e \"Soul Core\".*",
    "criado": 1796817684000,
    "editado": 1796817684000,
@@ -1216,11 +960,7 @@
    "titulo": "Mordret",
    "tipo": "personagem",
    "resumo": "O Príncipe do Nada. Filho rejeitado de Anvil, anda por espelhos e rouba corpos.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Educado, sorridente e sem remorso. O poder dele é de espelhos, reflexos e almas. Passou anos preso por [[Valor]] e só queria vingança contra o pai.\n\n**Spoiler:** vira Soberano ao vencer um Grande Terror que roubava gente, e o [[Domínio]] dele é ele mesmo, em milhões de corpos.\n\n*Fonte: wiki dos fãs, \"Mordret\" e \"Mirror Domain\".*",
    "criado": 1796817685000,
    "editado": 1796817685000,
@@ -1233,10 +973,7 @@
    "titulo": "Morgan",
    "tipo": "personagem",
    "resumo": "Princesa de Valor, criada para ser uma lâmina. Irmã de Mordret.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel"
-   ],
+   "tags": [],
    "corpo": "Olhos vermelhos, técnica perfeita, vontade de achar alguém à altura. O que ela toca fica frágil, e ela quase sempre aparece de luvas. A Transformação é um rio de metal vivo. Lidera [[Valor]] depois da queda de [[Anvil]].\n\n*Fonte: wiki dos fãs, \"Morgan\" e \"Valor Clan\".*",
    "criado": 1796817686000,
    "editado": 1796817686000,
@@ -1249,11 +986,7 @@
    "titulo": "Rain",
    "tipo": "personagem",
    "resumo": "Irmã mais nova de Sunny. Despertou sozinha, sem o Feitiço.",
-   "tags": [
-    "Shadow Slave",
-    "personagem da novel",
-    "spoiler"
-   ],
+   "tags": [],
    "corpo": "Foi adotada pequena por uma família do governo e cresceu sem saber do irmão. Aprendeu com ele a controlar a Essência e subiu pelo caminho antigo: é a prova de que dá. [[Defeito]]: não consegue matar.\n\n*Fonte: wiki dos fãs, \"Rain\" e \"Rain/Runes\".*",
    "criado": 1796817687000,
    "editado": 1796817687000

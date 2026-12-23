@@ -120,7 +120,7 @@ function comDesfazer(fazer, mensagem) {
 // ---------- para que lado do mouse a coisa vai cair ----------
 const MARCAS = { cima: 'solta-a', baixo: 'solta-d', esquerda: 'solta-e', direita: 'solta-f', dentro: 'solta' };
 
-// Lado a lado (abas, galeria, colunas) olha esquerda e direita; em lista, em cima e embaixo.
+// Lado a lado (abas, favoritos, colunas) olha esquerda e direita; em lista, em cima e embaixo.
 function ladoDoMouse(evento, alvo, ladoALado) {
   const caixa = alvo.getBoundingClientRect();
   const depois = ladoALado

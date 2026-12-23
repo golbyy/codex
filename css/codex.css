@@ -72,16 +72,16 @@ code { font: .88em/1.5 Consolas, ui-monospace, monospace; background: var(--soft
 .caderno.solta-d { box-shadow: 0 2px 0 var(--fio) }
 .aba.solta-e, .kc.solta-e, .favs .solta-e { box-shadow: -3px 0 0 var(--fio) }
 .aba.solta-f, .kc.solta-f, .favs .solta-f { box-shadow: 3px 0 0 var(--fio) }
-.favs .solta-a, .lv .solta-a { box-shadow: 0 -2px 0 var(--fio) }
-.favs .solta-d, .lv .solta-d { box-shadow: 0 2px 0 var(--fio) }
+.favs .solta-a { box-shadow: 0 -2px 0 var(--fio) }
+.favs .solta-d { box-shadow: 0 2px 0 var(--fio) }
 .tv .solta-a td { box-shadow: inset 0 2px 0 var(--fio) }
 .tv .solta-d td { box-shadow: inset 0 -2px 0 var(--fio) }
 /* o traço que mostra onde o cartão vai cair, no vão entre dois */
-:is(.kk, .anota, .gc):is(.solta-a, .solta-d, .solta-e, .solta-f)::before { content: ""; position: absolute; z-index: 2; background: var(--fio); pointer-events: none }
-:is(.kk, .anota, .gc).solta-a::before { inset: -6px 0 auto; height: 3px }
-:is(.kk, .anota, .gc).solta-d::before { inset: auto 0 -6px; height: 3px }
-:is(.kk, .anota, .gc).solta-e::before { inset: 0 auto 0 -9px; width: 3px }
-:is(.kk, .anota, .gc).solta-f::before { inset: 0 -9px 0 auto; width: 3px }
+:is(.kk, .anota):is(.solta-a, .solta-d, .solta-e, .solta-f)::before { content: ""; position: absolute; z-index: 2; background: var(--fio); pointer-events: none }
+:is(.kk, .anota).solta-a::before { inset: -6px 0 auto; height: 3px }
+:is(.kk, .anota).solta-d::before { inset: auto 0 -6px; height: 3px }
+:is(.kk, .anota).solta-e::before { inset: 0 auto 0 -9px; width: 3px }
+:is(.kk, .anota).solta-f::before { inset: 0 -9px 0 auto; width: 3px }
 #lista .vazio { padding: 0 24px; margin: 4px 0; font-size: 14px }
 .l-pe { display: flex; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; gap: 2px }
 .l-pe button { border: 0; background: none; margin-inline-start: auto }
@@ -342,19 +342,6 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .lv li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line) }
 .lv li > span:not(.et) { flex: 1; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .lv li > a { flex: none }
-.gv { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 14px }
-.gc { position: relative; border: 1px solid var(--line); border-radius: 8px; cursor: grab; display: flex; flex-direction: column; padding-bottom: 10px }
-.gc:hover { border-color: var(--mute) }
-.gc > :not(.gi) { margin: 0 12px }
-.gc b a { text-decoration: none }
-.gc b a::after { content: ""; position: absolute; inset: 0 }
-.gc b input { position: relative; z-index: 1; align-self: center }
-.gi { overflow: hidden; border-radius: 7px 7px 0 0; height: 120px; margin-bottom: 9px; background: var(--soft); display: flex; align-items: center; justify-content: center }
-.gc b { display: flex; align-items: baseline; gap: 8px; line-height: 1.35; margin-bottom: 4px }
-.gc:not(:has(.gi)) { padding-top: 12px }
-.gi img { width: 100%; height: 100%; object-fit: cover }
-.gc small { color: var(--mute); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.4 }
-.gp { padding-top: 6px }
 .kb { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; padding-bottom: 16px }
 .kc { background: var(--lado); border: 0; border-radius: 8px; padding: 10px }
 .kn-nome { width: 100% }
