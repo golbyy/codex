@@ -3,7 +3,7 @@
 
 // ---------- lista lateral ----------
 const ramoLista = (chave, tit, corpo, mais, n) =>
-  `<section class="ls"><div class="ls-t"><button class="ls-b" data-abre="${chave}" aria-expanded="${!aberto('f:' + chave)}">${icone('seta-b')}<span>${tit}</span>${n ? `<small>${n}</small>` : ''}</button>${mais || ''}</div>${aberto('f:' + chave) ? '' : corpo}</section>`;
+  `<section class="ls" data-lista="${chave}"><div class="ls-t"><button class="ls-b" data-abre="${chave}" aria-expanded="${!aberto('f:' + chave)}">${icone('seta-b')}<span>${tit}</span>${n ? `<small>${n}</small>` : ''}</button>${mais || ''}</div>${aberto('f:' + chave) ? '' : corpo}</section>`;
 const linhaLado = (n, nivel, tem) =>
   `<div class="no${rotaAtual() === n.id ? ' on' : ''}" draggable="true" data-id="${esc(n.id)}" style="--n:${nivel}">${tem ? `<button class="dobra" data-dobra="${esc(n.id)}" aria-expanded="${aberto(n.id)}" aria-label="${aberto(n.id) ? 'Fechar' : 'Abrir'} ${esc(n.titulo)}">${icone('seta-b')}</button>` : '<span class="dobra"></span>'}<a href="#${esc(n.id)}">${glifoDe(n)}<span>${esc(n.titulo)}</span></a><button class="mini" data-menu="${esc(n.id)}" aria-label="Mais opções de ${esc(n.titulo)}" title="Mais opções">${icone('pontos')}</button>${guardados.notas.has(n.id) ? '' : `<button class="mini" data-dentro="${esc(n.id)}" aria-label="Criar dentro de ${esc(n.titulo)}" title="Criar aqui dentro">${icone('mais')}</button>`}</div>`;
 function arvore(id, nivel = 0, vistas = new Set()) {
@@ -18,7 +18,8 @@ function arvore(id, nivel = 0, vistas = new Set()) {
 function pintarLado() {
   const el = $('#lista');
   const rol = el.scrollTop;
-  const fav = todos().filter(n => n.fixada).sort(porNome);
+  const devolverFoco = guardarFoco(el);
+  const fav = favoritos();
   const r = rotaAtual();
   $$('#lado nav a').forEach(a => a.classList.toggle('on', r.split('/')[0] === a.getAttribute('href').slice(1)));
   el.innerHTML = (fav.length ? ramoLista('fav', 'Favoritos', fav.map(n => linhaLado(n, 0)).join('')) : '')
@@ -41,6 +42,7 @@ function pintarLado() {
       notas().length || ''
     );
   el.scrollTop = rol;
+  devolverFoco();
   $('#n-lixo').textContent = guardados.lixo.size || '';
   $('#mesa').setAttribute('aria-pressed', telaSalva.mesa);
   document.body.classList.toggle('mesa', telaSalva.mesa);
@@ -148,11 +150,11 @@ function telaInicio() {
     return telaBoasVindas();
   }
   const rec = cs.sort((a, b) => b.editado - a.editado).slice(0, 9);
-  const fav = todos().filter(n => n.fixada).sort(porNome);
+  const fav = favoritos();
   const tar = tarefas().filter(x => x.m[2] === ' ');
   return `<div class="folha larga ini"><h1>Início</h1><form id="frapido" class="rapido">${icone('lapis')}<input id="rapido" autocomplete="off" placeholder="Anotar rápido: escreva e aperte Enter" aria-label="Anotar rápido"></form>
 <div class="bar"><button data-criar="paginas">${glifo('pagina')}Página</button><button data-criar="quadros">${glifo('quadro')}Quadro</button><button data-criarficha>${glifo('personagem')}Ficha</button>${modelos().slice(0, 3).map((m, i) => `<button data-modelo="${i}">${icone('modelo')}${esc(m.t)}</button>`).join('')}</div>
-${fav.length ? `<h2>Favoritos</h2><div class="favs">${fav.map(n => `<a href="#${esc(n.id)}">${glifoDe(n)}<span>${esc(n.titulo)}</span></a>`).join('')}</div>` : ''}
+${fav.length ? `<h2>Favoritos</h2><div class="favs">${fav.map(n => `<a href="#${esc(n.id)}" data-id="${esc(n.id)}">${glifoDe(n)}<span>${esc(n.titulo)}</span></a>`).join('')}</div>` : ''}
 <div class="colunas"><section><h2>Continuar de onde parou</h2><ul class="folhas">${rec.map(n => `<li><a href="#${esc(n.id)}">${glifoDe(n)}<b>${esc(n.titulo)}</b><span>${esc(n.resumo || trecho(ehQuadro(n.id) ? plural(n.nodes.length, 'cartão', 'cartões') : n.corpo, 110)) || 'Vazia'}</span><small>${esc(quandoFoi(n.editado))}</small></a></li>`).join('')}</ul></section>
 <section><h2>Tarefas abertas</h2>${tar.length ? tar.slice(0, 10).map(x => linhaTarefa(x).replace('</div>', ` <a class="det" href="#${esc(x.n.id)}">${esc(x.n.titulo)}</a></div>`)).join('') + (tar.length > 10 ? `<p><a href="#tarefas">Ver as ${tar.length}</a></p>` : '') : '<p class="vazio">Nenhuma. Escreva <code>[]</code> e um espaço em qualquer página para criar uma.</p>'}</section></div></div>`;
 }
@@ -184,7 +186,7 @@ let visaoAtual = {
   tipo: '',
   ver: 'tabela',
   filtros: [],
-  ordem: { k: 'titulo', d: 1 },
+  ordem: null, // null: a ordem de costume (ver ordemDe, em fichas.js)
   agrupar: '',
   busca: ''
 };
@@ -241,12 +243,12 @@ function filtrar(v) {
         ? !x
         : !f.a ? true : f.op === 'nao' ? x !== f.a : f.op === 'tem' ? x.includes(f.a) : x === f.a;
   };
-  const o = v.ordem || { k: 'titulo', d: 1 };
+  const o = ordemDe(v);
   const base = v.tipo === 'pagina'
     ? paginas().filter(p => !p.modelo)
     : v.tipo ? fichasDaCategoria(v.tipo) : notas();
   const sel = camposDaVisao(v).find(c => c.k === o.k && c.tipo === 'selecao');
-  return base.filter(n =>
+  const achadas = base.filter(n =>
     (!q
       || semAcento([
         n.titulo,
@@ -256,8 +258,9 @@ function filtrar(v) {
         n.corpo
       ].join(' '))
         .includes(q))
-    && F.every(f => casa(n, f)))
-    .sort((a, b) => {
+    && F.every(f => casa(n, f)));
+  if (o.k === 'minha') return naMinhaOrdem('fichas', achadas);
+  return achadas.sort((a, b) => {
       let x = valorDe(a, o.k);
       let y = valorDe(b, o.k);
       if ((x === '') !== (y === '')) {
@@ -298,18 +301,18 @@ function desenharVisao(v, max = 1e9) {
   if (!l.length && v.ver !== 'kanban') {
     return `<p class="vazio">${v.filtros?.length || v.busca ? 'Nada com esses filtros. Tire um deles para ver mais.' : 'Nada por aqui ainda.'}</p>`;
   }
-  const cab = n => `${glifoDe(n)}<a href="#${esc(n.id)}">${esc(n.titulo)}</a>`;
+  const cab = n => `${figuraOuCaixinha(n)}<a href="#${esc(n.id)}">${esc(n.titulo)}</a>`;
   const props = n => C.map(c => etiqueta(n.props[c.k], c)).filter(Boolean).slice(0, 3).join(' ');
   const tab = L => {
-    const o = v.ordem || {};
+    const o = ordemDe(v);
     const th = (k, t) =>
       `<th><button data-ord="${esc(k)}" aria-label="Ordenar por ${esc(t)}">${esc(t)}${o.k === k ? `<i class="${o.d < 0 ? 'vira' : ''}">${icone('seta-b')}</i>` : ''}</button></th>`;
-    return `<div class="scroll"><table class="tv"><thead><tr>${th('titulo', 'Nome')}${v.tipo ? '' : th('tipo', 'Tipo')}${C.map(c => th(c.k, c.nome)).join('')}${v.tipo === 'pagina' ? '' : th('resumo', 'Resumo')}${th('tags', 'Tags')}${v.tipo ? th('editado', 'Editada') : th('lacos', 'Laços')}</tr></thead><tbody>${L.slice(0, max).map(n => `<tr data-id="${esc(n.id)}"><td class="tn">${cab(n)}<button class="mini" data-espia="${esc(n.id)}" title="Abrir ao lado" aria-label="Abrir ${esc(n.titulo)} ao lado">${icone('lado')}</button></td>${v.tipo ? '' : `<td>${esc(nomeTipo(n))}</td>`}${C.map(c => `<td><button class="cel" data-prop="${esc(c.k)}" data-de="${esc(n.id)}" aria-label="${esc(c.nome)} de ${esc(n.titulo)}">${etiqueta(n.props[c.k], c)}</button></td>`).join('')}${v.tipo === 'pagina' ? '' : `<td class="tr">${esc(n.resumo)}</td>`}<td class="tr">${esc(n.tags.join(', '))}</td><td>${v.tipo ? esc(quandoFoi(n.editado)) : lacosDe(n.id).length || ''}</td></tr>`).join('')}</tbody></table></div>`;
+    return `<div class="scroll"><table class="tv"><thead><tr>${th('titulo', 'Nome')}${v.tipo ? '' : th('tipo', 'Tipo')}${C.map(c => th(c.k, c.nome)).join('')}${v.tipo === 'pagina' ? '' : th('resumo', 'Resumo')}${th('tags', 'Tags')}${v.tipo ? th('editado', 'Editada') : th('lacos', 'Laços')}</tr></thead><tbody>${L.slice(0, max).map(n => `<tr data-id="${esc(n.id)}" draggable="true"><td class="tn">${cab(n)}<button class="mini" data-espia="${esc(n.id)}" title="Abrir ao lado" aria-label="Abrir ${esc(n.titulo)} ao lado">${icone('lado')}</button></td>${v.tipo ? '' : `<td>${esc(nomeTipo(n))}</td>`}${C.map(c => `<td><button class="cel" data-prop="${esc(c.k)}" data-de="${esc(n.id)}" aria-label="${esc(c.nome)} de ${esc(n.titulo)}">${etiqueta(n.props[c.k], c)}</button></td>`).join('')}${v.tipo === 'pagina' ? '' : `<td class="tr">${esc(n.resumo)}</td>`}<td class="tr">${esc(n.tags.join(', '))}</td><td>${v.tipo ? esc(quandoFoi(n.editado)) : lacosDe(n.id).length || ''}</td></tr>`).join('')}</tbody></table></div>`;
   };
   const lis = L =>
-    `<ul class="lv">${L.slice(0, max).map(n => `<li data-id="${esc(n.id)}">${cab(n)}<span>${esc(n.resumo || trecho(n.corpo, 100))}</span>${props(n)}</li>`).join('')}</ul>`;
+    `<ul class="lv">${L.slice(0, max).map(n => `<li data-id="${esc(n.id)}" draggable="true">${cab(n)}<span>${esc(n.resumo || trecho(n.corpo, 100))}</span>${props(n)}</li>`).join('')}</ul>`;
   const gal = L =>
-    `<div class="gv">${L.slice(0, max).map(n => `<a class="gc" href="#${esc(n.id)}">${n.imagem ? `<span class="gi">${imgTag(n.imagem)}</span>` : ''}<b>${glifoDe(n)}${esc(n.titulo)}</b><small>${esc(n.resumo || trecho(n.corpo, 80))}</small>${props(n) ? `<span class="gp">${props(n)}</span>` : ''}</a>`).join('')}</div>`;
+    `<div class="gv">${L.slice(0, max).map(n => `<div class="gc" data-id="${esc(n.id)}" draggable="true">${n.imagem ? `<span class="gi">${imgTag(n.imagem)}</span>` : ''}<b>${cab(n)}</b><small>${esc(n.resumo || trecho(n.corpo, 80))}</small>${props(n) ? `<span class="gp">${props(n)}</span>` : ''}</div>`).join('')}</div>`;
   if (v.ver === 'kanban') {
     return desenharKanban({ ...v, maximo: max }, l, g, cg);
   }
@@ -364,7 +367,7 @@ function visaoEmbutida(linhas) {
     ver: JEITOS_DE_VER[c.ver] ? c.ver : 'tabela',
     filtros,
     agrupar: c.agrupar ? acha(c.agrupar) : '',
-    ordem: { k: 'titulo', d: 1 },
+    ordem: null,
     busca: ''
   };
   const listaVazia = tipo && tipo !== 'pagina' && visao.ver !== 'kanban' && !filtrar(visao).length;
@@ -386,13 +389,14 @@ function telaFichas() {
     ['resumo', 'Resumo'],
     ...(v.tipo === 'pagina' ? [] : [['laco', 'Laço']])
   ];
-  return `<div class="folha toda fichas"><div class="fcab"><h1>${esc(sv?.nome || (v.tipo === 'pagina' ? 'Páginas' : v.tipo ? PLURAL[v.tipo] : 'Todas as fichas'))}</h1>${v.tipo && v.tipo !== 'pagina' && !sv ? `<button class="mini" data-acao="menuDaCategoria" data-categoria="${v.tipo}" title="Opções da categoria" aria-label="Opções da categoria">${icone('pontos')}</button>` : ''}<button data-guardavisao>${icone('estrela')}${sv ? 'Guardar mudanças' : 'Guardar visão'}</button>${v.tipo === 'pagina' || sv ? '' : `<button data-acao="novaCategoria" data-pai="${v.tipo}">${icone('kanban')}Nova categoria</button>`}<button class="pri" data-novada>${icone('mais')}${v.tipo === 'pagina' ? 'Nova página' : 'Nova ficha'}</button></div>
+  return `<div class="folha toda fichas"><div class="fcab"><h1>${esc(sv?.nome || (v.tipo === 'pagina' ? 'Páginas' : v.tipo ? PLURAL[v.tipo] : 'Todas as fichas'))}</h1>${v.tipo && v.tipo !== 'pagina' && !sv ? `<button class="mini" data-acao="menuDaCategoria" data-categoria="${v.tipo}" title="Opções da categoria" aria-label="Opções da categoria">${icone('pontos')}</button>` : ''}<button data-acao="escolherFichas" aria-pressed="${fichasEscolhidas !== null}">${icone('certo')}Escolher várias</button><button data-guardavisao>${icone('estrela')}${sv ? 'Guardar mudanças' : 'Guardar visão'}</button>${v.tipo === 'pagina' || sv ? '' : `<button data-acao="novaCategoria" data-pai="${v.tipo}">${icone('kanban')}Nova categoria</button>`}<button class="pri" data-novada>${icone('mais')}${v.tipo === 'pagina' ? 'Nova página' : 'Nova ficha'}</button></div>
 <div class="vb"><span class="seg" role="group" aria-label="Jeito de ver">${Object.entries(JEITOS_DE_VER).map(([k, t]) => `<button data-ver="${k}" aria-pressed="${v.ver === k}">${icone(k)}<span>${t}</span></button>`).join('')}</span>
 <select id="vtipo" aria-label="O que mostrar">${op([['', 'Todas as fichas'], ...categoriasPrincipais().flatMap(ramoDaCategoria).map(opcaoDeCategoria), ['pagina', 'Páginas']], v.tipo)}</select>
-<select id="vagrupar" aria-label="Agrupar">${op([['', v.ver === 'kanban' ? 'Colunas: automático' : 'Sem agrupar'], ...(v.tipo === 'pagina' ? [] : [['tipo', 'Por categoria']]), ...C.filter(c => c.tipo !== 'data').map(c => [c.k, 'Por ' + c.nome.toLowerCase()])], v.agrupar)}</select>
+<select id="vagrupar" aria-label="Agrupar">${op([['', v.ver === 'kanban' ? 'Colunas: auto' : 'Sem agrupar'], ...(v.tipo === 'pagina' ? [] : [['tipo', 'Por categoria']]), ...C.filter(c => c.tipo !== 'data').map(c => [c.k, 'Por ' + c.nome.toLowerCase()])], v.agrupar)}</select>
+${escolhaDeOrdem(v)}
 <button data-mf>${icone('filtro')}Filtrar</button><input id="vbusca" type="search" placeholder="Procurar aqui" aria-label="Procurar aqui" value="${esc(v.busca)}"></div>
 ${(v.filtros || []).map((f, i) => `<div class="filtro" data-i="${i}"><select data-f="k" aria-label="Campo">${op(campos, f.k)}</select>${f.k === 'laco' ? `<select data-f="op" aria-label="Condição">${op([['e', 'tem'], ['nao', 'não tem']], f.op)}</select><select data-f="l" aria-label="Laço">${op([['', 'qualquer laço'], ...OPCOES_LACO], f.l || '')}</select><input data-f="v" list="titulos" placeholder="com quem (vazio: qualquer)" aria-label="Com quem" value="${esc(f.v || '')}">` : `<select data-f="op" aria-label="Condição">${op(Object.entries(CONDICOES), f.op)}</select>${/cheio|vazio/.test(f.op) ? '' : `<input data-f="v" list="dl-${i}" placeholder="valor" aria-label="Valor" value="${esc(f.v || '')}"><datalist id="dl-${i}">${(f.k === 'tags' ? todasTags() : f.k === 'tipo' ? Object.values(TIPOS) : C.find(c => c.k === f.k)?.ops || []).map(x => `<option value="${esc(x)}">`).join('')}</datalist>`}`}<button class="mini" data-tiraf aria-label="Tirar filtro">${icone('x')}</button></div>`).join('')}
-<datalist id="titulos">${notas().map(n => `<option value="${esc(n.titulo)}">`).join('')}</datalist>${v.tipo && v.tipo !== 'pagina' && !sv ? faixaDeSubcategorias(v.tipo) : ''}<div id="vres">${desenharVisao(v)}</div></div>`;
+<datalist id="titulos">${notas().map(n => `<option value="${esc(n.titulo)}">`).join('')}</datalist>${v.tipo && v.tipo !== 'pagina' && !sv ? faixaDeSubcategorias(v.tipo) : ''}${barraDeFichasEscolhidas()}<div id="vres">${desenharVisao(v)}</div></div>`;
 }
 
 // ---------- campos editáveis ----------
@@ -724,11 +728,13 @@ const ATALHOS = [
   ['Shift e clique num link', 'abrir ao lado'],
   ['/', 'escolher um bloco'],
   ['[[ ou @', 'ligar a uma ficha ou página'],
-  ['Alt+↑ e Alt+↓', 'mover o bloco'],
+  ['Arrastar', 'mudar a ordem de cartões, colunas, favoritos, páginas, categorias e abas'],
+  ['Alt+↑ e Alt+↓', 'subir ou descer o bloco, o cartão ou a linha da lista'],
+  ['Botão direito', 'as opções de um cartão, de uma linha, de uma categoria ou de uma aba'],
   ['Ctrl+D', 'duplicar o bloco'],
   ['Ctrl+Enter', 'marcar a tarefa'],
   ['Esc', 'selecionar o bloco inteiro'],
-  ['Ctrl+Z e Ctrl+Y', 'desfazer e refazer']
+  ['Ctrl+Z e Ctrl+Y', 'desfazer e refazer no texto; fora dele, Ctrl+Z desfaz a última mudança de lugar']
 ];
 const telaAjustes = () =>
   `<div class="folha"><h1>Ajustes</h1><h2>Aparência</h2><span class="seg" role="group" aria-label="Tema">${[['', 'Como o aparelho'], ['light', 'Claro'], ['dark', 'Escuro']].map(([k, t]) => `<button data-tema="${k}" aria-pressed="${telaSalva.tema === k}">${t}</button>`).join('')}</span><h2>Modo mesa</h2><p>Para mostrar a tela aos jogadores: esconde os blocos “Segredo do mestre”, as suas anotações nas fichas e tudo que você marcou como secreto. Liga e desliga no olho, embaixo da lista. Não é uma senha: quem mexer no seu navegador consegue ver.</p><h2>Atalhos</h2><table class="atalhos">${ATALHOS.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}</table></div>`;

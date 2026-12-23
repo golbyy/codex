@@ -223,6 +223,10 @@ function aviso(m, o = {}) {
   const a = $('#aviso');
   avisoTipo = m ? (o.tipo || '') : '';
   desfazer = m && o.fn || null;
+  if (desfazer && o.acao === 'Desfazer') { // o botão do aviso e o Ctrl+Z fazem a mesma coisa
+    const passo = lembrarDesfazer(o.fn);
+    desfazer = () => desfazerPasso(passo);
+  }
   clearTimeout(aviso.t);
   a.innerHTML = m
     ? `<span>${esc(m)}</span>${o.acao ? `<button id="avisoAcao">${esc(o.acao)}</button>` : ''}<button class="mini" id="avisoX" aria-label="Fechar aviso">${icone('x')}</button>`
@@ -553,7 +557,7 @@ function mover(id, pai, antesDe) { // antesDe: id da irmã que vem logo depois
   }
   return true;
 }
-async function jogarFora(id) {
+async function jogarFora(id, quieto) {
   const col = colDe(id), n = item(id);
   if (!n) return;
   gravarTudo();
@@ -586,7 +590,7 @@ async function jogarFora(id) {
   if (rotaAtual() === id) {
     location.hash = n.pai && item(n.pai) ? n.pai : 'inicio';
   } else render(true);
-  aviso(`“${n.titulo}” foi para a lixeira.`, { acao: 'Desfazer', fn: () => restaurar(lx, true) });
+  if (!quieto) aviso(`“${n.titulo}” foi para a lixeira.`, { acao: 'Desfazer', fn: () => restaurar(lx, true) });
 }
 async function restaurar(lx, abrir) {
   const x = guardados.lixo.get(lx);
@@ -850,7 +854,7 @@ function lerBackup(txt) {
     } else p.margens.push({ id, dados: { texto: t, editado: +x.editado || agora } });
   }
   for (const x of listaDe(d.ajustes)) {
-    if (['campos', 'visoes'].includes(x?.id) && !guardados.ajustes.has(x.id)) {
+    if (['campos', 'visoes', 'ordem'].includes(x?.id) && !guardados.ajustes.has(x.id)) {
       p.ajustes.push({ id: x.id, dados: semId(x) });
     }
   }

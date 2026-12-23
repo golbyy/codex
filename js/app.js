@@ -127,6 +127,8 @@ function render(forcar) {
     return;
   }
   const rol = m.dataset.h === h ? m.scrollTop : 0;
+  const rolagens = m.dataset.h === h ? rolagensDoKanban(m) : [];
+  const devolverFoco = m.dataset.h === h ? guardarFoco(m) : () => {};
   quadro?.fim();
   quadro = null;
   if (h !== 'grafo') {
@@ -165,6 +167,8 @@ function render(forcar) {
   } else {
     m.innerHTML = `<div class="folha"><p class="vazio">${pronto.notas && pronto.paginas && pronto.quadros ? 'Isso não existe mais. Talvez esteja na <a href="#lixeira">lixeira</a>.' : 'Abrindo…'}</p></div>`;
   }
+  devolverRolagens(m, rolagens);
+  devolverFoco();
   m.scrollTop = rol;
   pintarPainel();
   if (espiando && !item(espiando)) fecharEspiada();
@@ -187,7 +191,7 @@ function depoisDeSalvar() {
 function pintarAbas() {
   $('#abas').innerHTML = telaSalva.abas.map((x, i) => {
     const n = item(x.h);
-    return `<div class="aba${i === telaSalva.ativa ? ' on' : ''}" data-aba="${i}" role="tab" tabindex="0" aria-selected="${i === telaSalva.ativa}" title="${esc(nomeRota(x.h))}">${n ? glifoDe(n) : ''}<span>${esc(nomeRota(x.h))}</span>${telaSalva.abas.length > 1 ? `<button class="mini" data-fechaaba="${i}" aria-label="Fechar aba" tabindex="-1">${icone('x')}</button>` : ''}</div>`;
+    return `<div class="aba${i === telaSalva.ativa ? ' on' : ''}" draggable="true" data-arrasta="aba:${i}" data-aba="${i}" role="tab" tabindex="0" aria-selected="${i === telaSalva.ativa}" title="${esc(nomeRota(x.h))}">${n ? glifoDe(n) : ''}<span>${esc(nomeRota(x.h))}</span>${telaSalva.abas.length > 1 ? `<button class="mini" data-fechaaba="${i}" aria-label="Fechar aba" tabindex="-1">${icone('x')}</button>` : ''}</div>`;
   })
     .join('')
     + `<button class="mini" data-novaaba aria-label="Nova aba" title="Nova aba">${icone('mais')}</button>`;
@@ -211,6 +215,7 @@ function pintarTopo() {
 // ---------- endereço e abas ----------
 function rota() {
   gravarTudo();
+  fichasEscolhidas = null;
   fechar();
   fecharMenu();
   Previa.fechar();
@@ -225,11 +230,14 @@ function rota() {
     if (v) {
       visaoAtual = {
         filtros: [],
-        ordem: { k: 'titulo', d: 1 },
+        ordem: null,
         agrupar: '',
         busca: '',
         ...copiaDe(v)
       };
+      // visões antigas guardavam "por nome" sem ninguém ter escolhido
+      const { k, d } = visaoAtual.ordem || {};
+      if (visaoAtual.ver === 'kanban' && k === 'titulo' && d === 1) visaoAtual.ordem = null;
       visaoAberta = b;
     }
   } else if (a === 'fichas') {
@@ -244,14 +252,7 @@ function rota() {
       };
       porTag = '';
     } else if (visaoAberta || visaoAtual.tipo !== tipo || !b) {
-      visaoAtual = {
-        tipo,
-        ver: visaoAberta ? 'tabela' : visaoAtual.ver,
-        filtros: [],
-        ordem: { k: 'titulo', d: 1 },
-        agrupar: '',
-        busca: ''
-      };
+      visaoAtual = visaoDaCategoria(tipo);
     }
     visaoAberta = '';
   }
@@ -287,10 +288,43 @@ function trocarAba(i) {
     render(true);
   } else location.hash = telaSalva.abas[i].h;
 }
+const abasFechadas = [];
+function menuDaAba(i, onde) {
+  const { h } = telaSalva.abas[i];
+  menu(onde, [
+    telaSalva.abas.length > 1 && { t: 'Fechar', i: icone('x'), f: () => fecharAba(i) },
+    telaSalva.abas.length > 1 && {
+      t: 'Fechar as outras',
+      i: icone('x'),
+      f: () => {
+        abasFechadas.push(...telaSalva.abas.filter((aba, k) => k !== i).map(aba => aba.h));
+        telaSalva.abas = [{ h }];
+        trocarAba(0);
+        pintarAbas();
+      }
+    },
+    { t: 'Duplicar a aba', i: icone('copia'), f: () => abrirAba(h) },
+    abasFechadas.length > 0 && { t: 'Reabrir a última fechada', i: icone('desfaz'), f: () => abrirAba(abasFechadas.pop()) }
+  ].filter(Boolean));
+}
+registrarDestino('.aba', {
+  aceita: id => id.startsWith('aba:'),
+  lugar: (evento, alvo) => ladoDoMouse(evento, alvo, true),
+  soltar(id, alvo, { depois }) {
+    const { abas, ativa } = telaSalva;
+    const arrastada = abas[+id.slice(4)];
+    const vizinha = abas[+alvo.dataset.aba];
+    if (arrastada === vizinha) return;
+    telaSalva.abas = encaixar(abas, arrastada, vizinha, depois);
+    telaSalva.ativa = telaSalva.abas.indexOf(abas[ativa]);
+    guardarTela();
+  }
+});
 function fecharAba(i) {
   if (telaSalva.abas.length < 2) {
     return;
   }
+  abasFechadas.push(telaSalva.abas[i].h);
   telaSalva.abas.splice(i, 1);
   const era = i === telaSalva.ativa;
   if (i < telaSalva.ativa || telaSalva.ativa >= telaSalva.abas.length) {
@@ -540,7 +574,8 @@ function virarFicha(id, tipo) {
   location.hash = nova;
   aviso('A página virou ficha. Os links continuam valendo.');
 }
-function menuDe(id, onde) {
+// deLugar: opções a mais, no começo, para quem está numa lista que dá para arrumar
+function menuDe(id, onde, deLugar = opcoesDeLugar(onde)) {
   const n = item(id);
   if (!n) {
     return;
@@ -555,6 +590,24 @@ function menuDe(id, onde) {
   menu(
     onde,
     [
+      ...deLugar,
+      deLugar.length > 0 && { sep: 1 },
+      {
+        t: 'Mudar o nome',
+        i: icone('lapis'),
+        f: () =>
+          menu(onde, nome => nome && nome !== n.titulo
+            ? [{
+              t: `Mudar o nome para “${nome}”`,
+              i: icone('lapis'),
+              f: () => {
+                renomear(id, nome);
+                gravarTudo();
+                render(true);
+              }
+            }]
+            : [{ sep: 1, t: 'Os links para cá mudam junto' }], { busca: 'Nome', valor: n.titulo })
+      },
       {
         t: n.fixada ? 'Tirar dos favoritos' : 'Pôr nos favoritos',
         i: icone('estrela'),
@@ -642,7 +695,10 @@ function menuDe(id, onde) {
 // ---------- cliques ----------
 const redesenharVisao = () => {
   const r = $('#vres');
-  if (r) r.innerHTML = desenharVisao(visaoAtual);
+  if (!r) return;
+  const rolagens = rolagensDoKanban(r);
+  r.innerHTML = desenharVisao(visaoAtual);
+  devolverRolagens(r, rolagens);
 };
 document.addEventListener('click', async e => {
   const t = e.target, D = s => t.closest(s), art = D('[data-item]'), id = art?.dataset.item;
@@ -981,6 +1037,7 @@ document.addEventListener('click', async e => {
   // fichas em tabela
   if (x = D('[data-ver]')) {
     visaoAtual.ver = x.dataset.ver;
+    lembrarDaTela({ ver: visaoAtual.ver });
     render(true);
     return;
   }
@@ -989,7 +1046,9 @@ document.addEventListener('click', async e => {
       return;
     }
     const k = x.dataset.ord;
-    visaoAtual.ordem = { k, d: visaoAtual.ordem?.k === k ? -visaoAtual.ordem.d : 1 };
+    const ordem = ordemDe(visaoAtual);
+    escolherOrdem({ k, d: ordem.k === k ? -ordem.d : 1 });
+    $('#vordem').outerHTML = escolhaDeOrdem(visaoAtual);
     redesenharVisao();
     return;
   }
@@ -1008,32 +1067,12 @@ document.addEventListener('click', async e => {
     return;
   }
   if (D('[data-novada]')) {
-    const props = {};
-    for (const f of visaoAtual.filtros) {
-      if (f.op === 'e' && f.v && camposDaVisao(visaoAtual).some(c => c.k === f.k)) props[f.k] = f.v;
-    }
     abrirNovo(
       visaoAtual.tipo === 'pagina' ? 'paginas' : 'notas',
       {
         tipo: visaoAtual.tipo || 'personagem',
         titulo: visaoAtual.tipo === 'pagina' ? '' : 'Ficha nova',
-        props,
-        tags: visaoAtual.filtros.filter(f => f.k === 'tags' && f.op === 'e' && f.v).map(f => f.v)
-      }
-    );
-    return;
-  }
-  if (x = D('[data-knova]')) {
-    const c = x.closest('[data-g]');
-    const doKanban = x.closest('.kb').dataset.dono;
-    const g = c.dataset.g;
-    const v = c.dataset.v;
-    abrirNovo(
-      doKanban === 'pagina' ? 'paginas' : 'notas',
-      {
-        tipo: g === 'tipo' ? v : doKanban || 'personagem',
-        titulo: doKanban === 'pagina' ? '' : 'Ficha nova',
-        props: g !== 'tipo' && v ? { [g]: v } : {}
+        ...dadosDosFiltros()
       }
     );
     return;
@@ -1140,12 +1179,23 @@ document.addEventListener('auxclick', e => {
     fecharAba(+b.dataset.aba);
   }
 });
+// Botão direito: as opções do que está embaixo do mouse.
+const TEM_MENU = '#lista .no, .kk, .anota, .caderno, .gc, .lv li, .tv tbody tr, .favs a';
 document.addEventListener('contextmenu', e => {
-  const x = e.target.closest('#lista .no[data-id]');
-  if (x?.dataset.id) {
-    e.preventDefault();
-    menuDe(x.dataset.id, { x: e.clientX, y: e.clientY });
-  }
+  const onde = { x: e.clientX, y: e.clientY };
+  const aba = e.target.closest('.aba');
+  const coisa = e.target.closest(TEM_MENU);
+  const categoria = e.target.closest('[data-arrasta^="categoria:"], [data-solta-categoria]');
+  // segurar o dedo num cartão é para arrastar; ali o menu fica no botão de três pontos
+  const segurandoCartao = e.pointerType === 'touch' && !e.target.closest('#lista');
+  if (segurandoCartao || e.target.closest('input, textarea, [contenteditable]')) return;
+  if (aba) menuDaAba(+aba.dataset.aba, onde);
+  else if (coisa?.dataset.id) {
+    menuDe(coisa.dataset.id, onde, coisa.matches('.kk') ? opcoesDoCartao(coisa, onde) : opcoesDeLugar(coisa));
+  } else if (categoria) {
+    menuDaCategoria(categoria.dataset.soltaCategoria || categoriaArrastada(categoria.dataset.arrasta), onde);
+  } else return;
+  e.preventDefault();
 });
 document.addEventListener('submit', e => {
   e.preventDefault();
@@ -1245,7 +1295,7 @@ document.addEventListener('change', async e => {
       tipo: t.value,
       filtros: visaoAtual.filtros.filter(f => f.k === 'tags' || f.k === 'laco'),
       agrupar: '',
-      ordem: { k: 'titulo', d: 1 }
+      ordem: null
     };
     if (visaoAberta) {
       render(true);
@@ -1253,6 +1303,7 @@ document.addEventListener('change', async e => {
   }
   if (t.id === 'vagrupar') {
     visaoAtual.agrupar = t.value;
+    lembrarDaTela({ grupos: { ...telaSalva.fichas.grupos, [visaoAtual.tipo]: t.value } });
     redesenharVisao();
   }
   if (t.dataset.f && t.dataset.f !== 'v') {
@@ -1290,10 +1341,20 @@ document.addEventListener('change', async e => {
 // ---------- arrastar: lista, kanban e quadro ----------
 let arrastando = '';
 const semMarca = () =>
-  $$('.solta,.solta-a,.solta-d').forEach(x => x.classList.remove('solta', 'solta-a', 'solta-d'));
+  Object.values(MARCAS).forEach(marca => $$('.' + marca).forEach(x => x.classList.remove(marca)));
 document.addEventListener('dragstart', e => {
-  const x = e.target.closest?.('.no[draggable],.kk,.anota,[data-id] > .tn');
-  const id = x?.dataset.id || x?.parentElement?.dataset.id;
+  if (e.target.closest?.('input, textarea')) {
+    return;
+  }
+  // abas, categorias e colunas: arrastando vira "aba:2", "categoria:cat-deuses"…
+  const alca = e.target.closest?.('[data-arrasta]');
+  if (alca) {
+    arrastando = alca.dataset.arrasta;
+    e.dataTransfer.setData('text/plain', alca.textContent.trim());
+    e.dataTransfer.effectAllowed = 'move';
+    return;
+  }
+  const id = e.target.closest?.(TEM_MENU)?.dataset.id;
   if (!id) {
     return;
   }
@@ -1316,10 +1377,10 @@ document.addEventListener('dragover', e => {
   semMarca();
   if (destino) {
     e.preventDefault();
-    destino.alvo.classList.add('solta');
+    for (const [elemento, marca] of destino.lugar(e, destino.alvo, arrastando).marcas) elemento.classList.add(marca);
     return;
   }
-  if (!x || x.dataset.id == null || x.dataset.id === arrastando) {
+  if (!x || !item(arrastando) || x.dataset.id == null || x.dataset.id === arrastando) {
     return;
   }
   const sec = x.previousElementSibling?.closest?.('.ls') || x.closest('.ls');
@@ -1340,8 +1401,8 @@ document.addEventListener('drop', e => {
   const destino = acharDestino(e.target, id);
   if (destino) {
     e.preventDefault();
-    destino.soltar(id, destino.alvo);
     arrastando = '';
+    destino.soltar(id, destino.alvo, destino.lugar(e, destino.alvo, id));
     semMarca();
     gravarTudo();
     render(true);
@@ -1357,16 +1418,11 @@ document.addEventListener('drop', e => {
   e.preventDefault();
   const al = item(x.dataset.id);
   arrastando = '';
-  if (!al) {
-    mover(id, '');
-  } else if (!m) {
-    mover(id, al.id);
-  } else {
-    const pai = item(al.pai) ? al.pai : '';
-    const irm = filhas(pai).filter(y => y.id !== id);
-    const i = irm.findIndex(y => y.id === al.id);
-    mover(id, pai, irm[m < 0 ? i : i + 1]?.id);
-  }
+  comDesfazer(() => {
+    if (!al) mover(id, '');
+    else if (!m) mover(id, al.id);
+    else moverPerto(id, al.id, m > 0);
+  });
   gravarTudo();
   render();
 });

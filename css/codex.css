@@ -68,6 +68,20 @@ code { font: .88em/1.5 Consolas, ui-monospace, monospace; background: var(--soft
 .no.solta, .solta:is(.kc, .sub, .caderno, .subcategorias a) { box-shadow: inset 0 0 0 2px var(--fio) }
 .no.solta-a { box-shadow: 0 -2px 0 var(--fio) }
 .no.solta-d { box-shadow: 0 2px 0 var(--fio) }
+.caderno.solta-a { box-shadow: 0 -2px 0 var(--fio) }
+.caderno.solta-d { box-shadow: 0 2px 0 var(--fio) }
+.aba.solta-e, .kc.solta-e, .favs .solta-e { box-shadow: -3px 0 0 var(--fio) }
+.aba.solta-f, .kc.solta-f, .favs .solta-f { box-shadow: 3px 0 0 var(--fio) }
+.favs .solta-a, .lv .solta-a { box-shadow: 0 -2px 0 var(--fio) }
+.favs .solta-d, .lv .solta-d { box-shadow: 0 2px 0 var(--fio) }
+.tv .solta-a td { box-shadow: inset 0 2px 0 var(--fio) }
+.tv .solta-d td { box-shadow: inset 0 -2px 0 var(--fio) }
+/* o traço que mostra onde o cartão vai cair, no vão entre dois */
+:is(.kk, .anota, .gc):is(.solta-a, .solta-d, .solta-e, .solta-f)::before { content: ""; position: absolute; z-index: 2; background: var(--fio); pointer-events: none }
+:is(.kk, .anota, .gc).solta-a::before { inset: -6px 0 auto; height: 3px }
+:is(.kk, .anota, .gc).solta-d::before { inset: auto 0 -6px; height: 3px }
+:is(.kk, .anota, .gc).solta-e::before { inset: 0 auto 0 -9px; width: 3px }
+:is(.kk, .anota, .gc).solta-f::before { inset: 0 -9px 0 auto; width: 3px }
 #lista .vazio { padding: 0 24px; margin: 4px 0; font-size: 14px }
 .l-pe { display: flex; align-items: center; border-top: 1px solid var(--line); padding-top: 6px; gap: 2px }
 .l-pe button { border: 0; background: none; margin-inline-start: auto }
@@ -207,6 +221,7 @@ th { font-weight: 600; background: var(--lado) }
 .menu.largo { width: 340px }
 .menu ul { margin: 0; padding: 0; list-style: none }
 .menu ul, .menu.sug { max-height: min(340px, 60vh); overflow-y: auto }
+.menu:not(.sug) > ul { max-height: min(560px, 74vh) }
 .menu li, #qkl li { display: flex; align-items: center; gap: 9px; padding: 5px 8px; border-radius: 5px; cursor: pointer; line-height: 1.35 }
 .menu li.on, #qkl li.on { background: var(--soft) }
 .menu li span { flex: 1; overflow: hidden; text-overflow: ellipsis }
@@ -301,11 +316,12 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .fichas { padding-bottom: 80px }
 .fcab { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px }
 .fcab h1 { margin: 0; flex: 1 }
+.vb select { max-width: 148px }
+#vbusca { flex: 1 1 100px; min-width: 100px; max-width: 220px }
 .vb { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden }
 .seg button { border: 0; border-radius: 0; color: var(--mute) }
 .seg button[aria-pressed=true] { background: var(--soft); color: var(--ink); font-weight: 600 }
-#vbusca { width: 160px }
 .filtro { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px }
 .tv { width: 100%; font-size: 15px }
 .tv th { background: none; border-bottom: 1px solid var(--line); text-align: start; padding: 0 }
@@ -316,7 +332,7 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .tv tr:hover td { background: var(--lado) }
 .tn { min-width: 190px; white-space: nowrap; position: relative }
 .tn a, .kk > a, .lv a { text-decoration: none; font-weight: 600 }
-.tn .g, .kk > .g, .lv .g { margin-inline-end: 9px }
+.tn .g, .kk > .g, .lv .g, .tn input, .kk > input { margin-inline-end: 9px }
 .tn .mini { opacity: 0; position: absolute; inset-inline-end: 0; top: 4px; background: var(--bg) }
 .tn:hover .mini, .tn .mini:focus { opacity: 1 }
 .tr + .tr { max-width: 150px }
@@ -327,10 +343,13 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .lv li > span:not(.et) { flex: 1; color: var(--mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .lv li > a { flex: none }
 .gv { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 14px }
-.gc { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; text-decoration: none; display: flex; flex-direction: column; padding-bottom: 10px }
+.gc { position: relative; border: 1px solid var(--line); border-radius: 8px; cursor: grab; display: flex; flex-direction: column; padding-bottom: 10px }
 .gc:hover { border-color: var(--mute) }
 .gc > :not(.gi) { margin: 0 12px }
-.gi { height: 120px; margin-bottom: 9px; background: var(--soft); display: flex; align-items: center; justify-content: center }
+.gc b a { text-decoration: none }
+.gc b a::after { content: ""; position: absolute; inset: 0 }
+.gc b input { position: relative; z-index: 1; align-self: center }
+.gi { overflow: hidden; border-radius: 7px 7px 0 0; height: 120px; margin-bottom: 9px; background: var(--soft); display: flex; align-items: center; justify-content: center }
 .gc b { display: flex; align-items: baseline; gap: 8px; line-height: 1.35; margin-bottom: 4px }
 .gc:not(:has(.gi)) { padding-top: 12px }
 .gi img { width: 100%; height: 100%; object-fit: cover }
@@ -338,7 +357,9 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .gp { padding-top: 6px }
 .kb { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; padding-bottom: 16px }
 .kc { background: var(--lado); border: 0; border-radius: 8px; padding: 10px }
-.kc-corpo { max-height: min(62vh, 620px); overflow-y: auto; margin-inline-end: -6px; padding-inline-end: 6px }
+.kn-nome { width: 100% }
+.kc h3[draggable] { cursor: grab }
+.kc-corpo { padding-block: 5px; max-height: min(62vh, 620px); overflow-y: auto; margin-inline-end: -6px; padding-inline-end: 6px }
 .kc-nova { min-height: 60px; color: var(--mute); background: none; border: 1px dashed var(--line) }
 .kc h3 a, .kc h4 a { text-decoration: none; overflow-wrap: anywhere }
 .kc h3 a:hover, .kc h4 a:hover { text-decoration: underline }
@@ -350,7 +371,7 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .subcategorias a { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; padding: 3px 4px; border-radius: 5px }
 .subcategorias a:hover span, .subcategorias a:hover { text-decoration: underline }
 .subcategorias small { color: var(--mute) }
-.kc h3 { font: 600 15px/1.4 "Source Sans 3", sans-serif; margin-bottom: 8px; display: flex; gap: 8px; align-items: center }
+.kc h3 { font: 600 15px/1.4 "Source Sans 3", sans-serif; margin-bottom: 3px; display: flex; gap: 8px; align-items: center }
 .kc h3 small { color: var(--mute); font-weight: 400 }
 .kk { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 7px; cursor: grab }
 .kk p { margin: 3px 0 0; color: var(--mute); font-size: 14px; line-height: 1.4 }
@@ -507,7 +528,7 @@ body.apresentando :is(#lado, #painel, .linha-abas, #topo, .q-barra, .q-zoom) { d
   .fcab h1 { flex: 1 1 60% }
   .fcab button:not(.mini), .fcab .btn { flex: 1 1 auto; min-height: 40px }
   #vbusca, #busca-anotacoes { flex: 1 1 100%; max-width: none }
-  .vb select { flex: 1 1 140px; min-width: 140px }
+  .vb select { flex: 1 1 140px; min-width: 140px; max-width: none }
 }
 @media (hover: none) { .kk .mini { opacity: 1 } .kk > a { margin-inline-end: 34px } .no .mini { display: inline-flex } .tn .mini, .lc .mini[data-dl] { opacity: 1 } .foco > .alca { opacity: 1 } input, select, textarea, .ed, .q-editando .ed { font-size: 16px } }
 @media (prefers-reduced-motion: no-preference) { .ls-b .ic, .dobra .ic { transition: rotate .12s } }

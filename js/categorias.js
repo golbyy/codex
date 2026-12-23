@@ -32,7 +32,8 @@ function paiDaCategoria(id) {
   const pai = buscarCategoria(id)?.pai || '';
   return TIPOS[pai] ? pai : '';
 }
-const categoriasDentroDe = pai => Object.keys(TIPOS).filter(id => paiDaCategoria(id) === pai);
+const categoriasDentroDe = pai =>
+  naMinhaOrdem('categorias', Object.keys(TIPOS).filter(id => paiDaCategoria(id) === pai), id => id);
 const categoriasPrincipais = () => categoriasDentroDe('');
 
 // A categoria e todas as que estão dentro dela, na ordem em que aparecem na lista.
@@ -181,7 +182,18 @@ function apagarCategoria(id) {
 
 function mudarCategoriaDaFicha(idDaFicha, categoria) {
   if (!guardados.notas.has(idDaFicha) || item(idDaFicha).tipo === categoria) return;
+  esquecerLugar(idDaFicha);
   mudar(idDaFicha, { tipo: categoria }, true);
+}
+
+// Põe uma categoria antes ou depois de outra. Se for preciso, ela muda de pai.
+function moverCategoria(id, pai, vizinha, depois) {
+  comDesfazer(() => {
+    if (paiDaCategoria(id) !== pai) mudarCategoria(id, { pai });
+    const irmas = categoriasDentroDe(pai);
+    guardarOrdem('categorias', encaixar(irmas, id, vizinha, depois), irmas);
+  });
+  if (pai) abrirFechar('t:' + pai, true);
 }
 
 // ---------- menus ----------
@@ -218,6 +230,13 @@ function pedirNovaCategoria(onde, pai, depois) {
 
 function menuDaCategoria(id, onde) {
   const redesenhar = () => render(true);
+  const irmas = categoriasDentroDe(paiDaCategoria(id));
+  const lugar = irmas.indexOf(id);
+  const trocarCom = (vizinha, depois) => {
+    moverCategoria(id, paiDaCategoria(id), vizinha, depois);
+    gravarTudo();
+    redesenhar();
+  };
   const opcoes = nome => [
     nome && nome !== PLURAL[id] && {
       t: `Mudar o nome para “${nome}”`,
@@ -228,6 +247,8 @@ function menuDaCategoria(id, onde) {
     { t: 'Trazer fichas para cá', i: icone('ficha'), f: () => menuTrazerFichas(id, onde) },
     { t: 'Montar um quadro com ela', i: glifo('quadro'), f: () => quadroDaCategoria(id) },
     ehCategoriaMinha(id) && { t: 'Mudar o desenho', i: glifo(id), f: () => menuDeDesenhos(id, onde) },
+    lugar > 0 && { t: 'Subir', i: icone('cima'), f: () => trocarCom(irmas[lugar - 1], false) },
+    lugar < irmas.length - 1 && { t: 'Descer', i: icone('baixo'), f: () => trocarCom(irmas[lugar + 1], true) },
     { t: 'Colocar dentro de outra', i: icone('pasta'), f: () => menuMoverCategoria(id, onde) },
     ehCategoriaMinha(id) && {
       t: 'Apagar a categoria',
@@ -251,8 +272,7 @@ function menuDeDesenhos(id, onde) {
 
 function menuMoverCategoria(id, onde) {
   const mover = pai => {
-    mudarCategoria(id, { pai });
-    if (pai) abrirFechar('t:' + pai, true);
+    moverCategoria(id, pai);
     render(true);
   };
   const proibidas = ramoDaCategoria(id); // uma categoria não cabe dentro dela mesma
@@ -291,12 +311,12 @@ function categoriaNaLista(id, nivel = 0) {
   const chave = 't:' + id;
   const nome = esc(PLURAL[id]);
   const dentro = categoriasDentroDe(id);
-  const fichas = notas().filter(ficha => tipoDe(ficha.tipo) === id);
+  const fichas = naMinhaOrdem('fichas', notas().filter(ficha => tipoDe(ficha.tipo) === id));
   const quantas = fichasDaCategoria(id).length;
   const temAlgo = dentro.length || fichas.length;
   const estaAberta = temAlgo && aberto(chave);
 
-  const linha = `<div class="no${rotaAtual() === 'fichas/' + id ? ' on' : ''}" style="--n:${nivel}" data-solta-categoria="${id}">
+  const linha = `<div class="no${rotaAtual() === 'fichas/' + id ? ' on' : ''}" style="--n:${nivel}" data-solta-categoria="${id}" draggable="true" data-arrasta="categoria:${id}">
     <button class="dobra" data-dobra="${chave}" aria-expanded="${!!estaAberta}" aria-label="Mostrar ${nome}"${temAlgo ? '' : ' disabled'}>${icone('seta-b')}</button>
     <a href="#fichas/${id}">${glifo(id)}<span>${nome}</span><small>${quantas || ''}</small></a>
     <button class="mini" data-acao="menuDaCategoria" data-categoria="${id}" title="Opções da categoria" aria-label="Opções de ${nome}">${icone('pontos')}</button>
@@ -338,5 +358,21 @@ registrarAcoes({
 // Soltar uma ficha em cima de uma categoria muda a categoria dela.
 registrarDestino('[data-solta-categoria]', {
   aceita: id => guardados.notas.has(id),
-  soltar: (id, alvo) => mudarCategoriaDaFicha(id, alvo.dataset.soltaCategoria)
+  soltar(id, alvo) {
+    const categoria = alvo.dataset.soltaCategoria;
+    if (item(id).tipo === categoria) return;
+    comDesfazer(() => mudarCategoriaDaFicha(id, categoria), `“${item(id).titulo}” foi para ${PLURAL[categoria]}.`);
+  }
+});
+
+// Soltar uma categoria em outra: nas pontas muda a ordem, no meio guarda dentro.
+const categoriaArrastada = id => id.startsWith('categoria:') ? id.slice('categoria:'.length) : '';
+registrarDestino('#lista [data-solta-categoria]', {
+  aceita: (id, alvo) => !!categoriaArrastada(id) && !ramoDaCategoria(categoriaArrastada(id)).includes(alvo.dataset.soltaCategoria),
+  lugar: pontaOuDentro,
+  soltar(id, alvo, { dentro, depois }) {
+    const vizinha = alvo.dataset.soltaCategoria;
+    if (dentro) moverCategoria(categoriaArrastada(id), vizinha);
+    else moverCategoria(categoriaArrastada(id), paiDaCategoria(vizinha), vizinha, depois);
+  }
 });

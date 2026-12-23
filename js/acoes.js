@@ -20,14 +20,15 @@ document.addEventListener('click', evento => {
 // Lugares onde dá para soltar o que está sendo arrastado. Quem ouve o mouse é app.js; aqui fica só a lista.
 const destinosDeArrasto = [];
 
-function registrarDestino(seletor, { aceita, soltar }) {
-  destinosDeArrasto.push({ seletor, aceita, soltar });
+// lugar(evento, alvo, id) é opcional: diz de que lado vai cair e o que marcar na tela (ver ordem.js).
+function registrarDestino(seletor, { aceita, soltar, lugar = (evento, alvo) => ({ marcas: [[alvo, 'solta']] }) }) {
+  destinosDeArrasto.push({ seletor, aceita, soltar, lugar });
 }
 
 function acharDestino(elemento, idArrastado) {
   for (const destino of destinosDeArrasto) {
     const alvo = elemento.closest?.(destino.seletor);
-    if (alvo && destino.aceita(idArrastado, alvo)) return { alvo, soltar: destino.soltar };
+    if (alvo && destino.aceita(idArrastado, alvo)) return { ...destino, alvo };
   }
   return null;
 }

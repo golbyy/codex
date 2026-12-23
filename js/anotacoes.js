@@ -4,7 +4,7 @@
 // Por isso tudo que se organiza aqui muda igual na lista lateral, e o contrário também.
 'use strict';
 
-const JEITOS_DE_ORDENAR = { editado: 'Editadas por último', criado: 'Criadas por último', titulo: 'Por nome' };
+const JEITOS_DE_ORDENAR = { editado: 'Editadas por último', criado: 'Criadas por último', titulo: 'Por nome', minha: 'Na minha ordem' };
 
 // Como a pessoa deixou a tela. Fica salvo neste aparelho.
 telaSalva.anotacoes = { ordem: 'editado', ver: 'cartoes', ...telaSalva.anotacoes };
@@ -49,7 +49,7 @@ function novoCaderno(nome, pai) {
 // ---------- a coluna de cadernos ----------
 function linhaDeCaderno({ rota, nome, quantas, figura, nivel = 0, soltaEm }) {
   const aberta = rotaAtual() === rota;
-  const solta = soltaEm === undefined ? '' : ` data-solta-caderno="${esc(soltaEm)}"`;
+  const solta = soltaEm === undefined ? '' : ` data-solta-caderno="${esc(soltaEm)}"${soltaEm ? ` data-id="${esc(soltaEm)}"` : ''}`;
   return `<a href="#${esc(rota)}" class="caderno${aberta ? ' on' : ''}" style="--n:${nivel}"${solta}>
     ${figura}<span>${esc(nome)}</span><small>${quantas || ''}</small></a>`;
 }
@@ -110,10 +110,11 @@ function filtrarAnotacoes(lista) {
   const busca = semAcento(buscaDeAnotacoes);
   const { ordem } = telaSalva.anotacoes;
   const comparar = ordem === 'titulo' ? porNome : (a, b) => b[ordem] - a[ordem];
-  return lista
+  const achadas = lista
     .filter(coisa => !busca || semAcento(coisa.titulo + ' ' + textoDe(coisa)).includes(busca))
-    .filter(coisa => !tagDeAnotacoes || coisa.tags?.includes(tagDeAnotacoes))
-    .sort((a, b) => b.fixada - a.fixada || comparar(a, b));
+    .filter(coisa => !tagDeAnotacoes || coisa.tags?.includes(tagDeAnotacoes));
+  if (ordem === 'minha') return achadas; // a lista já vem na ordem da árvore de páginas
+  return achadas.sort((a, b) => b.fixada - a.fixada || comparar(a, b));
 }
 
 function grupoDeAnotacoes(titulo, lista, idDoCaderno) {
@@ -260,9 +261,7 @@ registrarAcoes({
   async descartarEscolhidas() {
     const ids = [...anotacoesEscolhidas];
     anotacoesEscolhidas = null;
-    for (const id of ids) await jogarFora(id);
-    render(true);
-    aviso(`${plural(ids.length, 'anotação foi', 'anotações foram')} para a lixeira. Dá para trazer de volta por lá.`);
+    await descartarVarias(ids);
   }
 });
 
@@ -286,8 +285,35 @@ document.addEventListener('change', evento => {
   }
 });
 
-// Soltar uma anotação em cima de um caderno guarda ela lá.
+// Soltar uma anotação em cima de um caderno guarda ela lá. Um caderno, nas pontas, muda de ordem.
 registrarDestino('[data-solta-caderno]', {
-  aceita: (id, alvo) => alvo.dataset.soltaCaderno !== id,
-  soltar: (id, alvo) => mover(id, alvo.dataset.soltaCaderno)
+  aceita: (id, alvo) => !!item(id) && alvo.dataset.soltaCaderno !== id,
+  lugar: (evento, alvo, id) => alvo.dataset.id && ehCaderno(item(id))
+    ? pontaOuDentro(evento, alvo)
+    : { dentro: true, marcas: [[alvo, MARCAS.dentro]] },
+  soltar(id, alvo, { dentro, depois }) {
+    const caderno = alvo.dataset.soltaCaderno;
+    comDesfazer(() => dentro ? mover(id, caderno) : moverPerto(id, caderno, depois));
+  }
+});
+registrarLista('.caderno[data-id]', {
+  arrastar: false,
+  irmaos: alvo => $$('.caderno[data-id]').filter(outro => paiDe(idDoElemento(outro)) === paiDe(idDoElemento(alvo))),
+  guardar: (ids, alvo, id) => ordenarIrmas(paiDe(id), ids)
+});
+
+// Arrastar um cartão para perto de outro. Se o outro for de outro caderno, ele vai junto para lá.
+registrarLista('.anota', {
+  aceita: (id, alvo) => cadernoAberto() !== 'fichas' && !guardados.notas.has(id) && !ehCaderno(item(idDoElemento(alvo))),
+  irmaos: alvo => cadernoAberto() === 'fichas' ? [alvo] : [...alvo.parentElement.children]
+    .filter(outro => paiDe(idDoElemento(outro)) === paiDe(idDoElemento(alvo))),
+  guardar(ids, alvo, id) {
+    const pai = paiDe(idDoElemento(alvo));
+    if (paiDe(id) !== pai && !mover(id, pai)) return;
+    ordenarIrmas(pai, ids);
+    if (telaSalva.anotacoes.ordem === 'minha') return;
+    telaSalva.anotacoes.ordem = 'minha';
+    guardarTela();
+    aviso('As anotações agora seguem a sua ordem. Dá para trocar no alto da tela.');
+  }
 });
