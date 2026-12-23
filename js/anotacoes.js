@@ -72,7 +72,7 @@ function colunaDeCadernos() {
     figura: glifo(id),
     nivel: caminhoDaCategoria(id).length - caminhoDaCategoria('nota').length
   }));
-  return `<nav class="cadernos" aria-label="Cadernos">
+  return `<nav class="cadernos" id="cadernos" aria-label="Cadernos">
     ${linhaDeCaderno({ rota: 'anotacoes', nome: 'Todas', quantas: anotacoesDentroDe('').length, figura: icone('lista') })}
     ${linhaDeCaderno({ rota: 'anotacoes/soltas', nome: 'Sem caderno', quantas: anotacoesDiretas('').length, figura: glifo('pagina'), soltaEm: '' })}
     ${linhaDeCaderno({ rota: 'anotacoes/fichas', nome: 'Escritas nas fichas', quantas: anotacoesDasFichas().length, figura: icone('ficha') })}
@@ -166,6 +166,8 @@ function telaAnotacoes() {
   const vazio = filtrando ? 'Nada com esse filtro.' : AVISO_DE_VAZIO[escolhido] || 'Caderno vazio. Crie uma anotação ou arraste uma para cá.';
 
   return `<div class="tela-anotacoes">
+    <button class="abre-cadernos" data-acao="abrirCadernos" aria-expanded="false" aria-controls="cadernos">
+      ${icone('pasta')}<span>${escolhido ? esc(caderno?.titulo || titulos[escolhido]) : 'Cadernos'}</span>${icone('seta-b')}</button>
     ${colunaDeCadernos()}
     <section class="lado-direito">
       ${deCima.length ? `<div class="de-cima">${deCima.map(pai => `<a href="#anotacoes/${esc(pai.id)}">${esc(pai.titulo)}</a><i>/</i>`).join('')}</div>` : ''}
@@ -210,6 +212,11 @@ function terminarEscolha() {
 }
 
 registrarAcoes({
+  // No celular a lista de cadernos fica recolhida atrás deste botão.
+  abrirCadernos(botao) {
+    const estaAberta = $('#cadernos').classList.toggle('aberta');
+    botao.setAttribute('aria-expanded', estaAberta);
+  },
   novaAnotacao() {
     const pai = guardados.paginas.has(cadernoAberto()) ? cadernoAberto() : '';
     abrirNovo('paginas', { pai });

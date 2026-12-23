@@ -13,7 +13,7 @@ LAYOUT lista à esquerda, abas e folha no centro, laços à direita; no celular 
 :root[data-theme=dark] { color-scheme: dark }
 * { box-sizing: border-box; min-width: 0 }
 [hidden] { display: none !important }
-html, body { height: 100% }
+html, body { height: 100%; height: 100dvh }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Source Sans 3", system-ui, sans-serif; display: flex; overflow: hidden }
 h1, h2, h3, h4 { font-family: Marcellus, Georgia, serif; font-weight: 400; line-height: 1.2; text-wrap: balance; margin: 0 }
 a { color: inherit }
@@ -467,6 +467,37 @@ body.apresentando :is(#lado, #painel, .linha-abas, #topo, .q-barra, .q-zoom) { d
   .titulo, .folha h1 { font-size: 29px } .duas { grid-template-columns: 1fr }
   .q-barra span { display: none } .q-barra button { min-width: 44px; min-height: 42px } .seg span { display: none } .estado { display: none }
 }
-@media (hover: none) { .no .mini { display: inline-flex } .tn .mini, .lc .mini[data-dl] { opacity: 1 } .foco > .alca { opacity: 1 } input, select, textarea, .ed, .q-editando .ed { font-size: 16px } }
+.abre-cadernos { display: none }
+.kk { position: relative }
+.kk .mini { position: absolute; top: 5px; inset-inline-end: 5px; opacity: 0; background: var(--bg) }
+.kk:hover .mini, .kk .mini:focus-visible { opacity: 1 }
+
+/* ---------- celular: uma coisa por linha e alvo do tamanho do dedo ---------- */
+@media (max-width: 899px) {
+  .abre-cadernos { display: flex; justify-content: flex-start; min-height: 44px; font-weight: 600 }
+  .abre-cadernos > .ic:first-child { rotate: none }
+  .abre-cadernos .ic:last-child { margin-inline-start: auto }
+  .cadernos { display: none; max-height: none; margin-top: -10px }
+  .cadernos.aberta { display: block }
+  .mini { min-height: 36px; min-width: 36px }
+  .caderno, #lado nav a, .menu li { min-height: 42px }
+  .tn a, .lv a { padding-block: 7px }
+  .tag button { min-width: 30px; min-height: 30px }
+  .tag a { padding-block: 4px }
+  .linha-abas .mini { min-width: 40px }
+  .gtop { flex-flow: column-reverse nowrap; align-items: stretch }
+  .pp .pk, .pp .pv, .l-pe a, .l-pe button, .ls-b { min-height: 40px }
+  .no .dobra { width: 32px; min-height: 38px }
+  .chave { flex: none; flex-wrap: nowrap; overflow-x: auto }
+  .chave button { flex: none; min-height: 38px }
+  #abuscar kbd { display: none }
+}
+@media (max-width: 600px) {
+  .fcab h1 { flex: 1 1 60% }
+  .fcab button:not(.mini), .fcab .btn { flex: 1 1 auto; min-height: 40px }
+  #vbusca, #busca-anotacoes { flex: 1 1 100%; max-width: none }
+  .vb select { flex: 1 1 140px; min-width: 140px }
+}
+@media (hover: none) { .kk .mini { opacity: 1 } .kk > a { margin-inline-end: 34px } .no .mini { display: inline-flex } .tn .mini, .lc .mini[data-dl] { opacity: 1 } .foco > .alca { opacity: 1 } input, select, textarea, .ed, .q-editando .ed { font-size: 16px } }
 @media (prefers-reduced-motion: no-preference) { .ls-b .ic, .dobra .ic { transition: rotate .12s } }
 @media print { #lado, .linha-abas, #topo, #painel, .sugere, .pmais { display: none !important } body, #main { overflow: visible; display: block; height: auto } }

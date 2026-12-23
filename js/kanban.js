@@ -5,6 +5,7 @@
 const cartaoDoKanban = ficha => `
   <div class="kk" draggable="true" data-id="${esc(ficha.id)}">
     ${glifoDe(ficha)}<a href="#${esc(ficha.id)}">${esc(ficha.titulo)}</a>
+    <button class="mini" data-acao="moverCartao" aria-label="Mover ${esc(ficha.titulo)}" title="Mover para outra coluna">${icone('troca')}</button>
     ${ficha.resumo ? `<p>${esc(ficha.resumo)}</p>` : ''}
   </div>`;
 
@@ -107,6 +108,24 @@ registrarDestino('.kb [data-g]', {
 });
 
 registrarAcoes({
+  // O mesmo que arrastar, para quem está no celular ou no teclado.
+  moverCartao(botao) {
+    const { id } = botao.closest('.kk').dataset;
+    const { g: chave, v: valorAtual } = botao.closest('[data-g]').dataset;
+    const terminar = () => { gravarTudo(); render(true); };
+    if (chave === 'tipo') {
+      const mudar = categoria => { mudarCategoriaDaFicha(id, categoria); terminar(); };
+      menuDeCategorias(botao, mudar, { titulo: 'Mover para', atual: valorAtual });
+      return;
+    }
+    const colunas = [...botao.closest('.kb').querySelectorAll('.kc[data-g]')].map(coluna => coluna.dataset.v);
+    menu(botao, colunas.map(valor => ({
+      t: valor || 'Sem valor',
+      on: valor === valorAtual,
+      f: () => { mudarProp(id, chave, valor); terminar(); }
+    })), { tit: 'Mover para' });
+  },
+
   novaColuna(botao) {
     const chave = botao.dataset.campoColuna;
     const tipo = categoriaDoKanban(botao);
