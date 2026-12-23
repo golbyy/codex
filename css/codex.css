@@ -35,6 +35,7 @@ label.btn input { display: none }
 .sp { flex: 1 }
 .bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 14px 0 }
 .scroll { overflow-x: auto }
+small { font-size: 13px }
 kbd { font: inherit; font-size: 13px; color: var(--mute) }
 code { font: .88em/1.5 Consolas, ui-monospace, monospace; background: var(--soft); border-radius: 4px; padding: 1px 5px }
 
@@ -91,7 +92,7 @@ code { font: .88em/1.5 Consolas, ui-monospace, monospace; background: var(--soft
 #trilha b { font-weight: 400; color: var(--ink); overflow: hidden; text-overflow: ellipsis }
 #acoes { display: flex; align-items: center; gap: 2px }
 .estado { margin-inline-end: 6px; font-size: 13px }
-.tquadro { border-color: transparent; font-size: 15px; font-weight: 600; min-height: 28px; flex: 1; max-width: 420px }
+.tquadro { border-color: transparent; color: var(--ink); padding-inline: 4px; font-size: 15px; font-weight: 600; min-height: 28px; flex: 1; max-width: 420px }
 #aviso { display: none; align-items: center; gap: 6px 12px; position: fixed; z-index: 90; bottom: 18px; left: 50%; translate: -50%; max-width: min(560px, 94vw); background: var(--ink); color: var(--bg); border-radius: 8px; padding: 8px 8px 8px 16px; font-size: 15px }
 #aviso.on { display: flex }
 #aviso button { background: none; border-color: transparent; color: inherit; min-height: 30px; padding: 2px 8px; font-weight: 600 }
@@ -103,7 +104,7 @@ code { font: .88em/1.5 Consolas, ui-monospace, monospace; background: var(--soft
 .folha h1 { font-size: 34px; margin-bottom: 14px }
 .folha > h2, .ini h2 { font-size: 21px; margin: 30px 0 8px }
 .titulo { display: block; width: 100%; border: 0; padding: 0; background: none; font: 400 36px/1.2 Marcellus, Georgia, serif; resize: none; overflow: hidden; outline: 0; min-height: 0; margin: 2px 0 8px }
-.titulo::placeholder { color: var(--mute); opacity: .6 }
+.titulo::placeholder { color: var(--mute); opacity: 1 }
 .chip { border: 0; padding: 0; min-height: 24px; font-size: 14px; color: var(--mute); background: none }
 button.chip:disabled { opacity: 1 }
 .cab-ficha { display: flex; gap: 18px; align-items: flex-start }
@@ -118,7 +119,7 @@ button.chip:disabled { opacity: 1 }
 .pp { display: flex; align-items: flex-start }
 .pk { width: 170px; flex: none; border: 0; background: none; justify-content: flex-start; color: var(--mute); font-size: 15px; padding: 3px 6px; min-height: 31px; display: flex; align-items: center; gap: 8px; text-align: start }
 .pv { flex: 1; border: 0; background: none; justify-content: flex-start; text-align: start; padding: 3px 8px; min-height: 31px; font-size: 15px; display: flex; align-items: center; flex-wrap: wrap; gap: 5px }
-.pv .oco { color: var(--mute); opacity: .65 }
+.pv .oco { color: var(--mute) }
 .pi { width: 100%; min-height: 28px }
 .et { background: var(--soft); border-radius: 4px; padding: 1px 7px; font-size: 14px; white-space: nowrap }
 .tag { display: inline-flex; align-items: center; background: var(--soft); border-radius: 4px; padding-inline-start: 7px; font-size: 14px }
@@ -192,7 +193,7 @@ th { font-weight: 600; background: var(--lado) }
 .bl:hover > .alca, .alca:focus-within { opacity: 1 }
 .alca button { border: 0; background: none; min-height: 25px; padding: 0 3px; color: var(--mute); cursor: grab; touch-action: none }
 .alca button:hover { background: var(--soft) }
-.bl .oco { color: var(--mute); opacity: .7; min-height: 1.6em }
+.bl .oco { color: var(--mute); min-height: 1.6em }
 .fim { min-height: 70px; cursor: text }
 .margem .fim { min-height: 30px }
 .guia { position: fixed; height: 2px; background: var(--fio); z-index: 60; pointer-events: none }
@@ -210,6 +211,7 @@ th { font-weight: 600; background: var(--lado) }
 .menu li.on, #qkl li.on { background: var(--soft) }
 .menu li span { flex: 1; overflow: hidden; text-overflow: ellipsis }
 .menu li small, #qkl small { color: var(--mute); font-size: 13px }
+.menu li > .g, #qkl li > .g { margin-inline: 2.5px }
 .menu .sep { font-size: 13px; color: var(--mute); border-top: 1px solid var(--line); border-radius: 0; margin-top: 4px; padding-top: 6px; cursor: default }
 .menu .sep:first-child { border: 0; margin: 0 }
 .menu .sep:empty { padding: 0 }
@@ -278,7 +280,16 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .folhas span { grid-area: 2/2/3/4; color: var(--mute); font-size: 14px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }
 .folhas small { color: var(--mute) }
 .folhas b { font-weight: 600 }
-.boas { padding-top: 9vh }
+.boas { padding-top: 6vh }
+.boas > p { max-width: 62ch }
+.amostra-teia { margin: 34px 0 0; overflow: hidden }
+.amostra-teia svg { display: block; max-width: none; color: var(--ink) }
+.amostra-teia line { stroke: var(--mute); stroke-width: 1.2 }
+.amostra-teia .fio { stroke: var(--fio); stroke-width: 2 }
+.amostra-teia text { font-size: 14px; text-anchor: middle; fill: var(--ink); paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round }
+.amostra-teia .laco { font-size: 13px; fill: var(--fio) }
+@media (max-width: 780px) { .amostra-teia .longe { display: none } }
+.amostra-teia figcaption { color: var(--mute); font-size: 14px; margin-top: 10px }
 .opcao { flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: start; padding: 18px; gap: 6px }
 .opcao b { font: 21px/1.2 Marcellus, Georgia, serif }
 .opcao span { color: var(--mute) }
@@ -308,7 +319,8 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .tn .g, .kk > .g, .lv .g { margin-inline-end: 9px }
 .tn .mini { opacity: 0; position: absolute; inset-inline-end: 0; top: 4px; background: var(--bg) }
 .tn:hover .mini, .tn .mini:focus { opacity: 1 }
-.tr { color: var(--mute); max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.tr + .tr { max-width: 150px }
+.tr { color: var(--mute); max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
 .cel { display: flex; border: 0; background: none; width: 100%; justify-content: flex-start; padding: 1px 4px; min-height: 28px; min-width: 70px; text-align: start }
 .lv { list-style: none; margin: 0; padding: 0 }
 .lv li { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line) }
@@ -319,10 +331,10 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .gc:hover { border-color: var(--mute) }
 .gc > :not(.gi) { margin: 0 12px }
 .gi { height: 120px; margin-bottom: 9px; background: var(--soft); display: flex; align-items: center; justify-content: center }
-.gi.sem { height: 58px }
-.gi.sem .g { width: 18px; height: 18px }
+.gc b { display: flex; align-items: baseline; gap: 8px; line-height: 1.35; margin-bottom: 4px }
+.gc:not(:has(.gi)) { padding-top: 12px }
 .gi img { width: 100%; height: 100%; object-fit: cover }
-.gc small { color: var(--mute); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.4 }
+.gc small { color: var(--mute); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; line-height: 1.4 }
 .gp { padding-top: 6px }
 .kb { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; align-items: start; padding-bottom: 16px }
 .kc { background: var(--lado); border: 0; border-radius: 8px; padding: 10px }
@@ -370,8 +382,7 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .anota h3 .mini, .anota h3 input { position: relative; z-index: 1 }
 .anota h3 .ic { width: 13px; height: 13px; color: var(--mute) }
 .anota p { margin: 6px 0 10px; font-size: 15px; line-height: 1.45; color: var(--mute); flex: 1; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden }
-.anota footer { font-size: 13px; color: var(--mute) }
-.anota footer i { margin: 0 6px }
+.anota footer { font-size: 13px; color: var(--mute); display: flex; flex-wrap: wrap; gap: 0 14px }
 .anotas.linhas .anota { border-width: 0 0 1px; border-radius: 0; padding: 7px 2px; display: grid; grid-template-columns: minmax(160px, 1.1fr) 2fr auto; gap: 16px; align-items: center }
 .anotas.linhas p { margin: 0; -webkit-line-clamp: 1 }
 .escolhidas { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 0; border-block: 1px solid var(--line); margin-bottom: 12px }
@@ -437,7 +448,7 @@ body:has(#espiada:not([hidden])) #painel { display: none }
 .q-zoom { flex-direction: column; top: 12px; inset-inline-end: 12px }
 .q-barra button, .q-zoom button, .q-acoes button { border: 0; min-height: 32px; padding: 4px 9px }
 .q-zoom button { padding: 4px 6px; min-width: 32px; color: var(--mute) }
-.q-zoom .pc { font-size: 12px; padding: 0 }
+.q-zoom .pc { font-size: 13px; padding: 0 }
 .q-zoom .on { background: var(--ink); color: var(--bg) }
 .travado .q-barra { display: none }
 .q-laco { position: absolute; border: 1px solid var(--fio); background: color-mix(in srgb, var(--fio) 8%, transparent); z-index: 4 }

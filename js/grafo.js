@@ -173,7 +173,8 @@ function criarGrafo(fig, { centro = '', so = null, velho = null } = {}) {
   let C = cores();
   const g = { pos: new Map(N.map(o => [o.n.id, o])), cam, stop: false, get mexeu() { return mexeu; } };
   const forca = 900 * Math.max(1, N.length / 30); // teia grande precisa de mais espaço
-  const raio = o => (so ? 5 : 6) + Math.min(o.d, 12) * 1.2;
+  // no grafo pequeno as formas têm sempre o mesmo tamanho na tela, por mais longe que a câmera esteja
+  const raio = o => so ? (4.5 + Math.min(o.d, 12) * .3) / cam.k : 6 + Math.min(o.d, 12) * 1.2;
   function enquadrar() {
     if (mexeu || !N.length) {
       return;
@@ -290,12 +291,16 @@ function criarGrafo(fig, { centro = '', so = null, velho = null } = {}) {
       if (o !== foco && caixas.some(c => Math.abs(c.x - o.x) < c.w + w && Math.abs(c.y - y) < h)) {
         continue;
       }
-      caixas.push({ x: o.x, y, w });
+      // no grafo pequeno, um nome que sairia pela borda encosta nela
+      const borda = W / 2 / cam.k - w;
+      const meio = -cam.x / cam.k;
+      const x = so && borda > 0 ? Math.min(Math.max(o.x, meio - borda), meio + borda) : o.x;
+      caixas.push({ x, y, w });
       ctx.lineWidth = 4 / cam.k;
       ctx.strokeStyle = C.bg;
-      ctx.strokeText(o.n.titulo, o.x, y);
+      ctx.strokeText(o.n.titulo, x, y);
       ctx.fillStyle = o === foco ? C.fio : C.ink;
-      ctx.fillText(o.n.titulo, o.x, y);
+      ctx.fillText(o.n.titulo, x, y);
     }
     ctx.restore();
   }
@@ -320,10 +325,9 @@ function criarGrafo(fig, { centro = '', so = null, velho = null } = {}) {
     }
   }
   function size() {
-    const r = fig.getBoundingClientRect();
-    const dpr = devicePixelRatio || 1;
-    cv.width = Math.round(r.width * dpr);
-    cv.height = Math.round(r.height * dpr);
+    const dpr = devicePixelRatio || 1; // clientWidth, e não a caixa inteira: com a borda junto o desenho fica borrado
+    cv.width = Math.round(fig.clientWidth * dpr);
+    cv.height = Math.round(fig.clientHeight * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     enquadrar();
     draw();

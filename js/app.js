@@ -1461,6 +1461,8 @@ function iniciar() {
   rota();
   conectar();
 }
+// As letras chegam depois da página: com elas o título e o resumo podem mudar de altura.
+document.fonts?.addEventListener('loadingdone', () => $$('.titulo, .resumo').forEach(altura));
 window.claude?.hot?.snapshot?.(() => {
   gravarTudo();
   return { hash: location.hash };

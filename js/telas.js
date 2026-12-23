@@ -145,9 +145,7 @@ function telaInicio() {
     return '<p class="vazio">Abrindo o códex…</p>';
   }
   if (!cs.length) {
-    return `<div class="folha boas"><h1>O códex está vazio</h1><p>Aqui ficam as páginas, as fichas e os quadros da sua campanha. Tudo se salva sozinho, neste navegador.</p><div class="duas">
-<button class="opcao" data-comecar="mundo"><b>Começar com o mundo de Shadow Slave</b><span>88 fichas da novel já ligadas entre si, pastas para a campanha e um quadro de exemplo. Tem spoiler.</span></button>
-<button class="opcao" data-comecar="pastas"><b>Começar só com as pastas</b><span>Um guia rápido e as pastas da campanha, sem nada da novel.</span></button></div><p class="det">Já usava antes? <a href="#copia">Carregue a sua cópia de segurança</a>.</p></div>`;
+    return telaBoasVindas();
   }
   const rec = cs.sort((a, b) => b.editado - a.editado).slice(0, 9);
   const fav = todos().filter(n => n.fixada).sort(porNome);
@@ -298,7 +296,7 @@ function desenharVisao(v, max = 1e9) {
   const g = grupoDe(v);
   const cg = C.find(c => c.k === g);
   if (!l.length && v.ver !== 'kanban') {
-    return `<p class="vazio">Nada por aqui${v.filtros?.length || v.busca ? ' com esses filtros' : ' ainda'}.</p>`;
+    return `<p class="vazio">${v.filtros?.length || v.busca ? 'Nada com esses filtros. Tire um deles para ver mais.' : 'Nada por aqui ainda.'}</p>`;
   }
   const cab = n => `${glifoDe(n)}<a href="#${esc(n.id)}">${esc(n.titulo)}</a>`;
   const props = n => C.map(c => etiqueta(n.props[c.k], c)).filter(Boolean).slice(0, 3).join(' ');
@@ -311,7 +309,7 @@ function desenharVisao(v, max = 1e9) {
   const lis = L =>
     `<ul class="lv">${L.slice(0, max).map(n => `<li data-id="${esc(n.id)}">${cab(n)}<span>${esc(n.resumo || trecho(n.corpo, 100))}</span>${props(n)}</li>`).join('')}</ul>`;
   const gal = L =>
-    `<div class="gv">${L.slice(0, max).map(n => `<a class="gc" href="#${esc(n.id)}">${n.imagem ? `<span class="gi">${imgTag(n.imagem)}</span>` : `<span class="gi sem">${glifoDe(n)}</span>`}<b>${esc(n.titulo)}</b><small>${esc(n.resumo || trecho(n.corpo, 80))}</small>${props(n) ? `<span class="gp">${props(n)}</span>` : ''}</a>`).join('')}</div>`;
+    `<div class="gv">${L.slice(0, max).map(n => `<a class="gc" href="#${esc(n.id)}">${n.imagem ? `<span class="gi">${imgTag(n.imagem)}</span>` : ''}<b>${glifoDe(n)}${esc(n.titulo)}</b><small>${esc(n.resumo || trecho(n.corpo, 80))}</small>${props(n) ? `<span class="gp">${props(n)}</span>` : ''}</a>`).join('')}</div>`;
   if (v.ver === 'kanban') {
     return desenharKanban({ ...v, maximo: max }, l, g, cg);
   }
@@ -329,6 +327,19 @@ function desenharVisao(v, max = 1e9) {
     .map(([k, L]) => `<h3 class="gt">${esc(k)} <small>${L.length}</small></h3>${um(L)}`)
     .join('');
 }
+// Lista vazia dentro de uma página: um botão cria a ficha já com o que a lista pede (por exemplo, Papel: Jogador).
+function conviteParaCriar(categoria, filtros) {
+  const valores = Object.fromEntries(filtros.filter(filtro => filtro.k !== 'tags').map(filtro => [filtro.k, filtro.v]));
+  const tags = filtros.filter(filtro => filtro.k === 'tags').map(filtro => filtro.v);
+  return `<p class="vazio">Nenhuma ficha aqui ainda.
+    <button data-acao="criarFichaDaLista" data-categoria="${categoria}" data-ficha="${esc(JSON.stringify({ props: valores, tags }))}">
+      ${icone('mais')}Criar a primeira</button></p>`;
+}
+registrarAcoes({
+  criarFichaDaLista(botao) {
+    abrirNovo('notas', { ...JSON.parse(botao.dataset.ficha), tipo: botao.dataset.categoria, titulo: 'Ficha nova' });
+  }
+});
 function visaoEmbutida(linhas) {
   const c = {};
   for (const l of linhas) {
@@ -348,7 +359,16 @@ function visaoEmbutida(linhas) {
       filtros.push({ k: x.k, op: 'e', v });
     }
   }
-  return `<div class="embutida">${desenharVisao({ tipo, ver: JEITOS_DE_VER[c.ver] ? c.ver : 'tabela', filtros, agrupar: c.agrupar ? acha(c.agrupar) : '', ordem: { k: 'titulo', d: 1 }, busca: '' }, +c.limite || 30)}</div>`;
+  const visao = {
+    tipo,
+    ver: JEITOS_DE_VER[c.ver] ? c.ver : 'tabela',
+    filtros,
+    agrupar: c.agrupar ? acha(c.agrupar) : '',
+    ordem: { k: 'titulo', d: 1 },
+    busca: ''
+  };
+  const listaVazia = tipo && tipo !== 'pagina' && visao.ver !== 'kanban' && !filtrar(visao).length;
+  return `<div class="embutida">${listaVazia ? conviteParaCriar(tipo, filtros) : desenharVisao(visao, +c.limite || 30)}</div>`;
 }
 const OPCOES_LACO = Object.entries(LACOS)
   .flatMap(([k, v]) =>
@@ -441,7 +461,7 @@ function editarProp(id, k, onde, depois) {
 function propsHTML(n) {
   const t = tipoItem(n);
   const C = camposDe(t);
-  return `<div class="props"><div class="pp"><span class="pk">${icone('etiqueta')}Tags</span><span class="pv tags">${n.tags.map(x => `<span class="tag"><a href="#fichas" data-tag="${esc(x)}">${esc(x)}</a><button data-tiratag="${esc(x)}" aria-label="Tirar a tag ${esc(x)}">${icone('x')}</button></span>`).join('')}<button class="mini" data-maistag>${n.tags.length ? icone('mais') : 'Colocar tag'}</button></span></div>
+  return `<div class="props"><div class="pp"><span class="pk">${icone('etiqueta')}Tags</span><span class="pv tags">${n.tags.map(x => `<span class="tag"><a href="#fichas" data-tag="${esc(x)}">${esc(x)}</a><button data-tiratag="${esc(x)}" aria-label="Tirar a tag ${esc(x)}">${icone('x')}</button></span>`).join('')}<button class="mini" data-maistag aria-label="Colocar tag" title="Colocar tag">${n.tags.length ? icone('mais') : 'Colocar tag'}</button></span></div>
 ${C.map(c => `<div class="pp"><button class="pk" data-campo="${esc(c.k)}" title="Mudar este campo">${icone({ selecao: 'lista', numero: 'numero', data: 'data', sim: 'certo' }[c.tipo] || 'texto')}${esc(c.nome)}</button><button class="pv" data-prop="${esc(c.k)}" data-de="${esc(n.id)}">${etiqueta(n.props[c.k], c) || '<span class="oco">Vazio</span>'}</button></div>`).join('')}<button class="mini pmais" data-novocampo>${icone('mais')}Campo novo para ${t === 'pagina' ? 'todas as páginas' : esc(PLURAL[donoDosCampos(tipoDe(t))].toLowerCase())}</button></div>`;
 }
 const TIPOS_CAMPO = {

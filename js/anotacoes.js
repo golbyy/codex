@@ -102,7 +102,7 @@ function cartaoDeAnotacao(coisa) {
       ${coisa.fixada ? icone('estrela-c') : ''}
       <button class="mini" data-menu="${esc(coisa.id)}" aria-label="Mais opções de ${esc(coisa.titulo)}">${icone('pontos')}</button></h3>
     <p>${esc(resumo) || '<span class="oco">Vazia</span>'}</p>
-    <footer>${rodape.map(esc).join('<i>·</i>')}</footer>
+    <footer>${rodape.map(dado => `<span>${esc(dado)}</span>`).join('')}</footer>
   </article>`;
 }
 
