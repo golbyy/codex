@@ -54,6 +54,8 @@ const fichasDaCategoria = id => {
 
 // Sobe pelas categorias até achar uma que tenha o que se procura. Assim, "Vilões" usa os campos de "Personagens".
 const primeiraComValor = (id, temValor) => caminhoDaCategoria(id).reverse().find(temValor);
+// Categoria sem desenho escolhido usa o da categoria de fábrica em que ela está.
+const tipoDeFabrica = id => primeiraComValor(id, categoria => CATEGORIAS_DE_FABRICA.nomes[categoria]);
 const modeloDaCategoria = id => CORPO_FICHA[primeiraComValor(id, categoria => CORPO_FICHA[categoria])];
 
 // Refaz TIPOS, PLURAL e FORMAS juntando as de fábrica com as suas. Chamada a cada vez que a tela é desenhada.
@@ -75,6 +77,11 @@ function atualizarCategorias() {
       PLURAL[id] = TIPOS[id];
     }
     if (!ehCategoriaMinha(id)) continue;
+    const herdado = !DESENHOS[forma] && FORMAS[tipoDeFabrica(id)];
+    if (herdado) {
+      FORMAS[id] = herdado;
+      continue;
+    }
     const desenho = DESENHOS[forma] || DESENHOS.losango;
     const pintura = desenho.vazada ? ' fill="none" stroke-width="1.5"' : '';
     FORMAS[id] = `<path d="${desenho.traco}"${pintura}/>`;

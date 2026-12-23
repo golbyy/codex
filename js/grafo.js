@@ -56,6 +56,7 @@ function forma(ctx, t, x, y, r, cor, fundo) {
     ctx.restore();
     return;
   }
+  t = tipoDeFabrica(t) || t;
   ctx.beginPath();
   if (t === 'personagem' || t === 'evento') {
     ctx.arc(x, y, r, 0, Math.PI * 2);

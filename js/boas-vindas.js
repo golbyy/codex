@@ -1,7 +1,7 @@
 // A primeira tela de quem abre o códex vazio: dois jeitos de começar e uma amostra da teia.
 'use strict';
 
-// Um pedaço do mundo que vem pronto, sem spoiler. São fichas e laços de verdade; só as posições são escolhidas à mão.
+// Um pedaço do mundo que vem pronto. São fichas e laços de verdade; só as posições são escolhidas à mão.
 const AMOSTRA_FICHAS = {
   Rain: { tipo: 'personagem', x: 62, y: 56 },
   Sunny: { tipo: 'personagem', x: 188, y: 108 },
@@ -57,7 +57,7 @@ const telaBoasVindas = () => `
     <div class="duas">
       <button class="opcao" data-comecar="mundo">
         <b>Com o mundo de Shadow Slave</b>
-        <span>88 fichas da novel já ligadas entre si, pastas para a campanha e um quadro de exemplo. Tem spoiler.</span>
+        <span>235 fichas da novel já ligadas entre si, 164 delas de personagens, pastas para a campanha e um quadro de exemplo.</span>
       </button>
       <button class="opcao" data-comecar="pastas">
         <b>Só com as pastas</b>
