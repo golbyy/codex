@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Códex do RPG</title>
+  <meta name="claude:search"
+    content="Um fichário para organizar o mundo de uma campanha de RPG de mesa: fichas de personagens, lugares, grupos, itens, eventos e criaturas ligadas por [[links]] e por laços como aliado, membro de ou inimigo de. Tem índice por tipo, busca, consulta cruzada, um caderno de anotações com páginas dentro de páginas, tarefas e modelos, espaço de anotação em cada ficha, um grafo da teia de ligações e cópia de segurança em JSON. Lembra uma wiki de campanha ou um Obsidian com Notion, em tinta preta sobre papel branco com um fio vermelho.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/codex.css">
+</head>
+
+<body>
+  <header>
+    <button id="menu" aria-expanded="false" aria-controls="side">Menu</button>
+    <h1>Códex</h1>
+    <nav aria-label="Telas"><a href="#inicio" data-v="inicio">Índice</a><a href="#anotacoes"
+        data-v="anotacoes">Anotações</a><a href="#grafo" data-v="grafo">Grafo</a><a
+        href="#consulta" data-v="consulta">Consulta</a></nav>
+    <button id="abrir" class="ghost" title="Ctrl+K">Buscar</button>
+  </header>
+  <div id="aviso" role="status"></div>
+  <div class="shell">
+    <aside id="side" aria-label="Fichas e anotações">
+      <div class="abas" role="group" aria-label="O que mostrar na lista"><button data-g="fichas">Fichas</button><button
+          data-g="paginas">Anotações</button></div>
+      <a class="btn pri" id="novaficha" href="#nova">Nova ficha</a>
+      <button class="pri" id="novapagina" hidden>Nova anotação</button>
+      <input id="busca" type="search" placeholder="Buscar por nome, tag ou texto" aria-label="Buscar na lista">
+      <select id="ftipo" aria-label="Filtrar a lista por tipo"></select>
+      <ul id="lista"></ul>
+    </aside>
+    <main id="main">
+      <p class="vazio">Abrindo o códex…</p>
+    </main>
+  </div>
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="mtit">
+    <div class="box" id="mbox"></div>
+  </div>
+  <datalist id="titulos"></datalist>
+  <script src="js/codex.js"></script>
+</body>
+
+</html>
