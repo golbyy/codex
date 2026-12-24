@@ -196,7 +196,7 @@ const CAMPOS = {
     sel('Patente', 'Dormente', 'Desperta', 'Ascendida', 'Transcendente', 'Suprema', 'Sagrada', 'Divina'),
     txt('Nível', 'numero')
   ],
-  evento: [txt('Quando'), txt('Ordem', 'numero')],
+  evento: [txt('Ordem', 'numero')],
   criatura: [sel('Patente', 'Dormente', 'Desperta', 'Caída', 'Corrompida', 'Grande', 'Amaldiçoada', 'Profana'), sel('Classe', 'Fera', 'Monstro', 'Demônio', 'Diabo', 'Tirano', 'Terror', 'Titã')],
   nota: [], pagina: [sel('Situação', 'Ideia', 'Rascunho', 'Pronta', 'Já usada'), txt('Data', 'data')]
 };

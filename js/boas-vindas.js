@@ -57,11 +57,11 @@ const telaBoasVindas = () => `
     <div class="duas">
       <button class="opcao" data-comecar="mundo">
         <b>Com o mundo de Shadow Slave</b>
-        <span>235 fichas da novel já ligadas entre si, 164 delas de personagens, pastas para a campanha e um quadro de exemplo.</span>
+        <span>235 fichas do mundo já ligadas entre si, 164 delas de personagens, pastas para a campanha e um quadro de exemplo.</span>
       </button>
       <button class="opcao" data-comecar="pastas">
         <b>Só com as pastas</b>
-        <span>Um guia rápido e as pastas da campanha, sem nada da novel.</span>
+        <span>Um guia rápido e as pastas da campanha, sem nada do mundo de Shadow Slave.</span>
       </button>
     </div>
     <p class="det">Já usava antes? <a href="#copia">Carregue a sua cópia de segurança</a>.</p>
