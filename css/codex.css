@@ -519,5 +519,18 @@ body.apresentando :is(#lado, #painel, .linha-abas, #topo, .q-barra, .q-zoom) { d
   .vb select { flex: 1 1 140px; min-width: 140px; max-width: none }
 }
 @media (hover: none) { .kk .mini { opacity: 1 } .kk > a { margin-inline-end: 34px } .no .mini { display: inline-flex } .tn .mini, .lc .mini[data-dl] { opacity: 1 } .foco > .alca { opacity: 1 } input, select, textarea, .ed, .q-editando .ed { font-size: 16px } }
+
+/* ---------- aplicativo instalado: respeita as bordas arredondadas e a barra de baixo do celular ---------- */
+.convite { display: flex; align-items: center; gap: 10px; margin: 14px 0; padding: 10px 12px; background: var(--soft); border-radius: 8px }
+.convite span { flex: 1; line-height: 1.4 }
+.convite button, .convite .btn { min-height: 40px; text-decoration: none; flex: none }
+body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left) }
+#aviso { bottom: calc(18px + env(safe-area-inset-bottom)) }
+@media (max-width: 899px) {
+  #lado { padding: calc(10px + env(safe-area-inset-top)) 8px calc(6px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)) }
+  #espiada { padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom) }
+}
+@media (display-mode: standalone) { html, body, #main { overscroll-behavior: none } }
+
 @media (prefers-reduced-motion: no-preference) { .ls-b .ic, .dobra .ic { transition: rotate .12s } }
 @media print { #lado, .linha-abas, #topo, #painel, .sugere, .pmais { display: none !important } body, #main { overflow: visible; display: block; height: auto } }

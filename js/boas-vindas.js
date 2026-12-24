@@ -54,6 +54,7 @@ const telaBoasVindas = () => `
   <div class="folha boas">
     <h1>Comece o seu códex</h1>
     <p>Aqui ficam as páginas, as fichas e os quadros da sua campanha. Tudo se salva sozinho, neste navegador.</p>
+    ${conviteDoApp()}
     <div class="duas">
       <button class="opcao" data-comecar="mundo">
         <b>Com o mundo de Shadow Slave</b>

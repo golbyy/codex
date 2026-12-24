@@ -736,12 +736,25 @@ const pedirArquivo = (aceita, varios) =>
     i.oncancel = () => ok([]);
     i.click();
   });
-function baixar(nome, conteudo, tipo = 'application/json') {
+// Devolve false se a pessoa desistiu no menu de compartilhar.
+async function baixar(nome, conteudo, tipo = 'application/json') {
+  nome = nome.replace(/[\\/:*?"<>|]/g, '-');
+  // No aplicativo do iPhone um download abre uma tela sem saída: lá quem guarda o arquivo é o menu de compartilhar.
+  if (instalado && ehIphone) {
+    const arquivo = new File([conteudo], nome, { type: tipo });
+    if (navigator.canShare?.({ files: [arquivo] })) {
+      try {
+        await navigator.share({ files: [arquivo] });
+        return true;
+      } catch (e) { if (e.name === 'AbortError') return false; }
+    }
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([conteudo], { type: tipo }));
-  a.download = nome.replace(/[\\/:*?"<>|]/g, '-');
+  a.download = nome;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  return true;
 }
 
 // ---------- cópia de segurança ----------

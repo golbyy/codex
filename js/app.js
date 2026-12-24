@@ -524,6 +524,7 @@ function tema(t) {
   if (t) {
     document.documentElement.dataset.theme = t;
   } else delete document.documentElement.dataset.theme;
+  pintarBarra();
   grafo?.recolor?.();
   grafinho?.recolor?.();
   if (rotaAtual() === 'ajustes') {
@@ -1142,11 +1143,11 @@ document.addEventListener('click', async e => {
   }
   if (D('#bbaixar')) {
     const d = new Date();
-    baixar(
+    const guardou = await baixar(
       `codex ${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`,
       await backupJSON(true)
     );
-    $('#bmsg').textContent = 'Baixado. Guarde num lugar seguro.';
+    if (guardou) $('#bmsg').textContent = 'Baixado. Guarde num lugar seguro.';
     return;
   }
   if (D('#bcopiar')) {
@@ -1491,6 +1492,7 @@ document.addEventListener('visibilitychange', () => {
 addEventListener('hashchange', rota);
 matchMedia('(prefers-color-scheme: dark)')
   .addEventListener?.('change', () => {
+    pintarBarra();
     grafo?.recolor?.();
     grafinho?.recolor?.();
   });

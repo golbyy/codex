@@ -149,7 +149,7 @@ function telaInicio() {
   const rec = cs.sort((a, b) => b.editado - a.editado).slice(0, 9);
   const fav = favoritos();
   const tar = tarefas().filter(x => x.m[2] === ' ');
-  return `<div class="folha larga ini"><h1>Início</h1><form id="frapido" class="rapido">${icone('lapis')}<input id="rapido" autocomplete="off" placeholder="Anotar rápido: escreva e aperte Enter" aria-label="Anotar rápido"></form>
+  return `<div class="folha larga ini"><h1>Início</h1>${conviteDoApp()}<form id="frapido" class="rapido">${icone('lapis')}<input id="rapido" autocomplete="off" placeholder="Anotar rápido: escreva e aperte Enter" aria-label="Anotar rápido"></form>
 <div class="bar"><button data-criar="paginas">${glifo('pagina')}Página</button><button data-criar="quadros">${glifo('quadro')}Quadro</button><button data-criarficha>${glifo('personagem')}Ficha</button>${modelos().slice(0, 3).map((m, i) => `<button data-modelo="${i}">${icone('modelo')}${esc(m.t)}</button>`).join('')}</div>
 ${fav.length ? `<h2>Favoritos</h2><div class="favs">${fav.map(n => `<a href="#${esc(n.id)}" data-id="${esc(n.id)}">${glifoDe(n)}<span>${esc(n.titulo)}</span></a>`).join('')}</div>` : ''}
 <div class="colunas"><section><h2>Continuar de onde parou</h2><ul class="folhas">${rec.map(n => `<li><a href="#${esc(n.id)}">${glifoDe(n)}<b>${esc(n.titulo)}</b><span>${esc(n.resumo || trecho(ehQuadro(n.id) ? plural(n.nodes.length, 'cartão', 'cartões') : n.corpo, 110)) || 'Vazia'}</span><small>${esc(quandoFoi(n.editado))}</small></a></li>`).join('')}</ul></section>
@@ -729,7 +729,7 @@ const ATALHOS = [
   ['Ctrl+Z e Ctrl+Y', 'desfazer e refazer no texto; fora dele, Ctrl+Z desfaz a última mudança de lugar']
 ];
 const telaAjustes = () =>
-  `<div class="folha"><h1>Ajustes</h1><h2>Aparência</h2><span class="seg" role="group" aria-label="Tema">${[['', 'Como o aparelho'], ['light', 'Claro'], ['dark', 'Escuro']].map(([k, t]) => `<button data-tema="${k}" aria-pressed="${telaSalva.tema === k}">${t}</button>`).join('')}</span><h2>Modo mesa</h2><p>Para mostrar a tela aos jogadores: esconde os blocos “Segredo do mestre”, as suas anotações nas fichas e tudo que você marcou como secreto. Liga e desliga no olho, embaixo da lista. Não é uma senha: quem mexer no seu navegador consegue ver.</p><h2>Atalhos</h2><table class="atalhos">${ATALHOS.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}</table></div>`;
+  `<div class="folha"><h1>Ajustes</h1><h2>Aparência</h2><span class="seg" role="group" aria-label="Tema">${[['', 'Como o aparelho'], ['light', 'Claro'], ['dark', 'Escuro']].map(([k, t]) => `<button data-tema="${k}" aria-pressed="${telaSalva.tema === k}">${t}</button>`).join('')}</span>${ajusteDoApp()}<h2>Modo mesa</h2><p>Para mostrar a tela aos jogadores: esconde os blocos “Segredo do mestre”, as suas anotações nas fichas e tudo que você marcou como secreto. Liga e desliga no olho, embaixo da lista. Não é uma senha: quem mexer no seu navegador consegue ver.</p><h2>Atalhos</h2><table class="atalhos">${ATALHOS.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${b}</td></tr>`).join('')}</table></div>`;
 const telaGrafo = () => {
   const c = {};
   for (const n of todos()) {
